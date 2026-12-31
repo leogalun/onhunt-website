@@ -193,27 +193,30 @@ try {
           requestAnimationFrame(() => requestAnimationFrame(resolve)),
         );
       }, y);
-    const flightSample = async (time) =>
-      page.evaluate((ms) => {
-        for (const animation of document
-          .querySelector(".hero")
-          .getAnimations({ subtree: true })) {
-          animation.pause();
-          animation.currentTime = ms;
-        }
+    const flightSample = () =>
+      page.evaluate(() => {
         const style = (selector) =>
           getComputedStyle(document.querySelector(selector));
         return {
           travel: parseFloat(style(".flight").offsetDistance),
-          wake: parseFloat(style(".reveal").strokeDashoffset),
+          wake: parseFloat(
+            style(".reveal").strokeDashoffset.replace(/^calc\(/, ""),
+          ),
           wing: style(".left-wing").transform,
+          cloud: document.querySelector(".sun-cloud").getCTM().e,
         };
-      }, time);
-    const early = await flightSample(500),
-      late = await flightSample(3200);
+      });
+    const early = await flightSample();
+    await scroll(55);
+    const late = await flightSample();
     assert(early.travel < late.travel && early.wake > late.wake);
     assert(Math.abs(late.travel / 100 + late.wake - 1) < 0.01);
     assert.notEqual(early.wing, late.wing);
+    assert.notEqual(early.cloud, late.cloud);
+    await page.waitForTimeout(160);
+    assert.deepEqual(await flightSample(), late);
+    await scroll(0);
+    assert.deepEqual(await flightSample(), early);
     await scroll(200);
     const separation = await layers.evaluateAll((nodes) => {
       const offset = (node) => node.getCTM().f;
@@ -224,7 +227,7 @@ try {
     const positions = await layers.evaluateAll((nodes) =>
       nodes.map((node) => node.getAttribute("transform")),
     );
-    assert(positions.every(Boolean) && new Set(positions).size === 11);
+    assert(positions.every(Boolean) && new Set(positions).size === 13);
     assert(
       await page.locator(".plane").evaluate((el) => el.style.translate !== ""),
     );
