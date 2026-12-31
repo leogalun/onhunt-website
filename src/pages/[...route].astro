@@ -76,7 +76,7 @@ const parent = tools.includes(id)
   ? "features"
   : ["mcp", "claude", "chatgpt"].includes(id)
     ? "integrations"
-    : ["blog", "guides"].includes(id)
+    : id === "blog"
       ? "resources"
       : null;
 const crumbs = [{ name: "OnHunt", url: url("home") }];
@@ -115,10 +115,9 @@ const related: Partial<Record<Id, Id[]>> = {
   mcp: ["claude", "chatgpt"],
   pricing: ["payments", "integrations"],
   about: ["privacy", "contact"],
-  support: ["deletion", "faq"],
-  contact: ["support", "notice"],
-  resources: ["guides", "blog", "faq"],
-  guides: ["onboarding", "tracker", "profile", "cv", "letter", "reminders"],
+  support: ["deletion", "contact"],
+  contact: ["support", "about"],
+  resources: ["onboarding", "tracker", "profile", "cv", "letter", "reminders"],
 };
 const links = entry
   ? [entry.data.category]
@@ -310,7 +309,9 @@ const date = (d: Date) =>
               >
                 <div>
                   <h1>{t[id]}</h1>
-                  <p class="lead">{body(id)[0]}</p>
+                  <p class="lead">
+                    {id === "support" ? t.faqText : body(id)[0]}
+                  </p>
                   {preview && (
                     <a class="btn" href={signup}>
                       {t.start} →
@@ -428,16 +429,24 @@ const date = (d: Date) =>
                   </a>
                 </section>
               )}
-              {(isLegal || id === "contact" || id === "support") && (
+              {id === "contact" && (
+                <section id="company" class="subsection">
+                  <h2>{t.notice}</h2>
+                  <p>{t.noticeText}</p>
+                </section>
+              )}
+              {(isLegal || id === "contact") && (
                 <address>
                   <div>
                     <strong>Mondella d.o.o.</strong>
                     <br />
                     Lancova vas 90f, 2284 Videm pri Ptuju, {t.country}
                     <br />
-                    {id === "notice" && (
+                    {id === "contact" && (
                       <>
-                        {t.tax} 40713377 · {t.reg} 6610595000
+                        {t.tax} 40713377
+                        <br />
+                        {t.reg} 6610595000
                         <br />
                       </>
                     )}
@@ -461,13 +470,16 @@ const date = (d: Date) =>
                 </a>
               )}
               {id === "support" && (
-                <a class="more" href={app + "/auth/forgot-password"}>
-                  {t.login} <ExternalIcon />
-                </a>
+                <div class="downloads">
+                  <a class="more" href="mailto:support@onhunt.app">
+                    support@onhunt.app
+                  </a>
+                  <a class="more" href={app + "/auth/forgot-password"}>
+                    {t.login} <ExternalIcon />
+                  </a>
+                </div>
               )}
-              {(["resources", "guides", "cv", "letter"] as Id[]).includes(
-                id,
-              ) && (
+              {(["resources", "cv", "letter"] as Id[]).includes(id) && (
                 <div class="downloads">
                   {(["cv", "letter"] as const)
                     .filter((k) => !preview || k === id)
@@ -480,6 +492,12 @@ const date = (d: Date) =>
               )}
             </>
           )}
+          {id === "resources" && (
+            <section class="subsection" id="guides">
+              <h2>{t.guides}</h2>
+              <p>{t.guidesText}</p>
+            </section>
+          )}
           <div class="links">
             {links.map((i) => (
               <a href={url(i)}>
@@ -491,13 +509,13 @@ const date = (d: Date) =>
         </div>
       )}
       {(home ||
-        ["blog", "resources", "guides"].includes(id) ||
+        ["blog", "resources"].includes(id) ||
         (preview && local.some((a) => a.data.category === id))) && (
         <section class="wrap posts">
           {(home || id !== "blog" || entry) && (
             <h2>
-              <a href={url(entry ? "blog" : "resources")}>
-                {entry ? t.blog : t.resources} →
+              <a href={url(entry || id === "resources" ? "blog" : "resources")}>
+                {entry || id === "resources" ? t.blog : t.resources} →
               </a>
             </h2>
           )}
@@ -534,28 +552,30 @@ const date = (d: Date) =>
           )}
         </section>
       )}
-      {(home || id === "faq" || id === "support") && (
-        <section class="wrap faq">
-          {id !== "faq" && <h2>{t.faq}</h2>}
+      {(home || id === "support") && (
+        <section class="wrap faq" id="faq">
+          <h2>{t.faq}</h2>
           {questions(l)
             .slice(0, home ? 4 : undefined)
             .map((q) => (
               <details>
                 <summary>{q.name}</summary>
                 <p>{q.text}</p>
-                <a class="more" href={url(q.id)}>
-                  {t[q.id]} →
-                </a>
+                {q.id !== id && (
+                  <a class="more" href={url(q.id)}>
+                    {t[q.id]} →
+                  </a>
+                )}
               </details>
             ))}
           {home && (
-            <a class="more" href={url("faq")}>
+            <a class="more" href={url("support") + "#faq"}>
               {t.allQuestions} →
             </a>
           )}
         </section>
       )}
-      {!isLegal && id !== "missing" && (
+      {!isLegal && id !== "contact" && id !== "missing" && (
         <section class="end">
           <h2>
             {t.first} {t.second}
@@ -577,14 +597,21 @@ const date = (d: Date) =>
               <a href={url(k)}>
                 <strong>{t[k]}</strong>
               </a>
+              {k === "resources" && (
+                <a href={url("resources") + "#guides"}>{t.guides}</a>
+              )}
               {groups[k].map((i) => (
                 <a href={url(i)}>{t[i]}</a>
               ))}
+              {k === "resources" && (
+                <a href={url("support") + "#faq"}>{t.faq}</a>
+              )}
             </div>
           ))}
         </div>
         <div class="legal">
           <span>© Mondella d.o.o.</span>
+          <a href={url("contact") + "#company"}>{t.notice}</a>
           {legal.map((i) => (
             <a href={url(i)}>{t[i]}</a>
           ))}

@@ -350,3 +350,11 @@ article h2 {
     font-size: 15px;
   }
 }
+
+.subsection {
+  margin: var(--gap) auto 0;
+  max-width: var(--column);
+}
+.inner .subsection + :is(address, .links) {
+  margin-top: 32px;
+}

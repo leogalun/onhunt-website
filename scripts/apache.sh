@@ -42,3 +42,31 @@ request /shots/en-applications.webp -I |grep 'max-age=86400'
 curl -sSI -H 'Host: app.onhunt.app' http://127.0.0.1:18479/pricing/ |grep -E '403|404'
 request "/_astro/$(basename "$(find dist/_astro -name '*.css'|head -1)")" -I|grep immutable
 request /revision.txt -I |grep '200 OK'
+
+# Each former page must resolve to an existing section in one permanent hop.
+while read -r old target; do
+  for suffix in / '' /index.html; do
+    result=$(request "/$old$suffix" -o /dev/null -w '%{http_code} %{redirect_url}')
+    [[ "$result" == "301 https://onhunt.app/$target" ]] || { echo "$old -> $result"; exit 1; }
+  done
+  grep -q "id=\"${target#*#}\"" "dist/${target%#*}index.html"
+done <<'ROUTES'
+legal-notice contact/#company
+guides resources/#guides
+frequently-asked-questions support/#faq
+sl/podatki-o-podjetju sl/kontakt/#company
+sl/vodici sl/gradiva/#guides
+sl/pogosta-vprasanja sl/pomoc/#faq
+de/impressum de/kontakt/#company
+de/ratgeber de/ressourcen/#guides
+de/haufige-fragen de/hilfe/#faq
+hr/podaci-o-drustvu hr/kontakt/#company
+hr/vodici hr/materijali/#guides
+hr/cesta-pitanja hr/podrska/#faq
+bs/podaci-o-drustvu bs/kontakt/#company
+bs/vodici bs/materijali/#guides
+bs/cesta-pitanja bs/podrska/#faq
+sr/podaci-o-preduzecu sr/kontakt/#company
+sr/vodici sr/resursi/#guides
+sr/cesta-pitanja sr/podrska/#faq
+ROUTES

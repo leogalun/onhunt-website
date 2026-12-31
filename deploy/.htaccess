@@ -5,6 +5,22 @@ RewriteRule ^ - [L]
 RewriteRule ^\.well-known(?:/|$) - [L]
 RewriteRule ^\.onhunt-current(?:/|$) - [R=404,L]
 
+# Merged pages go directly to their localized section.
+RewriteRule ^legal-notice(?:/index\.html|/)?$ https://onhunt.app/contact/#company [R=301,NE,L]
+RewriteRule ^sl/podatki-o-podjetju(?:/index\.html|/)?$ https://onhunt.app/sl/kontakt/#company [R=301,NE,L]
+RewriteRule ^de/impressum(?:/index\.html|/)?$ https://onhunt.app/de/kontakt/#company [R=301,NE,L]
+RewriteRule ^(hr|bs)/podaci-o-drustvu(?:/index\.html|/)?$ https://onhunt.app/$1/kontakt/#company [R=301,NE,L]
+RewriteRule ^sr/podaci-o-preduzecu(?:/index\.html|/)?$ https://onhunt.app/sr/kontakt/#company [R=301,NE,L]
+RewriteRule ^guides(?:/index\.html|/)?$ https://onhunt.app/resources/#guides [R=301,NE,L]
+RewriteRule ^sl/vodici(?:/index\.html|/)?$ https://onhunt.app/sl/gradiva/#guides [R=301,NE,L]
+RewriteRule ^de/ratgeber(?:/index\.html|/)?$ https://onhunt.app/de/ressourcen/#guides [R=301,NE,L]
+RewriteRule ^(hr|bs)/vodici(?:/index\.html|/)?$ https://onhunt.app/$1/materijali/#guides [R=301,NE,L]
+RewriteRule ^sr/vodici(?:/index\.html|/)?$ https://onhunt.app/sr/resursi/#guides [R=301,NE,L]
+RewriteRule ^frequently-asked-questions(?:/index\.html|/)?$ https://onhunt.app/support/#faq [R=301,NE,L]
+RewriteRule ^sl/pogosta-vprasanja(?:/index\.html|/)?$ https://onhunt.app/sl/pomoc/#faq [R=301,NE,L]
+RewriteRule ^de/haufige-fragen(?:/index\.html|/)?$ https://onhunt.app/de/hilfe/#faq [R=301,NE,L]
+RewriteRule ^(hr|bs|sr)/cesta-pitanja(?:/index\.html|/)?$ https://onhunt.app/$1/podrska/#faq [R=301,NE,L]
+
 # Single-hop normalization for generated pages only.
 RewriteCond %{THE_REQUEST} "\s/+[^? ]*index\.html[?\s]" [NC]
 RewriteCond %{DOCUMENT_ROOT}/.onhunt-current/$1index.html -f

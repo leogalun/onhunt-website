@@ -11,7 +11,7 @@
 - [Career profile](https://onhunt.app/career-profile/) — Enter your experience, education, skills and languages once. Use that record as the starting point for different CVs.
 - [Connect ChatGPT](https://onhunt.app/connect-chatgpt/) — Connect OnHunt in ChatGPT, sign in and review the permissions. Ask ChatGPT to compare a saved job with your career profile before making any changes.
 - [Connect Claude](https://onhunt.app/connect-claude/) — Open OnHunt in the Claude directory, connect your account and review the permissions. Try a read-only request first.
-- [Contact](https://onhunt.app/contact/) — For general questions, partnerships or feedback, contact Mondella d.o.o. Choose the most relevant address below.
+- [Contact · Legal notice](https://onhunt.app/contact/) — For general questions, partnerships or feedback, contact Mondella d.o.o. Choose the most relevant address below.
 - [Cookie policy](https://onhunt.app/cookie-policy/) — This marketing site sets no analytics or advertising cookies and saves no language preference. The language is part of the address.
 - [Cover letter builder](https://onhunt.app/cover-letter-builder/) — Write a cover letter alongside the opportunity it belongs to. Edit the wording, keep versions and export the final letter to PDF.
 - [CV builder](https://onhunt.app/cv-builder/) — Build a CV from your profile, edit a version for each role and export a PDF. Keep the original for your next application.
@@ -19,18 +19,15 @@
 - [Delete your account and data](https://onhunt.app/delete-your-account-and-data/) — Export any PDFs you want to keep. In Account, choose Delete account, verify your sign-in and confirm permanent deletion. This removes your account, workspace records and uploaded files.
 - [Features](https://onhunt.app/features/) — Save a vacancy, pick the right CV and plan your next follow-up. Open any tool below to see how it fits into an application.
 - [Follow-up reminders](https://onhunt.app/follow-up-reminders/) — See upcoming deadlines and when to follow up after applying, interviewing or receiving an offer.
-- [Frequently asked questions](https://onhunt.app/frequently-asked-questions/) — Quick answers about accounts, costs, document versions and AI connections.
 - [Guided profile setup](https://onhunt.app/guided-profile-setup/) — Start with a PDF or a blank profile. OnHunt guides you through five steps, then uses the details you’ve checked as the starting point for your CVs and cover letters.
-- [Guides](https://onhunt.app/guides/) — Work through an application step by step. Start with a real vacancy and check your draft against the examples.
 - [Integrations](https://onhunt.app/integrations/) — Connect Claude or ChatGPT to OnHunt through MCP. Supported tool calls use no OnHunt credits. Your provider may require a subscription and apply its own fees or limits.
 - [Job application tracker](https://onhunt.app/job-application-tracker/) — Keep the vacancy, your notes and the documents you sent together. Switch between a board and a list to see where each application stands.
-- [Legal notice](https://onhunt.app/legal-notice/) — Mondella d.o.o. operates onhunt.app and the OnHunt application. Contact us directly about the site or service.
 - [MCP connector](https://onhunt.app/mcp-connector/) — Model Context Protocol (MCP) lets compatible assistants read selected workspace data and save opportunities or document variations with your permission.
 - [Payments and refunds](https://onhunt.app/payments-and-refunds/) — This site takes no payments. Where available, credits are a one-off purchase in the app. Check the currency, total and quantity before confirming. You can leave checkout before payment.
 - [Pricing](https://onhunt.app/pricing/) — Track applications, edit documents and export PDFs for free. Built-in AI uses credits per action. Your first successful CV import during setup is free.
 - [Privacy policy](https://onhunt.app/privacy-policy/) — Mondella d.o.o. controls personal data for OnHunt. Visiting the site sends your IP address and request details to the web host. If you email us, we receive your address, message and attachments.
-- [Resources](https://onhunt.app/resources/) — Download an editable example or find a guide for your next application.
-- [Support](https://onhunt.app/support/) — Having trouble signing in? Check your confirmation email and spam folder, then use the password reset link on the login screen.
+- [Resources · Guides](https://onhunt.app/resources/) — Download an editable example or find a guide for your next application.
+- [Support · Frequently asked questions](https://onhunt.app/support/) — Quick answers about accounts, costs, document versions and AI connections.
 - [Tailor your CV](https://onhunt.app/tailor-your-cv/) — Make a role-specific CV without losing your base version. Adjust it by hand or ask AI to adapt it to a saved description.
 - [Terms of service](https://onhunt.app/terms-of-service/) — Use your own account to organise applications and prepare documents. Protect your login and upload only material you are entitled to use. Do not access other accounts, disrupt the service or bypass usage limits.
 - [How to organise a job search without losing the next step](https://onhunt.app/blog/organize-job-search/) — A weekly review works better when every application has a concrete next action. Try this three-pass routine with your open roles.
@@ -43,11 +40,11 @@
 - [Cenik](https://onhunt.app/sl/cenik/) — Spremljanje prijav, urejanje dokumentov in izvoz PDF so brezplačni. Vgrajena UI porablja kredite po opravilih. Prvi uspešen uvoz življenjepisa ob nastavitvi je brezplačen.
 - [Dostopnost](https://onhunt.app/sl/dostopnost/) — Naš cilj je WCAG 2.2 AA. S tabulatorko se pomikaj po povezavah, z Enter odpri meni. Stran upošteva zmanjšano gibanje in slike pojasni z besedilom.
 - [Funkcije](https://onhunt.app/sl/funkcije/) — Shrani oglas, izberi ustrezen življenjepis in načrtuj, kdaj boš spet pisal delodajalcu. Spoznaj orodja za vsak korak.
-- [Gradiva](https://onhunt.app/sl/gradiva/) — Prenesi vzorec za urejanje ali izberi vodič za naslednjo prijavo.
+- [Gradiva · Vodiči](https://onhunt.app/sl/gradiva/) — Prenesi vzorec za urejanje ali izberi vodič za naslednjo prijavo.
 - [Izbris računa in podatkov](https://onhunt.app/sl/izbris-racuna-in-podatkov/) — Shrani želene PDF-je. V računu izberi izbris, potrdi prijavo in nato trajni izbris. S tem odstraniš račun, zapise in naložene datoteke.
 - [Izdelava življenjepisa](https://onhunt.app/sl/izdelava-zivljenjepisa/) — Iz profila sestavi življenjepis, uredi različico za vsako delovno mesto in jo izvozi v PDF. Izvirnik ohrani za naslednjo prijavo.
 - [Karierni profil](https://onhunt.app/sl/karierni-profil/) — Izkušnje, izobrazbo, znanja in jezike vnesi enkrat. Iz profila lahko pripraviš več življenjepisov.
-- [Kontakt](https://onhunt.app/sl/kontakt/) — Za vprašanja, sodelovanje ali predloge piši podjetju Mondella d.o.o. Izberi ustrezen naslov spodaj.
+- [Kontakt · Podatki o podjetju](https://onhunt.app/sl/kontakt/) — Za vprašanja, sodelovanje ali predloge piši podjetju Mondella d.o.o. Izberi ustrezen naslov spodaj.
 - [O OnHuntu](https://onhunt.app/sl/o-onhuntu/) — OnHunt je zasebni prostor za iskanje zaposlitve slovenskega podjetja Mondella d.o.o. Namenjen je vsem, ki usklajujejo več prijav, jezikov in različic življenjepisa.
 - [Obdelovalci podatkov](https://onhunt.app/sl/obdelovalci-podatkov/) — Supabase podpira prijavo, podatkovno zbirko in zasebno hrambo datotek. OpenAI ob uporabi vgrajene UI obdela ustrezne vnose.
 - [Ocena življenjepisa z UI](https://onhunt.app/sl/ocena-zivljenjepisa-z-ui/) — Primerjaj življenjepis z oglasom. Osnovna ali napredna ocena z umetno inteligenco ti pomaga najti trditve, ki potrebujejo dokaz.
@@ -55,11 +52,9 @@
 - [Pisanje spremnega pisma](https://onhunt.app/sl/pisanje-spremnega-pisma/) — Spremno pismo poveži z razpisom. Uredi besedilo, shrani različice in končno pismo izvozi v PDF.
 - [Piškotki](https://onhunt.app/sl/piskotki/) — Spletna stran ne nastavlja analitičnih ali oglaševalskih piškotkov. Jezik je v naslovu in se ne shranjuje.
 - [Plačila in vračila](https://onhunt.app/sl/placila-in-vracila/) — Na tej strani ni plačil. Kadar je nakup na voljo, kredite kupiš enkratno v aplikaciji. Preveri valuto, skupni znesek in količino. Pred plačilom lahko postopek prekineš.
-- [Podatki o podjetju](https://onhunt.app/sl/podatki-o-podjetju/) — Mondella d.o.o. upravlja spletno stran onhunt.app in aplikacijo OnHunt. Za vprašanja o storitvi se obrni na nas.
 - [Pogoji uporabe](https://onhunt.app/sl/pogoji-uporabe/) — Račun uporabljaj za prijave in dokumente. Varuj prijavne podatke in naloži le vsebine, ki jih smeš uporabiti. Ne posegaj v tuje račune, ne moti delovanja in ne zaobidi omejitev.
-- [Pogosta vprašanja](https://onhunt.app/sl/pogosta-vprasanja/) — Odgovori o računih, stroških, različicah dokumentov in povezavah z UI.
 - [Politika zasebnosti](https://onhunt.app/sl/politika-zasebnosti/) — Upravljavec osebnih podatkov je Mondella d.o.o. Ob obisku ponudnik gostovanja prejme naslov IP in podatke o zahtevi. Po e-pošti prejmemo naslov, sporočilo in priloge.
-- [Pomoč](https://onhunt.app/sl/pomoc/) — Težave s prijavo? Preveri potrditveno sporočilo in neželeno pošto. Na prijavni strani lahko ponastaviš geslo.
+- [Pomoč · Pogosta vprašanja](https://onhunt.app/sl/pomoc/) — Odgovori o računih, stroških, različicah dokumentov in povezavah z UI.
 - [Povezava MCP](https://onhunt.app/sl/povezava-mcp/) — Model Context Protocol (MCP) omogoča pomočniku, da z dovoljenjem bere podatke in shrani priložnosti ali različice dokumentov.
 - [Povezave](https://onhunt.app/sl/povezave/) — Prek MCP poveži Claude ali ChatGPT z OnHuntom. Podprti klici ne porabijo kreditov OnHunt. Ponudnik lahko zahteva naročnino, zaračuna uporabo ali jo omeji.
 - [Poveži ChatGPT](https://onhunt.app/sl/povezi-chatgpt/) — V ChatGPT poveži OnHunt, se prijavi in preveri dovoljenja. Najprej prosi ChatGPT, naj primerja shranjeni oglas s tvojim kariernim profilom.
@@ -68,7 +63,6 @@
 - [Spremljanje prijav](https://onhunt.app/sl/spremljanje-prijav/) — Ob oglasu hrani zapiske in poslane dokumente. Na tabli ali seznamu takoj vidiš, kje je posamezna prijava.
 - [Spremno pismo z UI](https://onhunt.app/sl/spremno-pismo-z-ui/) — Iz izkušenj in oglasa pripravi prvi osnutek. Z vgrajeno UI lahko pismo popraviš, prevedeš ali oceniš.
 - [Vodena nastavitev profila](https://onhunt.app/sl/vodena-nastavitev-profila/) — Uvozi PDF ali začni s praznim profilom. OnHunt te vodi skozi pet korakov. Preverjene podatke lahko nato uporabiš za življenjepise in spremna pisma.
-- [Vodiči](https://onhunt.app/sl/vodici/) — Pripravi prijavo korak za korakom. Izberi oglas in svoj osnutek primerjaj z vzorci.
 - [Kako se lotiti iskanja zaposlitve v Avstriji](https://onhunt.app/sl/blog/iskanje-zaposlitve-v-avstriji/) — Med dvema oglasoma za delo v Gradcu lahko odloča začetek izmene. Pred prijavo preveri kraj, urnik in jezik dela.
 - [Kako napisati življenjepis za prvo zaposlitev](https://onhunt.app/sl/blog/zivljenjepis-prva-zaposlitev/) — Šolski projekt, študentsko delo ali praksa lahko pokažejo, kako delaš. Poglej, kako iz kratke opombe nastane uporaben opis izkušnje.
 
@@ -78,20 +72,18 @@
 - [AI analiza životopisa](https://onhunt.app/hr/ai-analiza-zivotopisa/) — Usporedi životopis s oglasom. Osnovna ili napredna AI analiza može otkriti gdje nedostaje primjer iz prakse.
 - [Blog](https://onhunt.app/hr/blog/) — Praktični savjeti za pisanje prijava i planiranje idućih koraka.
 - [Brisanje računa i podataka](https://onhunt.app/hr/brisanje-racuna-i-podataka/) — Spremi potrebne PDF-ove. U računu odaberi brisanje, potvrdi prijavu i zatim trajno brisanje. Uklanjaju se račun, zapisi i učitane datoteke.
-- [Česta pitanja](https://onhunt.app/hr/cesta-pitanja/) — Odgovori o računima, troškovima, inačicama dokumenata i povezivanju s AI alatima.
 - [Cijene](https://onhunt.app/hr/cijene/) — Praćenje prijava, uređivanje dokumenata i izvoz u PDF su besplatni. Ugrađeni AI troši kredite po radnji. Prvi uspješan uvoz životopisa pri postavljanju profila je besplatan.
 - [Integracije](https://onhunt.app/hr/integracije/) — Poveži Claude ili ChatGPT s OnHuntom putem MCP-a. Podržani pozivi ne troše OnHunt kredite. Pružatelj može tražiti pretplatu, naplatiti uslugu ili ograničiti uporabu.
 - [Izrada životopisa](https://onhunt.app/hr/izrada-zivotopisa/) — Od podataka iz profila sastavi životopis, uredi inačicu za svaki natječaj i izvezi je u PDF. Izvornik ostaje za iduću prijavu.
 - [Izvršitelji obrade](https://onhunt.app/hr/izvrsitelji-obrade/) — Supabase podržava prijavu, bazu podataka i privatnu pohranu datoteka. OpenAI obrađuje potrebne unose pri uporabi ugrađenog AI-ja.
 - [Kolačići](https://onhunt.app/hr/kolacici/) — Stranica ne postavlja analitičke ni oglasne kolačiće. Jezik je dio adrese i ne sprema se.
-- [Kontakt](https://onhunt.app/hr/kontakt/) — Za upite, suradnju ili prijedloge obrati se tvrtki Mondella d.o.o. Odaberi odgovarajuću adresu.
-- [Materijali](https://onhunt.app/hr/materijali/) — Preuzmi primjer koji možeš uređivati ili pronađi vodič za iduću prijavu.
+- [Kontakt · Podaci o društvu](https://onhunt.app/hr/kontakt/) — Za upite, suradnju ili prijedloge obrati se tvrtki Mondella d.o.o. Odaberi odgovarajuću adresu.
+- [Materijali · Vodiči](https://onhunt.app/hr/materijali/) — Preuzmi primjer koji možeš uređivati ili pronađi vodič za iduću prijavu.
 - [Motivacijsko pismo uz AI](https://onhunt.app/hr/motivacijsko-pismo-uz-ai/) — Iz iskustva i oglasa izradi prvi nacrt. Uz AI možeš doraditi, prevesti ili ocijeniti motivacijsko pismo.
 - [O OnHuntu](https://onhunt.app/hr/o-onhuntu/) — OnHunt je privatni prostor za traženje posla slovenske tvrtke Mondella d.o.o. Namijenjen je svima koji prate više prijava, jezika i inačica životopisa.
 - [Pisanje molbe za posao](https://onhunt.app/hr/pisanje-molbe-za-posao/) — Sastavi molbu uz odgovarajući natječaj. Uredi tekst, sačuvaj inačice i izvezi završnu molbu u PDF.
 - [Plaćanja i povrati](https://onhunt.app/hr/placanja-i-povrati/) — Ovdje nema naplate. Kad su dostupni, krediti se kupuju jednokratno u aplikaciji. Provjeri valutu, ukupan iznos i količinu. Postupak možeš prekinuti prije plaćanja.
-- [Podaci o društvu](https://onhunt.app/hr/podaci-o-drustvu/) — Društvo Mondella d.o.o. upravlja stranicom onhunt.app i aplikacijom OnHunt. Obrati nam se za pitanja o usluzi.
-- [Podrška](https://onhunt.app/hr/podrska/) — Problemi s prijavom? Provjeri potvrdnu poruku i neželjenu poštu. Na stranici za prijavu možeš ponovno postaviti lozinku.
+- [Podrška · Česta pitanja](https://onhunt.app/hr/podrska/) — Odgovori o računima, troškovima, inačicama dokumenata i povezivanju s AI alatima.
 - [Podsjetnici za provjeru prijave](https://onhunt.app/hr/podsjetnici-za-provjeru-prijave/) — Provjeri rokove i kada se ponovno javiti nakon prijave, razgovora ili ponude.
 - [Postavljanje profila korak po korak](https://onhunt.app/hr/postavljanje-profila-korak-po-korak/) — Uvezi PDF ili počni s praznim profilom. OnHunt te vodi kroz pet koraka. Provjerene podatke iskoristi za životopise i molbe za posao.
 - [Poveži ChatGPT](https://onhunt.app/hr/povezi-chatgpt/) — U ChatGPT-u poveži OnHunt, prijavi se i provjeri dopuštenja. Najprije zatraži usporedbu spremljenog oglasa s profesionalnim profilom.
@@ -103,7 +95,6 @@
 - [Pristupačnost](https://onhunt.app/hr/pristupacnost/) — Cilj nam je WCAG 2.2 AA. Tipkom Tab prelazi po poveznicama, a tipkom Enter otvori izbornik. Stranica poštuje smanjeno kretanje i opisuje snimke zaslona.
 - [Profesionalni profil](https://onhunt.app/hr/profesionalni-profil/) — Jednom upiši iskustvo, obrazovanje, vještine i jezike pa ih upotrijebi za više životopisa.
 - [Uvjeti korištenja](https://onhunt.app/hr/uvjeti-koristenja/) — Račun upotrebljavaj za prijave i dokumente. Čuvaj pristupne podatke i učitaj samo sadržaj koji smiješ koristiti. Ne pristupaj tuđim računima, ne ometaj rad usluge i ne zaobilazi ograničenja.
-- [Vodiči](https://onhunt.app/hr/vodici/) — Pripremi prijavu korak po korak. Izaberi oglas i usporedi nacrt s primjerima.
 - [Značajke](https://onhunt.app/hr/znacajke/) — Spremi oglas, odaberi odgovarajući životopis i odredi kada provjeriti prijavu. Pogledaj što možeš učiniti u svakom koraku.
 - [Kako pripremiti molbu za posao u Sloveniji](https://onhunt.app/hr/blog/molba-za-posao-u-sloveniji/) — Od slovenskog oglasa do kratke molbe. Izdvoji jednu traženu vještinu i provjeri što poslodavac očekuje od prijave.
 - [Kako napisati životopis za prvi posao](https://onhunt.app/hr/blog/zivotopis-za-prvi-posao/) — Primjer sa studentske prakse pokazuje kako istaknuti vještine i kad još nemaš ugovor o radu iza sebe.
@@ -116,21 +107,19 @@
 - [Blog](https://onhunt.app/sr/blog/) — Praktični saveti za pisanje prijava i planiranje sledećih koraka.
 - [Brisanje naloga i podataka](https://onhunt.app/sr/brisanje-naloga-i-podataka/) — Sačuvaj potrebne PDF dokumente. Na nalogu izaberi brisanje, potvrdi prijavu i zatim trajno brisanje. Uklanjaju se nalog, zapisi i otpremljene datoteke.
 - [Cene](https://onhunt.app/sr/cene/) — Praćenje prijava, uređivanje dokumenata i izvoz u PDF su besplatni. Ugrađena AI troši kredite po radnji. Prvi uspešan uvoz CV-ja pri podešavanju profila je besplatan.
-- [Česta pitanja](https://onhunt.app/sr/cesta-pitanja/) — Odgovori o nalozima, troškovima, verzijama dokumenata i povezivanju sa AI alatima.
 - [Evidencija prijava za posao](https://onhunt.app/sr/evidencija-prijava-za-posao/) — Uz oglas čuvaj beleške i poslata dokumenta. Izaberi tablu ili spisak da vidiš dokle je stigla svaka prijava.
 - [Funkcije](https://onhunt.app/sr/funkcije/) — Sačuvaj oglas, izaberi odgovarajući CV i isplaniraj kada da proveriš status prijave. Istraži alate za svaki korak.
 - [Integracije](https://onhunt.app/sr/integracije/) — Poveži Claude ili ChatGPT sa OnHuntom preko MCP-a. Podržani pozivi ne troše OnHunt kredite. Provajder može da zahteva pretplatu, naplati uslugu ili ograniči korišćenje.
 - [Izrada CV-ja](https://onhunt.app/sr/izrada-cv-ja/) — Od podataka sa profila napravi CV. Za svaki konkurs uredi posebnu verziju i preuzmi PDF, a original sačuvaj.
 - [Karijerni profil](https://onhunt.app/sr/karijerni-profil/) — Unesi iskustvo, obrazovanje, veštine i jezike na jednom mestu. Od tih podataka sastavi više verzija CV-ja.
 - [Kolačići](https://onhunt.app/sr/kolacici/) — Sajt ne postavlja analitičke ni reklamne kolačiće. Jezik je deo adrese i ne čuva se.
-- [Kontakt](https://onhunt.app/sr/kontakt/) — Za pitanja, saradnju ili predloge obrati se preduzeću Mondella d.o.o. Izaberi odgovarajuću adresu.
+- [Kontakt · Podaci o preduzeću](https://onhunt.app/sr/kontakt/) — Za pitanja, saradnju ili predloge obrati se preduzeću Mondella d.o.o. Izaberi odgovarajuću adresu.
 - [O OnHuntu](https://onhunt.app/sr/o-onhuntu/) — OnHunt je privatni prostor za traženje posla slovenačkog preduzeća Mondella d.o.o. Namenjen je svima koji prate više prijava, jezika i verzija CV-ja.
 - [Obrađivači podataka](https://onhunt.app/sr/obradjivaci-podataka/) — Supabase podržava prijavu, bazu podataka i privatno čuvanje datoteka. OpenAI obrađuje potrebne unose pri korišćenju ugrađene AI.
 - [Pisanje motivacionog pisma](https://onhunt.app/sr/pisanje-motivacionog-pisma/) — Napiši motivaciono pismo uz konkretan oglas. Uredi tekst, sačuvaj verzije i preuzmi završno pismo kao PDF.
 - [Plaćanje i povraćaj novca](https://onhunt.app/sr/placanje-i-povracaj-novca/) — Ovde nema naplate. Kad su dostupni, krediti se kupuju jednokratno u aplikaciji. Proveri valutu, ukupan iznos i količinu. Postupak možeš da prekineš pre plaćanja.
-- [Podaci o preduzeću](https://onhunt.app/sr/podaci-o-preduzecu/) — Preduzeće Mondella d.o.o. vodi sajt onhunt.app i aplikaciju OnHunt. Za pitanja o usluzi obrati nam se direktno.
 - [Podešavanje profila korak po korak](https://onhunt.app/sr/podesavanje-profila-korak-po-korak/) — Uvezi PDF ili počni sa praznim profilom. OnHunt te vodi kroz pet koraka. Proverene podatke možeš da koristiš za CV i motivaciona pisma.
-- [Podrška](https://onhunt.app/sr/podrska/) — Problem sa prijavom? Proveri poruku za potvrdu i neželjenu poštu. Na stranici za prijavu možeš da promeniš zaboravljenu lozinku.
+- [Podrška · Česta pitanja](https://onhunt.app/sr/podrska/) — Odgovori o nalozima, troškovima, verzijama dokumenata i povezivanju sa AI alatima.
 - [Podsetnici za odgovor](https://onhunt.app/sr/podsetnici-za-odgovor/) — Proveri rokove i kada da se ponovo javiš posle prijave, razgovora ili ponude.
 - [Politika privatnosti](https://onhunt.app/sr/politika-privatnosti/) — Rukovalac podacima je Mondella d.o.o. Prilikom posete hosting provajder prima IP adresu i podatke o zahtevu. Imejlom dobijamo adresu, poruku i priloge.
 - [Poveži ChatGPT](https://onhunt.app/sr/povezi-chatgpt/) — U ChatGPT-u poveži OnHunt, prijavi se i proveri dozvole. Prvo zatraži poređenje sačuvanog oglasa sa karijernim profilom.
@@ -138,9 +127,8 @@
 - [Povezivanje preko MCP-a](https://onhunt.app/sr/povezivanje-preko-mcp-a/) — Model Context Protocol (MCP) omogućava asistentu da uz tvoju dozvolu čita podatke i čuva prilike ili verzije dokumenata.
 - [Prilagođavanje CV-ja](https://onhunt.app/sr/prilagodjavanje-cv-ja/) — Sačuvaj osnovni CV i prilagodi kopiju konkursu ručno ili uz AI na osnovu sačuvanog oglasa.
 - [Pristupačnost](https://onhunt.app/sr/pristupacnost/) — Cilj nam je WCAG 2.2 AA. Tasterom Tab prelazi preko linkova, a tasterom Enter otvori meni. Sajt poštuje smanjeno kretanje i opisuje snimke ekrana.
-- [Resursi](https://onhunt.app/sr/resursi/) — Preuzmi primer koji možeš da izmeniš ili pronađi vodič za sledeću prijavu.
+- [Resursi · Vodiči](https://onhunt.app/sr/resursi/) — Preuzmi primer koji možeš da izmeniš ili pronađi vodič za sledeću prijavu.
 - [Uslovi korišćenja](https://onhunt.app/sr/uslovi-koriscenja/) — Nalog koristi za prijave i dokumenta. Čuvaj pristupne podatke i otpremi samo sadržaj koji smeš da koristiš. Ne pristupaj tuđim nalozima, ne ometaj rad usluge i ne zaobilazi ograničenja.
-- [Vodiči](https://onhunt.app/sr/vodici/) — Spremi prijavu korak po korak. Izaberi oglas i uporedi nacrt sa primerima.
 - [Kako da napišeš CV za prvi posao](https://onhunt.app/sr/blog/cv-za-prvi-posao/) — Rad u studentskoj organizaciji može da pokaže kako rešavaš probleme. Evo kako da ga predstaviš u prijavi za korisničku podršku.
 - [Kako napisati motivaciono pismo za posao u Sloveniji](https://onhunt.app/sr/blog/motivaciono-pismo-za-posao-u-sloveniji/) — Izdvoji zahteve iz oglasa, proveri jezik prijave i objasni poslodavcu kako radiš na konkretnom primeru.
 
@@ -150,20 +138,18 @@
 - [AI procjena CV-ja](https://onhunt.app/bs/ai-procjena-cv-ja/) — Uporedi CV s oglasom. Osnovna ili napredna AI procjena pomaže da uočiš gdje treba potkrijepiti iskustvo primjerom.
 - [Blog](https://onhunt.app/bs/blog/) — Praktični savjeti za pripremu prijava i planiranje narednih koraka.
 - [Brisanje računa i podataka](https://onhunt.app/bs/brisanje-racuna-i-podataka/) — Spremi potrebne PDF dokumente. U računu odaberi brisanje, potvrdi prijavu i zatim trajno brisanje. Uklanjaju se račun, zapisi i prenesene datoteke.
-- [Česta pitanja](https://onhunt.app/bs/cesta-pitanja/) — Odgovori o računima, troškovima, verzijama dokumenata i povezivanju s AI alatima.
 - [Cijene](https://onhunt.app/bs/cijene/) — Praćenje prijava, uređivanje dokumenata i izvoz u PDF su besplatni. Ugrađena AI troši kredite po radnji. Prvi uspješan uvoz CV-ja pri postavljanju profila je besplatan.
 - [Izrada CV-ja](https://onhunt.app/bs/izrada-cv-ja/) — Sastavi CV na osnovu profila i preuzmi PDF za svaki konkurs. Sačuvaj osnovnu verziju za narednu prijavu.
 - [Kolačići](https://onhunt.app/bs/kolacici/) — Stranica ne postavlja analitičke niti reklamne kolačiće. Jezik je dio adrese i ne sprema se.
-- [Kontakt](https://onhunt.app/bs/kontakt/) — Za pitanja, saradnju ili prijedloge javi se kompaniji Mondella d.o.o. Odaberi odgovarajuću adresu.
-- [Materijali](https://onhunt.app/bs/materijali/) — Preuzmi primjer koji možeš urediti ili pronađi vodič za narednu prijavu.
+- [Kontakt · Podaci o društvu](https://onhunt.app/bs/kontakt/) — Za pitanja, saradnju ili prijedloge javi se kompaniji Mondella d.o.o. Odaberi odgovarajuću adresu.
+- [Materijali · Vodiči](https://onhunt.app/bs/materijali/) — Preuzmi primjer koji možeš urediti ili pronađi vodič za narednu prijavu.
 - [Mogućnosti](https://onhunt.app/bs/mogucnosti/) — Sačuvaj konkurs, odaberi CV i odredi kada ćeš se ponovo javiti poslodavcu. Pogledaj alate za svaki korak.
 - [Motivaciono pismo uz AI](https://onhunt.app/bs/motivaciono-pismo-uz-ai/) — Dobij nacrt pisma na osnovu iskustva i konkursa. Ugrađena AI može doraditi, prevesti ili procijeniti pismo.
 - [O OnHuntu](https://onhunt.app/bs/o-onhuntu/) — OnHunt je privatni prostor za traženje posla slovenske kompanije Mondella d.o.o. Namijenjen je svima koji prate više konkursa, jezika i verzija CV-ja.
 - [Obrađivači podataka](https://onhunt.app/bs/obradjivaci-podataka/) — Supabase podržava prijavu, bazu podataka i privatnu pohranu datoteka. OpenAI obrađuje potrebne unose pri korištenju ugrađene AI.
 - [Pisanje motivacionog pisma](https://onhunt.app/bs/pisanje-motivacionog-pisma/) — Napiši motivaciono pismo uz odabrani konkurs. Uredi tekst, sačuvaj verzije i preuzmi završno pismo u PDF formatu.
 - [Plaćanja i povrat novca](https://onhunt.app/bs/placanja-i-povrat-novca/) — Ovdje nema naplate. Kada su dostupni, krediti se kupuju jednokratno u aplikaciji. Provjeri valutu, ukupan iznos i količinu. Postupak možeš prekinuti prije plaćanja.
-- [Podaci o društvu](https://onhunt.app/bs/podaci-o-drustvu/) — Kompanija Mondella d.o.o. upravlja stranicom onhunt.app i aplikacijom OnHunt. Za pitanja o usluzi obrati nam se direktno.
-- [Podrška](https://onhunt.app/bs/podrska/) — Poteškoće s prijavom? Provjeri poruku za potvrdu i neželjenu poštu. Na stranici za prijavu možeš obnoviti lozinku.
+- [Podrška · Česta pitanja](https://onhunt.app/bs/podrska/) — Odgovori o računima, troškovima, verzijama dokumenata i povezivanju s AI alatima.
 - [Podsjetnici za javljanje](https://onhunt.app/bs/podsjetnici-za-javljanje/) — Provjeri rokove i kada se ponovo javiti nakon prijave, razgovora ili ponude.
 - [Postavljanje profila korak po korak](https://onhunt.app/bs/postavljanje-profila-korak-po-korak/) — Uvezi PDF ili počni s praznim profilom. OnHunt te vodi kroz pet koraka. Provjerene podatke zatim koristi za CV i motivaciona pisma.
 - [Poveži ChatGPT](https://onhunt.app/bs/povezi-chatgpt/) — U ChatGPT-u poveži OnHunt, prijavi se i provjeri dozvole. Prvo zatraži poređenje sačuvanog konkursa s profesionalnim profilom.
@@ -176,7 +162,6 @@
 - [Pristupačnost](https://onhunt.app/bs/pristupacnost/) — Cilj nam je WCAG 2.2 AA. Tipkom Tab prelazi preko linkova, a tipkom Enter otvori meni. Stranica uvažava smanjeno kretanje i opisuje snimke ekrana.
 - [Profesionalni profil](https://onhunt.app/bs/profesionalni-profil/) — Upiši iskustvo, obrazovanje, vještine i jezike jednom pa ih iskoristi za različite verzije CV-ja.
 - [Uslovi korištenja](https://onhunt.app/bs/uslovi-koristenja/) — Račun koristi za prijave i dokumente. Čuvaj pristupne podatke i prenesi samo sadržaj koji smiješ koristiti. Ne pristupaj tuđim računima, ne ometaj rad usluge i ne zaobilazi ograničenja.
-- [Vodiči](https://onhunt.app/bs/vodici/) — Pripremi prijavu korak po korak. Odaberi konkurs i uporedi nacrt s primjerima.
 - [Kako napisati CV za prvi posao](https://onhunt.app/bs/blog/cv-za-prvi-posao/) — Primjer iz školske radionice pokazuje kako opisati praktično znanje bez dugog radnog iskustva.
 - [Kako provjeriti oglas za posao u Njemačkoj](https://onhunt.app/bs/blog/posao-u-njemackoj/) — Prije slanja CV-ja razjasni mjesto rada, jezik i dokumente. Napravi kratku evidenciju odgovora za svaki konkurs.
 
@@ -196,11 +181,9 @@
 - [Datenschutz](https://onhunt.app/de/datenschutz/) — Mondella d.o.o. ist für die Verarbeitung bei OnHunt verantwortlich. Beim Besuch erhält der Webhoster IP-Adresse und Anfragedaten. Bei E-Mails erhalten wir Adresse, Nachricht und Anhänge.
 - [Erinnerungen zum Nachfassen](https://onhunt.app/de/erinnerungen-zum-nachfassen/) — Sieh Fristen und den passenden Zeitpunkt zum Nachfragen nach Bewerbung, Gespräch oder Angebot.
 - [Funktionen](https://onhunt.app/de/funktionen/) — Speichere eine Stelle, wähle den passenden Lebenslauf und plane deine Rückfrage. Hier findest du die Werkzeuge für jeden Schritt.
-- [Häufige Fragen](https://onhunt.app/de/haufige-fragen/) — Antworten zu Konto, Kosten, Dokumentvarianten und KI-Verbindungen.
-- [Hilfe](https://onhunt.app/de/hilfe/) — Probleme beim Anmelden? Prüfe die Bestätigungsmail und den Spamordner. Setze bei Bedarf dein Passwort über die Anmeldeseite zurück.
-- [Impressum](https://onhunt.app/de/impressum/) — Mondella d.o.o. betreibt onhunt.app und die Anwendung OnHunt. Bei Fragen zum Angebot erreichst du uns direkt.
+- [Hilfe · Häufige Fragen](https://onhunt.app/de/hilfe/) — Antworten zu Konto, Kosten, Dokumentvarianten und KI-Verbindungen.
 - [Integrationen](https://onhunt.app/de/integrationen/) — Verbinde Claude oder ChatGPT über MCP mit OnHunt. Unterstützte Aufrufe verbrauchen keine OnHunt-Credits. Dein Anbieter kann ein Abo verlangen, Gebühren berechnen oder die Nutzung begrenzen.
-- [Kontakt](https://onhunt.app/de/kontakt/) — Für Fragen, Kooperationen oder Feedback erreichst du Mondella d.o.o. über die passende Adresse unten.
+- [Kontakt · Impressum](https://onhunt.app/de/kontakt/) — Für Fragen, Kooperationen oder Feedback erreichst du Mondella d.o.o. über die passende Adresse unten.
 - [Konto und Daten löschen](https://onhunt.app/de/konto-und-daten-loschen/) — Sichere deine PDFs. Wähle im Konto die Löschoption, bestätige die Anmeldung und dann die endgültige Löschung. Konto, Arbeitsdaten und hochgeladene Dateien werden entfernt.
 - [Lebenslauf anpassen](https://onhunt.app/de/lebenslauf-anpassen/) — Passe eine Variante an die Stelle an und behalte das Original. Bearbeite sie selbst oder nutze KI mit der gespeicherten Anzeige.
 - [Lebenslauf erstellen](https://onhunt.app/de/lebenslauf-erstellen/) — Erstelle aus deinem Profil einen Lebenslauf und speichere für jede Stelle eine eigene PDF-Version. Die Vorlage bleibt erhalten.
@@ -209,8 +192,7 @@
 - [Nutzungsbedingungen](https://onhunt.app/de/nutzungsbedingungen/) — Nutze dein Konto für Bewerbungen und Unterlagen. Schütze deine Zugangsdaten und lade nur Inhalte hoch, die du verwenden darfst. Fremdzugriffe, Störungen und das Umgehen von Limits sind untersagt.
 - [Preise](https://onhunt.app/de/preise/) — Bewerbungen verwalten, Dokumente bearbeiten und PDFs exportieren ist kostenlos. Die integrierte KI kostet Credits pro Aktion. Der erste erfolgreiche Lebenslaufimport bei der Einrichtung ist gratis.
 - [Profil Schritt für Schritt einrichten](https://onhunt.app/de/profil-schritt-fur-schritt-einrichten/) — Importiere eine PDF oder beginne mit einem leeren Profil. OnHunt führt dich durch fünf Schritte. Deine geprüften Angaben bilden die Grundlage für Lebensläufe und Anschreiben.
-- [Ratgeber](https://onhunt.app/de/ratgeber/) — Gehe deine Bewerbung Schritt für Schritt durch. Vergleiche deinen Entwurf anhand einer echten Anzeige mit den Beispielen.
-- [Ressourcen](https://onhunt.app/de/ressourcen/) — Lade ein bearbeitbares Beispiel herunter oder finde den passenden Ratgeber.
+- [Ressourcen · Ratgeber](https://onhunt.app/de/ressourcen/) — Lade ein bearbeitbares Beispiel herunter oder finde den passenden Ratgeber.
 - [Über OnHunt](https://onhunt.app/de/uber-onhunt/) — OnHunt ist ein privater Bewerbungsbereich von Mondella d.o.o. aus Slowenien für Menschen, die mehrere Bewerbungen, Sprachen und Lebenslaufversionen im Blick behalten möchten.
 - [Zahlungen und Erstattungen](https://onhunt.app/de/zahlungen-und-erstattungen/) — Diese Seite nimmt keine Zahlungen an. Soweit verfügbar, kaufst du Credits einmalig in der App. Prüfe Währung, Gesamtpreis und Menge. Vor der Zahlung kannst du abbrechen.
 - [Bewerbung in Österreich per E-Mail verschicken](https://onhunt.app/de/blog/bewerbung-oesterreich-email/) — Eine kurze Begleitmail für eine Stelle in Graz, mit Betreff, Dateinamen und einem letzten Test vor dem Versand.

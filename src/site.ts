@@ -27,11 +27,8 @@ export const ids = [
   "about",
   "contact",
   "support",
-  "faq",
   "blog",
-  "guides",
   "resources",
-  "notice",
   "privacy",
   "terms",
   "cookies",
@@ -57,12 +54,12 @@ export const nav = [
   "resources",
 ] as const;
 export const tools = ids.slice(2, ids.indexOf("integrations")),
-  legal = ids.slice(ids.indexOf("notice"), -1);
+  legal = ids.slice(ids.indexOf("privacy"), -1);
 export const groups = {
   features: tools,
   integrations: ["mcp", "claude", "chatgpt"],
-  resources: ["guides", "blog", "faq", "support"],
-  about: ["contact", "pricing", "privacy", "accessibility"],
+  resources: ["blog", "support"],
+  about: ["contact", "pricing"],
 } satisfies Partial<Record<Id, readonly Id[]>>;
 export const slug = (s: string) =>
   s
@@ -94,7 +91,9 @@ export const questions = (l: Lang) =>
     text:
       id === "onboarding"
         ? catalog[l].manualAnswer
-        : catalog[l][`${id}Text`].replaceAll("~", " "),
+        : id === "support"
+          ? catalog[l].supportText.split("~")[0]
+          : catalog[l][`${id}Text`].replaceAll("~", " "),
     id,
   }));
 export const shots = {

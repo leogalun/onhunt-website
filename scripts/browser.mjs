@@ -162,7 +162,9 @@ try {
               "/features/",
               "/blog/organize-job-search/",
               "/integrations/",
-              "/frequently-asked-questions/",
+              "/support/",
+              "/contact/",
+              "/resources/",
               "/cv-builder/",
             ].includes(url))) ||
         (home && width === 1440)
@@ -176,6 +178,45 @@ try {
       }
     }
     await context.close();
+  }
+  for (const width of [320, 390, 1440]) {
+    const page = await b.newPage({
+      viewport: { width, height: 830 },
+      reducedMotion: "no-preference",
+    });
+    await page.goto(origin + "/sl/");
+    const layers = page.locator(".alps [data-drift]");
+    const scroll = async (y) =>
+      page.evaluate(async (top) => {
+        window.scrollTo({ top, behavior: "instant" });
+        await new Promise((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(resolve)),
+        );
+      }, y);
+    await scroll(340);
+    const positions = await layers.evaluateAll((nodes) =>
+      nodes.map((node) => node.getAttribute("transform")),
+    );
+    assert(positions.every(Boolean) && new Set(positions).size === 11);
+    assert(
+      await page.locator(".plane").evaluate((el) => el.style.translate !== ""),
+    );
+    await scroll(680);
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth === innerWidth,
+      ),
+    );
+    await scroll(0);
+    assert.equal(await page.locator("[data-drift][transform]").count(), 0);
+    await scroll(320);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.waitForFunction(
+      () => !document.querySelector("[data-drift][transform]"),
+    );
+    await scroll(540);
+    assert.equal(await page.locator("[data-drift][transform]").count(), 0);
+    await page.close();
   }
   const p = await b.newPage({ javaScriptEnabled: false });
   await p.goto(origin + "/pricing/");

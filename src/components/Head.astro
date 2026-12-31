@@ -20,8 +20,16 @@ interface Props {
 const { l, id, entry, variants, crumbs } = Astro.props;
 const article = entry?.data,
   t = catalog[l],
-  title = (article?.title || t[id]) + " | OnHunt";
-const description = article?.summary || t[`${id}Text`].split("~")[0],
+  section = (
+    { contact: t.notice, support: t.faq, resources: t.guides } as Partial<
+      Record<Id, string>
+    >
+  )[id],
+  title =
+    (article?.title || t[id]) + (section ? " · " + section : "") + " | OnHunt";
+const description =
+    article?.summary ||
+    (id === "support" ? t.faqText : t[`${id}Text`].split("~")[0]),
   url = origin + variants[l],
   image = origin + "/social/" + l + ".png";
 const org = {
@@ -39,13 +47,13 @@ const site = {
   publisher: { "@id": org["@id"] },
 };
 const page = {
-  "@type": id === "faq" ? "FAQPage" : "WebPage",
+  "@type": id === "support" ? "FAQPage" : "WebPage",
   name: title,
   url,
   inLanguage: code(l),
   description,
   isPartOf: { "@id": site["@id"] },
-  ...(id === "faq"
+  ...(id === "support"
     ? {
         mainEntity: questions(l).map(({ name, text }) => ({
           "@type": "Question",
