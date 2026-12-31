@@ -1,0 +1,53 @@
+name: OnHunt marketing
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      operation:
+        type: choice
+        description: Marketing release
+        required: true
+        default: deploy
+        options: [deploy, rollback]
+permissions:
+  contents: read
+concurrency:
+  group: marketing-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ASTRO_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        if: inputs.operation != 'rollback'
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Validate release
+        if: inputs.operation != 'rollback'
+        run: |
+          npm ci
+          npm run lint
+          npm run check
+          npm run build
+          npm test
+          bash scripts/releases.sh
+          python3 -c 'from pathlib import Path; import xml.etree.ElementTree as ET; [ET.parse(p) for p in Path("dist").rglob("*.xml")]'
+      - name: Switch marketing release and verify
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.MARKETING_READY == '1'
+        env:
+          HOST: ${{ vars.MARKETING_HOST }}
+          PORT: ${{ vars.MARKETING_PORT }}
+          ACCOUNT: ${{ vars.MARKETING_USER }}
+          DEPLOY_KEY: ${{ secrets.MARKETING_KEY }}
+          HOST_KEYS: ${{ secrets.MARKETING_KNOWN_HOSTS }}
+          OPERATION: ${{ inputs.operation || 'deploy' }}
+        run: bash deploy/publish.sh
