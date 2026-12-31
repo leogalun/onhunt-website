@@ -1,0 +1,74 @@
+---
+import { catalog, type Lang } from "../site";
+interface Props {
+  l: Lang;
+  label: string;
+}
+const { l, label } = Astro.props;
+const t = catalog[l];
+---
+
+<dialog aria-label={label}>
+  <form method="dialog">
+    <button aria-label={t.closePreview}>
+      <svg
+        aria-hidden="true"
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path d="M5 5l14 14M5 19 19 5" />
+      </svg>
+    </button>
+  </form>
+  <div
+    class="full-shot"
+    tabindex="0"
+    role="region"
+    aria-label={t.example}
+  ></div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>(".journey dialog");
+  if (dialog) {
+    const viewport = dialog.querySelector<HTMLDivElement>(".full-shot")!;
+    document
+      .querySelectorAll<HTMLAnchorElement>(".journey .browser")
+      .forEach((link) => {
+        link.addEventListener("click", (event) => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+            return;
+          const thumb = link.querySelector("img")!;
+          const image = new Image();
+          image.alt = thumb.alt;
+          image.src = thumb.src;
+          event.preventDefault();
+          viewport.replaceChildren(image);
+          dialog.showModal();
+          const style = getComputedStyle(thumb);
+          const center = (key: string) =>
+            parseFloat(style.getPropertyValue(key)) / 100;
+          // Center the individual job card on phones rather than the gap between columns.
+          const screen =
+            link.closest<HTMLElement>("[data-screen]")?.dataset.screen;
+          const x =
+            screen === "applications"
+              ? 0.28
+              : screen === "offer"
+                ? 0.88
+                : center("--x");
+          viewport.scrollLeft =
+            viewport.scrollWidth * x - viewport.clientWidth / 2;
+          viewport.scrollTop =
+            viewport.scrollHeight * center("--y") - viewport.clientHeight / 2;
+        });
+      });
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+</script>

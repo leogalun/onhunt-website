@@ -1,19 +1,20 @@
-.home {
+main {
   --space: clamp(80px, 9vw, 140px);
   --measure: 1060px;
 }
-.home :is(.journey, .feedback, .options, .posts, .faq) {
+.home .journey,
+main > :is(.feedback, .options, .posts, .faq) {
   margin-block: var(--space);
 }
-.home :is(.journey, .options, .posts, .faq) > h2 {
+main :is(.journey, .options, .posts, .faq) > h2 {
   text-align: center;
   margin: 0 auto 54px;
 }
-.home .more {
+.more {
   font-size: 16px;
   text-decoration: none;
 }
-.home .more:hover {
+.more:hover {
   text-decoration: underline;
 }
 .journey .steps {
@@ -41,6 +42,7 @@
   width: 50%;
 }
 .journey .browser {
+  display: block;
   position: relative;
   isolation: isolate;
   width: 100%;
@@ -59,28 +61,45 @@
   top: 50%;
   transform: translate(calc(-1 * var(--x)), calc(-1 * var(--y)));
 }
-.journey [data-screen="setup"] img {
+[data-screen="setup"] .browser img {
   width: 268%;
   --x: 50%;
   --y: 49%;
 }
-.journey [data-screen="applications"] img {
+[data-screen="applications"] .browser img {
   --x: 39%;
   --y: 49%;
 }
-.journey [data-screen="offer"] img {
+[data-screen="offer"] .browser img {
   --x: 78%;
   --y: 49%;
 }
-.journey [data-screen="resumes"] img {
+[data-screen="resumes"] .browser img {
   --x: 41%;
   --y: 35%;
   width: 205%;
 }
-.journey [data-screen="cover-letters"] img {
+[data-screen="cover-letters"] .browser img {
   --x: 41%;
   --y: 35%;
   width: 205%;
+}
+[data-screen="profile"] .browser img {
+  --x: 41%;
+  --y: 38%;
+  width: 205%;
+}
+:is(
+    [data-screen="personal"],
+    [data-screen="experience"],
+    [data-screen="skills"],
+    [data-screen="review"]
+  )
+  .browser
+  img {
+  --x: 50%;
+  --y: 41%;
+  width: 235%;
 }
 .enlarge {
   position: absolute;
@@ -106,7 +125,7 @@
 }
 .feedback .wrap,
 .home .options,
-.home .posts {
+.posts {
   max-width: var(--measure);
 }
 .feedback .wrap {
@@ -189,22 +208,22 @@
   margin: 0 0 0 8px;
   flex-shrink: 0;
 }
-.home .posts > div {
+.posts > div {
   gap: 6%;
 }
-.home .posts h3 {
+.posts h3 {
   font-size: clamp(23px, 2vw, 29px);
   line-height: 1.32;
   text-wrap: pretty;
   margin: 0;
 }
-.home .posts img {
+.posts img {
   margin-bottom: 26px;
 }
-.home .faq details {
+.faq details {
   padding-block: 15px;
 }
-.home .faq > .more {
+.faq > .more {
   margin: 26px 0 0;
 }
 @media (max-width: 1050px) {
@@ -238,13 +257,13 @@
     gap: 32px;
     max-width: 600px;
   }
-  .home :is(.journey, .posts, .faq) > h2 {
+  main :is(.journey, .posts, .faq) > h2 {
     margin-bottom: 32px;
   }
-  .home .posts > div {
+  .posts > div {
     gap: 40px;
   }
-  .home .faq summary {
+  .faq summary {
     font-size: 19px;
   }
   .privacy-note {
@@ -253,7 +272,7 @@
   }
 }
 @media (max-width: 760px) {
-  .home {
+  main {
     --space: 74px;
   }
   .choices {
@@ -287,10 +306,10 @@
   .privacy-note .more {
     margin: 0;
   }
-  .home .faq details {
+  .faq details {
     padding-block: 8px;
   }
-  .home .posts img {
+  .posts img {
     margin-bottom: 16px;
   }
   .feedback figure {

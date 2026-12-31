@@ -1,4 +1,6 @@
 ---
+import Viewer from "./Viewer.astro";
+import Zoom from "./Zoom.astro";
 import { catalog, path, type Lang } from "../site";
 interface Props {
   l: Lang;
@@ -15,7 +17,7 @@ const prefix = setup ? "setup" : "stage";
 
 <section
   id="explore"
-  class:list={["demo", { journey: !setup }]}
+  class="demo journey"
 
   aria-label={setup ? t.onboarding : t.journey}
 >
@@ -41,31 +43,11 @@ const prefix = setup ? "setup" : "stage";
             )}
           </div>
           <figure>
-            <a class:list={["browser", { portrait: setup }]} href={src}>
-              <img
-                loading={setup && n === 1 ? "eager" : "lazy"}
-                src={src}
-                width="1800"
-                height="1096"
-                alt={`OnHunt · ${title} · ${t.example}`}
-              />
-              {!setup && (
-                <svg
-                  class="enlarge"
-                  aria-hidden="true"
-                  width="36"
-                  height="36"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                >
-                  <circle cx="10" cy="10" r="7" />
-                  <path d="m15 15 6 6M7 10h6m-3-3v6" />
-                </svg>
-              )}
-            </a>
+            <Zoom
+              src={src}
+              eager={setup && n === 1}
+              alt={`OnHunt · ${title} · ${t.example}`}
+            />
             <figcaption>
               {t.example} · Lea Novak {!setup && n > 1 && " · Lunora"}
             </figcaption>
@@ -74,72 +56,9 @@ const prefix = setup ? "setup" : "stage";
       );
     })}
   </div>
-  {!setup && (
-    <dialog aria-label={t.journey}>
-      <form method="dialog">
-        <button aria-label={t.closePreview}>
-          <svg
-            aria-hidden="true"
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <path d="M5 5l14 14M5 19 19 5" />
-          </svg>
-        </button>
-      </form>
-      <div
-        class="full-shot"
-        tabindex="0"
-        role="region"
-        aria-label={t.example}
-      ></div>
-    </dialog>
-  )}
+  <Viewer {l} label={setup ? t.onboarding : t.journey} />
 </section>
-
 <script>
-  const dialog = document.querySelector<HTMLDialogElement>(".journey dialog");
-  if (dialog) {
-    const viewport = dialog.querySelector<HTMLDivElement>(".full-shot")!;
-    document
-      .querySelectorAll<HTMLAnchorElement>(".journey .browser")
-      .forEach((link) => {
-        link.addEventListener("click", (event) => {
-          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
-            return;
-          const thumb = link.querySelector("img")!;
-          const image = new Image();
-          image.alt = thumb.alt;
-          image.src = thumb.src;
-          event.preventDefault();
-          viewport.replaceChildren(image);
-          dialog.showModal();
-          const style = getComputedStyle(thumb);
-          const center = (key: string) =>
-            parseFloat(style.getPropertyValue(key)) / 100;
-          // Center the individual job card on phones rather than the gap between columns.
-          const screen = link.closest("details")?.dataset.screen;
-          const x =
-            screen === "applications"
-              ? 0.28
-              : screen === "offer"
-                ? 0.88
-                : center("--x");
-          viewport.scrollLeft =
-            viewport.scrollWidth * x - viewport.clientWidth / 2;
-          viewport.scrollTop =
-            viewport.scrollHeight * center("--y") - viewport.clientHeight / 2;
-        });
-      });
-    dialog.addEventListener("click", (event) => {
-      if (event.target === dialog) dialog.close();
-    });
-  }
-
   document
     .querySelectorAll<HTMLDetailsElement>(".steps details")
     .forEach((step) => {

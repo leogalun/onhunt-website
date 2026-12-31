@@ -23,7 +23,10 @@ import {
 import { packages, costs } from "../pricing";
 import Head from "../components/Head.astro";
 import Options from "../components/Options.astro";
-import "../homepage.css";
+import "../sections.css";
+import "../interior.css";
+import Viewer from "../components/Viewer.astro";
+import Zoom from "../components/Zoom.astro";
 import Feedback from "../components/Feedback.astro";
 import ExternalIcon from "../components/ExternalIcon.astro";
 import Walkthrough from "../components/Walkthrough.astro";
@@ -263,7 +266,7 @@ const date = (d: Date) =>
           <Options {l} />
         </>
       ) : (
-        <div class="wrap inner">
+        <div class:list={["wrap inner", { policy: isLegal }]}>
           <nav class="crumbs">
             {crumbs.slice(0, -1).map((c) => (
               <a href={c.url}>{c.name}</a>
@@ -286,12 +289,12 @@ const date = (d: Date) =>
                   t.updated + " " + date(entry.data.updated)}
               </p>
               <p class="lead">{entry.data.summary}</p>
-              <aside>
-                <b>{t.contents}</b>
+              <details class="contents">
+                <summary>{t.contents}</summary>
                 {rendered.headings.map((h) => (
                   <a href={"#" + h.slug}>{h.text}</a>
                 ))}
-              </aside>
+              </details>
               <Content />
               <a class="more" href={entry.data.source}>
                 {new URL(entry.data.source).hostname} <ExternalIcon />
@@ -307,9 +310,7 @@ const date = (d: Date) =>
               >
                 <div>
                   <h1>{t[id]}</h1>
-                  {body(id).map((text, i) => (
-                    <p class:list={{ lead: !i }}>{text}</p>
-                  ))}
+                  <p class="lead">{body(id)[0]}</p>
                   {preview && (
                     <a class="btn" href={signup}>
                       {t.start} →
@@ -329,11 +330,30 @@ const date = (d: Date) =>
                   </div>
                 )}
                 {preview && (
-                  <a href={`/shots/${l}-${shots[preview]}.webp`}>
-                    <Preview {l} tab={preview} />
-                  </a>
+                  <div class="journey" data-screen={shots[preview]}>
+                    <Zoom
+                      src={`/shots/${l}-${shots[preview]}.webp`}
+                      alt={`OnHunt · ${t[preview]} · ${t.example}`}
+                      eager
+                    />
+                    <Viewer {l} label={t[id]} />
+                  </div>
                 )}
               </div>
+              {id !== "pricing" && body(id).length > 1 && (
+                <div
+                  class:list={[
+                    "discussion",
+                    { tip: !!preview || id === "claude" || id === "chatgpt" },
+                  ]}
+                >
+                  {body(id)
+                    .slice(1)
+                    .map((text) => (
+                      <p>{text}</p>
+                    ))}
+                </div>
+              )}
               {(id === "assess" || id === "tailor") && (
                 <aside class="sample">
                   <b>{t.example}</b>
@@ -370,6 +390,11 @@ const date = (d: Date) =>
               {id === "pricing" && (
                 <section class="price">
                   <h2>{t.packs}</h2>
+                  {body(id)
+                    .slice(1)
+                    .map((text) => (
+                      <p>{text}</p>
+                    ))}
                   <div class="packs">
                     {packages.map((p) => (
                       <div>
@@ -405,25 +430,29 @@ const date = (d: Date) =>
               )}
               {(isLegal || id === "contact" || id === "support") && (
                 <address>
-                  <strong>Mondella d.o.o.</strong>
-                  <br />
-                  Lancova vas 90f, 2284 Videm pri Ptuju, {t.country}
-                  <br />
-                  {id === "notice" && (
-                    <>
-                      {t.tax} 40713377 · {t.reg} 6610595000
-                      <br />
-                    </>
-                  )}
-                  <a href="tel:+38669353717">+386 69 353 717</a>
-                  {Object.entries(contacts).map(([key, email]) => (
-                    <div>
-                      {t[key as Id]} ·{" "}
-                      <a href={"mailto:" + email + "@onhunt.app"}>
-                        {email}@onhunt.app
-                      </a>
-                    </div>
-                  ))}
+                  <div>
+                    <strong>Mondella d.o.o.</strong>
+                    <br />
+                    Lancova vas 90f, 2284 Videm pri Ptuju, {t.country}
+                    <br />
+                    {id === "notice" && (
+                      <>
+                        {t.tax} 40713377 · {t.reg} 6610595000
+                        <br />
+                      </>
+                    )}
+                    <a href="tel:+38669353717">+386 69 353 717</a>
+                  </div>
+                  <div class="contacts">
+                    {Object.entries(contacts).map(([key, email]) => (
+                      <div>
+                        <span>{t[key as Id]}</span>
+                        <a href={"mailto:" + email + "@onhunt.app"}>
+                          {email}@onhunt.app
+                        </a>
+                      </div>
+                    ))}
+                  </div>
                 </address>
               )}
               {id === "deletion" && (
@@ -454,8 +483,8 @@ const date = (d: Date) =>
           <div class="links">
             {links.map((i) => (
               <a href={url(i)}>
-                <strong>{t[i]} →</strong>
-                <p>{body(i)[0]}</p>
+                <strong>{t[i]}</strong>
+                <span aria-hidden="true">→</span>
               </a>
             ))}
           </div>
@@ -484,7 +513,7 @@ const date = (d: Date) =>
                     height="200"
                     alt=""
                   />
-                  {!home && (
+                  {id === "blog" && !entry && (
                     <b>
                       {t[a.category]} · {date(a.date)}
                     </b>
@@ -494,7 +523,7 @@ const date = (d: Date) =>
                   ) : (
                     <h3>{a.title}</h3>
                   )}
-                  {!home && <p>{a.summary}</p>}
+                  {id === "blog" && !entry && <p>{a.summary}</p>}
                 </a>
               ))}
           </div>
