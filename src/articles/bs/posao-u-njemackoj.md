@@ -6,7 +6,7 @@ slug: posao-u-njemackoj
 title: "Kako provjeriti oglas za posao u Njemačkoj"
 summary: "Prije slanja CV-ja razjasni mjesto rada, jezik i dokumente. Napravi kratku evidenciju odgovora za svaki konkurs."
 tags: ["Njemačka", "konkurs"]
-source: https://www.arz.gov.ba/hr/zaposljavanje-u-njemackoj
+source: https://arz.gov.ba/bs/zaposljavanje-u-njemackoj
 date: 2026-12-31
 ---
 
