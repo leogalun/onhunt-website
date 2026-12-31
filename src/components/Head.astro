@@ -1,0 +1,148 @@
+---
+import {
+  origin,
+  languages,
+  code,
+  prefix,
+  catalog,
+  questions,
+  type Lang,
+  type Id,
+} from "../site";
+import type { CollectionEntry } from "astro:content";
+interface Props {
+  l: Lang;
+  id: Id;
+  entry?: CollectionEntry<"articles">;
+  variants: Partial<Record<Lang, string>>;
+  crumbs: { name: string; url: string }[];
+}
+const { l, id, entry, variants, crumbs } = Astro.props;
+const article = entry?.data,
+  t = catalog[l],
+  title = (article?.title || t[id]) + " | OnHunt";
+const description = article?.summary || t[`${id}Text`].split("~")[0],
+  url = origin + variants[l],
+  image = origin + "/social/" + l + ".png";
+const org = {
+  "@type": "Organization",
+  "@id": origin + "/#company",
+  name: "Mondella d.o.o.",
+  url: origin + "/",
+  logo: origin + "/logo.svg",
+};
+const site = {
+  "@type": "WebSite",
+  "@id": origin + "/#site",
+  name: "OnHunt",
+  url: origin + "/",
+  publisher: { "@id": org["@id"] },
+};
+const page = {
+  "@type": id === "faq" ? "FAQPage" : "WebPage",
+  name: title,
+  url,
+  inLanguage: code(l),
+  description,
+  isPartOf: { "@id": site["@id"] },
+  ...(id === "faq"
+    ? {
+        mainEntity: questions(l).map(({ name, text }) => ({
+          "@type": "Question",
+          name,
+          acceptedAnswer: { "@type": "Answer", text },
+        })),
+      }
+    : {}),
+};
+const graph: unknown[] = [org, site, page];
+if (id === "home")
+  graph.push({
+    "@type": "SoftwareApplication",
+    name: "OnHunt",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    description,
+    url: origin + "/",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "EUR",
+      name: t.tracker,
+    },
+  });
+if (crumbs.length > 1)
+  graph.push({
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map(({ name, url }, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name,
+      item: origin + url,
+    })),
+  });
+if (article)
+  graph.push({
+    "@type": "BlogPosting",
+    headline: article.title,
+    description,
+    image,
+    url,
+    datePublished: article.date,
+    dateModified: article.updated || article.date,
+    author: org,
+    inLanguage: code(l),
+    keywords: article.tags,
+  });
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="theme-color" content="#13599A" />
+<link
+  rel="alternate"
+  type="application/rss+xml"
+  href={prefix(l) + "feed.xml"}
+  title={"OnHunt · " + t.blog}
+/>
+{id === "missing" ? (
+  <meta name="robots" content="noindex" />
+) : (
+  <>
+    <link rel="canonical" href={url} />
+    {languages.map(
+      (k) =>
+        variants[k] && (
+          <link
+            rel="alternate"
+            hreflang={code(k)}
+            href={origin + variants[k]}
+          />
+        ),
+    )}
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={origin + (variants.en || variants[l])}
+    />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:type" content={article ? "article" : "website"} />
+    <meta property="og:site_name" content="OnHunt" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@graph": graph,
+      }).replaceAll("<", "\\u003c")}
+    />
+  </>
+)}

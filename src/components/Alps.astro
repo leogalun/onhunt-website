@@ -1,0 +1,91 @@
+---
+const forest = Array.from({ length: 95 }, (_, i) => {
+  const x = i * 6;
+  const y = 352 + x * 0.5 + Math.sin(i * 0.22) * 12;
+  return { x, y, h: 14 + Math.abs(Math.cos(i * 17)) * 38 };
+});
+---
+
+<svg
+  class="alps"
+  aria-hidden="true"
+  viewBox="0 0 1600 620"
+  preserveAspectRatio="none"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <defs>
+    <path
+      id="pine"
+      d="M0 0 -7 21 -3 19 -12 34 -5 31 -15 48 -2 45 -2 52 2 52 2 45 15 48 5 31 12 34 3 19 7 21Z"
+    />
+    <g id="trees">
+      {forest.map(({ x, y, h }) => (
+        <use
+          href="#pine"
+          transform={`translate(${x} ${y - h}) scale(${h / 50})`}
+        />
+      ))}
+    </g>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#ffbf51" />
+      <stop offset="1" stop-color="#fff3c8" />
+    </linearGradient>
+    <g id="cloud">
+      <path
+        fill="#fff"
+        d="M0 35Q8 23 38 25Q54 0 85 10C100 -8 146 -3 156 23Q190 22 199 35Z"
+      />
+    </g>
+  </defs>
+  <circle fill="url(#sun)" cx="1315" cy="219" r="77" />
+  <use href="#cloud" transform="translate(20 100) scale(1.3)" />
+  <use href="#cloud" transform="translate(1150 196) scale(.8)" />
+  <use href="#cloud" transform="translate(1450 114)" />
+  <use href="#cloud" transform="translate(350 216) scale(.72)" />
+  <path
+    fill="#d5eafa"
+    d="M0 220 145 242 267 171 311 204 352 189 584 328 1011 339 1187 232 1309 269 1460 198 1600 271V620H0Z"
+  />
+  <path
+    fill="#a6d0f2"
+    d="M0 222 80 159 210 267 318 234 436 316 890 404 1190 341 1370 236 1402 247 1492 168 1600 236V620H0Z"
+  />
+  <path
+    fill="#eff9ff"
+    d="M12 213 80 159 152 219 101 197 119 220 78 184 69 202 52 199ZM1402 247 1492 168 1580 224 1511 197 1520 220 1488 195 1440 246 1454 216Z"
+  />
+  <path
+    fill="#83b9e8"
+    d="M0 193 87 259 123 241 275 328 398 291 683 420 1252 353 1390 304 1526 256 1600 205V620H0Z"
+  />
+  <path
+    fill="#5598cf"
+    d="M0 269Q64 267 243 380L574 450 955 481 1366 367 1600 283V620H0Z"
+  />
+  <g fill="#367db8">
+    <use href="#trees" />
+    <use href="#trees" transform="translate(1600 -10) scale(-1 1)" />
+    <path d="M0 340 350 502H1270L1600 332V620H0Z" />
+  </g>
+  <g fill="#195990">
+    <use href="#trees" transform="translate(0 26) scale(.9 1.07)" />
+    <use href="#trees" transform="translate(1600 10) scale(-1 1.12)" />
+    <path d="M0 399 370 584H1240L1600 399V620H0Z" />
+  </g>
+  <g fill="#113e6a">
+    {[15, 66, 119, 154, 214, 1380, 1440, 1490, 1555, 1593].map((x, i) => (
+      <use
+        href="#pine"
+        transform={`translate(${x} ${[288, 367, 396, 427, 481, 486, 445, 389, 329, 264][i]}) scale(${[7, 5, 5, 4, 3, 3, 4, 5, 6, 8][i]})`}
+      />
+    ))}
+    <path d="M0 464 400 620H0ZM1600 472 1330 620H1600Z" />
+  </g>
+  <path
+    fill="none"
+    stroke="#255781"
+    stroke-width="3"
+    stroke-linecap="round"
+    d="M243 102q10 -3 17 6 3 -11 16 -14 M291 126q8 -3 13 4 3 -8 12 -11 M306 70q12 -1 19 8 4 -12 18 -13"
+  />
+</svg>

@@ -1,0 +1,93 @@
+import en from "./locales/en.json";
+import de from "./locales/de.json";
+import sl from "./locales/sl.json";
+import hr from "./locales/hr.json";
+import sr from "./locales/sr.json";
+import bs from "./locales/bs.json";
+export const catalog = { en, de, sl, hr, sr, bs };
+export type Lang = keyof typeof catalog;
+export const languages = Object.keys(catalog) as Lang[];
+export const ids = [
+  "home",
+  "features",
+  "tracker",
+  "profile",
+  "cv",
+  "letter",
+  "assess",
+  "generate",
+  "tailor",
+  "reminders",
+  "integrations",
+  "claude",
+  "mcp",
+  "pricing",
+  "about",
+  "contact",
+  "support",
+  "faq",
+  "blog",
+  "guides",
+  "resources",
+  "notice",
+  "privacy",
+  "terms",
+  "cookies",
+  "payments",
+  "processors",
+  "deletion",
+  "accessibility",
+  "missing",
+] as const;
+export type Id = (typeof ids)[number];
+export const code = (l: Lang) => (l === "sr" ? "sr-Latn" : l);
+export const origin = "https://onhunt.app";
+export const app = "https://app.onhunt.app";
+export const integrations = {
+  claude: "https://claude.ai/directory/onhunt",
+  mcp: "https://mcp.onhunt.app/mcp",
+  chatgpt: null as string | null,
+};
+export const nav = [
+  "features",
+  "integrations",
+  "pricing",
+  "resources",
+] as const;
+export const tools = ids.slice(2, 10),
+  legal = ids.slice(21, -1);
+export const groups = {
+  features: tools,
+  integrations: ["claude", "mcp"],
+  resources: ["guides", "blog", "faq", "support"],
+  about: ["contact", "pricing", "privacy", "accessibility"],
+} satisfies Partial<Record<Id, readonly Id[]>>;
+export const slug = (s: string) =>
+  s
+    .toLowerCase()
+    .replaceAll("ß", "ss")
+    .replaceAll("đ", "dj")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/-$/, "");
+export const prefix = (l: Lang) => (l === "en" ? "/" : "/" + l + "/");
+export function path(l: Lang, id: Id, article?: string) {
+  const part =
+    id === "home" ? "" : id === "missing" ? "404/" : slug(catalog[l][id]) + "/";
+  return prefix(l) + part + (article ? article + "/" : "");
+}
+export const questions = (l: Lang) =>
+  (["pricing", "integrations", "cv", "support", "reminders"] as const).map(
+    (id, i) => ({
+      name: catalog[l].questions.split(";")[i],
+      text: catalog[l][`${id}Text`].replaceAll("~", " "),
+      id,
+    }),
+  );
+export const shots = {
+  tracker: "applications",
+  profile: "profile",
+  cv: "resumes",
+  letter: "cover-letters",
+} as const;

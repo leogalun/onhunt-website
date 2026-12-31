@@ -1,0 +1,39 @@
+---
+import { catalog, shots, type Lang } from "../site";
+interface Props {
+  l: Lang;
+  tab: keyof typeof shots;
+  hero?: boolean;
+}
+const { l, tab, hero } = Astro.props,
+  t = catalog[l];
+---
+
+<figure class:list={["browser", { frame: hero }]}>
+  {hero && (
+    <div class="chrome" aria-hidden="true">
+      <i></i>
+      <i></i>
+      <i></i>
+      <span>app.onhunt.app</span>
+    </div>
+  )}
+  <picture>
+    {hero && (
+      <source
+        media="(max-width:640px)"
+        srcset={`/shots/${l}-mobile.webp`}
+        width="585"
+        height="1104"
+      />
+    )}
+    <img
+      width="1800"
+      height="1096"
+      loading={hero ? "eager" : "lazy"}
+      fetchpriority={hero ? "high" : "auto"}
+      src={`/shots/${l}-${shots[tab]}.webp`}
+      alt={`OnHunt · ${t[tab]} · ${t.example}`}
+    />
+  </picture>
+</figure>

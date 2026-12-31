@@ -1,0 +1,554 @@
+---
+import "@fontsource-variable/manrope";
+import "../style.css";
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import {
+  catalog,
+  code,
+  languages,
+  ids,
+  path,
+  prefix,
+  nav,
+  groups,
+  legal,
+  tools,
+  shots,
+  app,
+  questions,
+  integrations,
+  type Lang,
+  type Id,
+} from "../site";
+import { packages, costs } from "../pricing";
+import Head from "../components/Head.astro";
+import Alps from "../components/Alps.astro";
+import Preview from "../components/Preview.astro";
+interface Props {
+  l: Lang;
+  id: Id;
+  entry?: CollectionEntry<"articles">;
+  articles: CollectionEntry<"articles">[];
+}
+export async function getStaticPaths() {
+  const articles = (await getCollection("articles")).sort(
+    (a, b) => +b.data.date - +a.data.date,
+  );
+  return languages.flatMap((l) => {
+    function route(id: Id, entry?: CollectionEntry<"articles">) {
+      return {
+        params: {
+          route: path(l, id, entry?.data.slug).slice(1, -1) || undefined,
+        },
+        props: { l, id, entry, articles },
+      };
+    }
+    return [
+      ...ids.map((id) => route(id)),
+      ...articles.filter((a) => a.data.lang === l).map((a) => route("blog", a)),
+    ];
+  });
+}
+const { l, id, entry, articles } = Astro.props;
+const t = catalog[l],
+  url = (i: Id) => path(l, i),
+  body = (i: Id) => t[`${i}Text`].split("~"),
+  home = id === "home",
+  isLegal = legal.includes(id);
+const variants: Partial<Record<Lang, string>> = {};
+for (const k of languages) {
+  const a =
+    entry &&
+    articles.find(
+      (x) => x.data.lang === k && x.data.topic === entry.data.topic,
+    );
+  if (!entry || a) variants[k] = path(k, id, a?.data.slug);
+}
+const parent = tools.includes(id)
+  ? "features"
+  : ["mcp", "claude"].includes(id)
+    ? "integrations"
+    : ["blog", "guides"].includes(id)
+      ? "resources"
+      : null;
+const crumbs = [{ name: "OnHunt", url: url("home") }];
+if (parent) crumbs.push({ name: t[parent], url: url(parent) });
+if (!home) crumbs.push({ name: t[id], url: url(id) });
+if (entry) crumbs.push({ name: entry.data.title, url: variants[l]! });
+const local = articles.filter((a) => a.data.lang === l && a.id !== entry?.id);
+const rendered = entry ? await render(entry) : null,
+  Content = rendered?.Content;
+const preview = (
+  {
+    tracker: "tracker",
+    profile: "profile",
+    cv: "cv",
+    letter: "letter",
+    assess: "cv",
+    tailor: "cv",
+    generate: "letter",
+    reminders: "tracker",
+  } as Partial<Record<Id, keyof typeof shots>>
+)[id];
+const related: Partial<Record<Id, Id[]>> = {
+  tracker: ["reminders", "cv"],
+  profile: ["cv", "letter"],
+  cv: ["tailor", "assess"],
+  letter: ["generate", "cv"],
+  assess: ["tailor", "pricing"],
+  generate: ["letter", "pricing"],
+  tailor: ["assess", "pricing"],
+  reminders: ["tracker", "support"],
+  claude: ["mcp", "pricing"],
+  mcp: ["claude", "privacy"],
+  pricing: ["payments", "integrations"],
+  about: ["privacy", "contact"],
+  support: ["deletion", "faq"],
+  contact: ["support", "notice"],
+  resources: ["guides", "blog", "faq"],
+  guides: ["tracker", "profile", "cv", "letter", "reminders"],
+};
+const links = entry
+  ? [entry.data.category]
+  : id === "features"
+    ? tools
+    : id === "integrations"
+      ? groups.integrations
+      : related[id] || [];
+const signup = app + "/auth/register";
+const contacts = {
+  contact: "hello",
+  support: "support",
+  payments: "billing",
+  privacy: "privacy",
+} as const;
+const date = (d: Date) =>
+  d.toLocaleDateString(code(l), { dateStyle: "long", timeZone: "UTC" });
+---
+
+<!doctype html>
+<html lang={code(l)}>
+  <head>
+    <Head {l} {id} {entry} {variants} {crumbs} />
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      {t.skip}
+    </a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href={url("home")}>
+          <img src="/logo.svg" width="146" height="38" alt="OnHunt" />
+        </a>
+        <nav class="desktop">
+          {nav.map((i) => (
+            <a href={url(i)}>{t[i]}</a>
+          ))}
+        </nav>
+        <details class="drop lang">
+          <summary aria-label={t.language}>
+            <svg
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <ellipse cx="12" cy="12" rx="4.3" ry="10" />
+              <path d="M2 12H22" />
+            </svg>
+            {l.toUpperCase()}
+          </summary>
+          <div>
+            {languages.map((k) => (
+              <a
+                lang={code(k)}
+                href={variants[k] || path(k, "blog")}
+                aria-current={k === l ? "page" : undefined}
+              >
+                {catalog[k].name}
+              </a>
+            ))}
+          </div>
+        </details>
+        <a class="desktop" href={app + "/auth/sign-in"}>
+          {t.login}
+        </a>
+        <a class="btn small" href={signup}>
+          {t.start}
+        </a>
+        <details class="drop mobile">
+          <summary aria-label={t.menu}>
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M2 5H22 M2 12H22 M2 19H22" />
+            </svg>
+          </summary>
+          <div>
+            {nav.map((i) => (
+              <a href={url(i)}>{t[i]}</a>
+            ))}
+            <a href={app + "/auth/sign-in"}>{t.login}</a>
+            <a href={signup}>{t.start}</a>
+          </div>
+        </details>
+      </div>
+    </header>
+    <main id="main">
+      {home ? (
+        <>
+          <section class="hero">
+            <div class="sky">
+              <Alps />
+            </div>
+            <div class="intro">
+              <img
+                class="plane"
+                width="300"
+                height="180"
+                src="/flight.svg"
+                alt=""
+              />
+              <h1>
+                {t.first}
+                <br />
+                <em>{t.second}</em>
+              </h1>
+              <p>{t.homeText}</p>
+              <div class="actions">
+                <a class="btn" href={signup}>
+                  {t.start} <span>→</span>
+                </a>
+                <a class="btn light" href="#explore">
+                  <svg
+                    width="21"
+                    height="21"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    fill="none"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="9.5" />
+                    <path d="M12 7v10m-4-4 4 4 4-4" />
+                  </svg>
+                  {t.explore}
+                </a>
+              </div>
+            </div>
+            <Preview {l} tab="tracker" hero />
+          </section>
+          <div class="wrap">
+            <section id="explore" class="demo">
+              <h2>{t.features}</h2>
+              {(Object.keys(shots) as Array<keyof typeof shots>).map(
+                (key, i) => (
+                  <details name="demo" open={i === 1}>
+                    <summary>{t[key]}</summary>
+                    <p>{body(key)[0]}</p>
+                    <a class="more" href={url(key)}>
+                      {t[key]} →
+                    </a>
+                    <Preview {l} tab={key} />
+                  </details>
+                ),
+              )}
+            </section>
+            <div class="duo">
+              {(["integrations", "pricing"] as const).map((i) => (
+                <section>
+                  <b>{i === "integrations" ? "Claude + MCP" : t.credit}</b>
+                  <h2>{t[i]}</h2>
+                  <p>{body(i)[0]}</p>
+                  <a class="more" href={url(i)}>
+                    {t[i]} →
+                  </a>
+                </section>
+              ))}
+            </div>
+            <section class="privacy">
+              <h2>{t.privacy}</h2>
+              <p>{body("privacy")[1]}</p>
+              <a class="more" href={url("privacy")}>
+                {t.privacy} →
+              </a>
+            </section>
+          </div>
+        </>
+      ) : (
+        <div class="wrap inner">
+          <nav class="crumbs">
+            {crumbs.slice(0, -1).map((c) => (
+              <a href={c.url}>{c.name}</a>
+            ))}
+            <span>{crumbs.at(-1)?.name}</span>
+          </nav>
+          {entry && Content && rendered ? (
+            <article>
+              <b>
+                {t[entry.data.category]} · {entry.data.tags.join(" / ")}
+              </b>
+              <h1>{entry.data.title}</h1>
+              <p class="by">
+                Mondella d.o.o. ·{" "}
+                <time datetime={entry.data.date.toISOString()}>
+                  {date(entry.data.date)}
+                </time>{" "}
+                · {Math.ceil((entry.body || "").split(/\s+/).length / 200)} min{" "}
+                {entry.data.updated &&
+                  t.updated + " " + date(entry.data.updated)}
+              </p>
+              <p class="lead">{entry.data.summary}</p>
+              <aside>
+                <b>{t.contents}</b>
+                {rendered.headings.map((h) => (
+                  <a href={"#" + h.slug}>{h.text}</a>
+                ))}
+              </aside>
+              <Content />
+              <a class="more" href={entry.data.source}>
+                {new URL(entry.data.source).hostname} ↗
+              </a>
+            </article>
+          ) : (
+            <>
+              <div class:list={["focus", { split: preview }]}>
+                <div>
+                  <h1>{t[id]}</h1>
+                  {body(id).map((text, i) => (
+                    <p class:list={{ lead: !i }}>{text}</p>
+                  ))}
+                  {preview && (
+                    <a class="btn" href={signup}>
+                      {t.start} →
+                    </a>
+                  )}
+                </div>
+                {preview && (
+                  <a href={`/shots/${l}-${shots[preview]}.webp`}>
+                    <Preview {l} tab={preview} />
+                  </a>
+                )}
+              </div>
+              {id === "missing" && (
+                <a class="btn" href={url("home")}>
+                  ← OnHunt
+                </a>
+              )}
+              {id === "claude" && (
+                <a class="btn" href={integrations.claude}>
+                  {t.claude} ↗
+                </a>
+              )}
+              {id === "mcp" && <pre>{integrations.mcp}</pre>}
+              {parent === "integrations" && <p>{t.integrationsText}</p>}
+              {id === "integrations" && integrations.chatgpt && (
+                <a class="btn" href={integrations.chatgpt}>
+                  ChatGPT ↗
+                </a>
+              )}
+              {id === "pricing" && (
+                <section class="price">
+                  <h2>{t.packs}</h2>
+                  <div class="packs">
+                    {packages.map((p) => (
+                      <div>
+                        {p.name}
+                        <strong>{p.credits}</strong>
+                        {t.credit}
+                        {p.quote && (
+                          <p>
+                            {new Intl.NumberFormat(code(l), {
+                              style: "currency",
+                              currency: p.quote.currency,
+                            }).format(p.quote.minor / 100)}
+                          </p>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                  <table>
+                    <caption>{t.cost}</caption>
+                    <tbody>
+                      {Object.values(costs).map((n, i) => (
+                        <tr>
+                          <th scope="row">{t.actions.split(";")[i]}</th>
+                          <td>{n}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <p>{t.integrationsText}</p>
+                  <a class="btn" href={app + "/ai-credits"}>
+                    {t.credit} ↗
+                  </a>
+                </section>
+              )}
+              {(isLegal || id === "contact" || id === "support") && (
+                <address>
+                  <strong>Mondella d.o.o.</strong>
+                  <br />
+                  Lancova vas 90f, 2284 Videm pri Ptuju, {t.country}
+                  <br />
+                  {id === "notice" && (
+                    <>
+                      {t.tax} 40713377 · {t.reg} 6610595000
+                      <br />
+                    </>
+                  )}
+                  <a href="tel:+38669353717">+386 69 353 717</a>
+                  {Object.entries(contacts).map(([key, email]) => (
+                    <div>
+                      {t[key as Id]} ·{" "}
+                      <a href={"mailto:" + email + "@onhunt.app"}>
+                        {email}@onhunt.app
+                      </a>
+                    </div>
+                  ))}
+                </address>
+              )}
+              {id === "deletion" && (
+                <a class="more" href={app + "/account"}>
+                  {t.deletion} ↗
+                </a>
+              )}
+              {id === "support" && (
+                <a class="more" href={app + "/auth/forgot-password"}>
+                  {t.login} ↗
+                </a>
+              )}
+              {(["resources", "guides", "cv", "letter"] as Id[]).includes(
+                id,
+              ) && (
+                <div class="downloads">
+                  {(["cv", "letter"] as const)
+                    .filter((k) => !preview || k === id)
+                    .map((k) => (
+                      <a class="more" download href={`/examples/${l}-${k}.txt`}>
+                        ↓ {t.download} · {t[k]} (.txt)
+                      </a>
+                    ))}
+                </div>
+              )}
+            </>
+          )}
+          <div class="links">
+            {links.map((i) => (
+              <a href={url(i)}>
+                <strong>{t[i]} →</strong>
+                <p>{body(i)[0]}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+      {(home || ["blog", "resources", "guides"].includes(id) || preview) && (
+        <section class="wrap posts">
+          {(home || id !== "blog" || entry) && (
+            <h2>
+              <a href={url(entry ? "blog" : "resources")}>
+                {entry ? t.blog : t.resources} →
+              </a>
+            </h2>
+          )}
+          <div>
+            {local
+              .filter((a) => !preview || a.data.category === id)
+              .map(({ data: a }) => (
+                <a href={path(l, "blog", a.slug)}>
+                  <img
+                    loading="lazy"
+                    src={"/" + a.category + ".svg"}
+                    width="400"
+                    height="200"
+                    alt=""
+                  />
+                  <b>
+                    {t[a.category]} · {date(a.date)}
+                  </b>
+                  <h3>{a.title}</h3>
+                  <p>{a.summary}</p>
+                </a>
+              ))}
+          </div>
+          {id === "blog" && (
+            <a class="more" href={prefix(l) + "feed.xml"}>
+              RSS
+            </a>
+          )}
+        </section>
+      )}
+      {(home || id === "faq" || id === "support") && (
+        <section class="wrap faq">
+          {id !== "faq" && <h2>{t.faq}</h2>}
+          {questions(l).map((q) => (
+            <details>
+              <summary>{q.name}</summary>
+              <p>{q.text}</p>
+              <a class="more" href={url(q.id)}>
+                {t[q.id]} →
+              </a>
+            </details>
+          ))}
+        </section>
+      )}
+      {!isLegal && id !== "missing" && (
+        <section class="end">
+          <h2>
+            {t.first} {t.second}
+          </h2>
+          <a class="btn" href={signup}>
+            {t.start} →
+          </a>
+        </section>
+      )}
+    </main>
+    <footer>
+      <div class="wrap">
+        <div class="columns">
+          <a href={url("home")}>
+            <img src="/logo.svg" width="140" height="36" alt="OnHunt" />
+          </a>
+          {(Object.keys(groups) as Array<keyof typeof groups>).map((k) => (
+            <div>
+              <a href={url(k)}>
+                <strong>{t[k]}</strong>
+              </a>
+              {groups[k].map((i) => (
+                <a href={url(i)}>{t[i]}</a>
+              ))}
+            </div>
+          ))}
+        </div>
+        <div class="legal">
+          <span>© Mondella d.o.o.</span>
+          {legal.map((i) => (
+            <a href={url(i)}>{t[i]}</a>
+          ))}
+        </div>
+      </div>
+    </footer>
+    <script>
+      document.querySelectorAll<HTMLDetailsElement>(".drop").forEach((d) => {
+        document.addEventListener("click", (e) => {
+          if (!d.contains(e.target as Node)) d.open = false;
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && d.open) {
+            d.open = false;
+            d.querySelector("summary")?.focus();
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
