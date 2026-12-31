@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import { load } from "cheerio";
+import { JSDOM } from "jsdom";
 import assert from "node:assert/strict";
 const root = "https://onhunt.app";
 const files = fs.readdirSync("dist", { recursive: true });
@@ -21,34 +21,40 @@ for (const l of langs) {
 for (const f of files.filter((x) => x.endsWith("index.html"))) {
   const url = "/" + f.slice(0, -10),
     html = read("dist/" + f),
-    $ = load(html);
+    document = new JSDOM(html).window.document,
+    $ = (selector) => document.querySelectorAll(selector);
   assert(
     !/chatgpt|admin@onhunt|sb_secret_|sk_live_|undefined/i.test(html),
     url,
   );
-  const lang = $("html").attr("lang"),
+  const lang = $("html")[0].getAttribute("lang"),
     l = lang.split("-")[0],
-    title = $("title").text(),
-    description = $("meta[name=description]").attr("content");
+    title = $("title")[0].textContent,
+    description = $("meta[name=description]")[0].getAttribute("content");
   assert(
     langs.includes(l) && title && description && $("h1").length === 1,
     url,
   );
   const missing = url.endsWith("/404/");
-  if (missing) assert.equal($("meta[name=robots]").attr("content"), "noindex");
+  if (missing)
+    assert.equal($("meta[name=robots]")[0].getAttribute("content"), "noindex");
   else {
-    assert.equal($("link[rel=canonical]").attr("href"), root + url);
-    assert.equal($('link[hreflang="' + lang + '"]').attr("href"), root + url);
+    assert.equal($("link[rel=canonical]")[0].getAttribute("href"), root + url);
+    assert.equal(
+      $('link[hreflang="' + lang + '"]')[0].getAttribute("href"),
+      root + url,
+    );
     assert.equal($("link[hreflang=x-default]").length, 1);
     assert(
       fs.existsSync(
         "dist" +
-          new URL($('meta[property="og:image"]').attr("content")).pathname,
+          new URL($('meta[property="og:image"]')[0].getAttribute("content"))
+            .pathname,
       ),
     );
-    const graph = JSON.parse($('script[type="application/ld+json"]').text())[
-      "@graph"
-    ];
+    const graph = JSON.parse(
+      $('script[type="application/ld+json"]')[0].textContent,
+    )["@graph"];
     assert(
       graph.some((g) => g["@type"] === "WebPage" || g["@type"] === "FAQPage"),
     );
@@ -74,12 +80,17 @@ for (const { url, $, article, missing } of pages.values()) {
     "a[href],link[href],img[src],script[src],source[srcset]",
   )) {
     const ref =
-      $(node).attr("href") || $(node).attr("src") || $(node).attr("srcset");
+      node.getAttribute("href") ||
+      node.getAttribute("src") ||
+      node.getAttribute("srcset");
     const u = new URL(ref, root + url);
     if (u.origin !== root) continue;
     links++;
     const other = pages.get(u.pathname);
-    if ($(node).attr("hreflang") && $(node).attr("hreflang") !== "x-default")
+    if (
+      node.getAttribute("hreflang") &&
+      node.getAttribute("hreflang") !== "x-default"
+    )
       assert(
         other?.$('link[hreflang][href="' + root + url + '"]').length,
         "reciprocity " + url + " " + ref,
@@ -132,8 +143,8 @@ for (const l of langs) {
       posts
         .sort(
           (a, b) =>
-            Date.parse(b.$("time").attr("datetime")) -
-            Date.parse(a.$("time").attr("datetime")),
+            Date.parse(b.$("time")[0].getAttribute("datetime")) -
+            Date.parse(a.$("time")[0].getAttribute("datetime")),
         )
         .map(
           ({ title, url, description, $ }) =>
@@ -148,7 +159,7 @@ for (const l of langs) {
             "</guid><description>" +
             esc(description) +
             "</description><pubDate>" +
-            new Date($("time").attr("datetime")).toUTCString() +
+            new Date($("time")[0].getAttribute("datetime")).toUTCString() +
             "</pubDate></item>",
         )
         .join("") +
