@@ -62,7 +62,7 @@
   "claudeText": "Open OnHunt in the Claude directory, connect your account and review the permissions. Try a read-only request first.~“Which saved jobs close in the next seven days? Sort them by deadline, link to each opportunity and leave my workspace unchanged.”",
   "mcpText": "Model Context Protocol (MCP) lets compatible assistants read selected workspace data and save opportunities or document variations with your permission.~In a client with remote MCP and OAuth support, add this server URL. Sign in to OnHunt and check access before approving. Job searches rely on your assistant’s own search tools.",
   "pricingText": "Track applications, edit documents and export PDFs for free. Built-in AI uses credits per action. Your first successful CV import during setup is free.~Complimentary credits go first. Purchased credits never expire. Check AI Credits in your account for current availability and prices. Only buy there if live checkout is enabled.",
-  "packs": "Configured packages · live prices unconfirmed",
+  "packs": "Credit packages · check availability in the app",
   "actions": "Improve a CV bullet;Suggest profile text;Improve a letter;Repeat CV import;Generate a letter;Tailor a letter;Translate a letter;Assess a letter;Assess a CV;Tailor a CV;Advanced letter assessment;Advanced CV assessment",
   "aboutText": "OnHunt is a private job-search workspace from Mondella d.o.o. in Slovenia. We built it for people juggling several applications, languages and versions of the same CV.~Keep a record you control, from a first internship to a move abroad. Choose manual editing, built-in AI or a connected assistant for each task.",
   "contactText": "For general questions, partnerships or feedback, contact Mondella d.o.o. Choose the most relevant address below.",
@@ -80,5 +80,10 @@
   "paymentsText": "This site takes no payments. Where available, credits are a one-off purchase in the app. Check the currency, total and quantity before confirming. You can leave checkout before payment.~For cancellation, withdrawal, duplicate charges or a refund request, email billing with the order reference and date. Never send card details. Statutory withdrawal and remedies for faulty services are preserved. External subscriptions must be managed with their provider.",
   "processorsText": "Supabase supports authentication, database records and private file storage. OpenAI processes relevant inputs when you request built-in AI.~Stripe is configured for web checkout where enabled. Your chosen external assistant processes shared data under its own terms. Contact us for provider and transfer information.",
   "deletionText": "Export any PDFs you want to keep. In Account, choose Delete account, verify your sign-in and confirm permanent deletion. This removes your account, workspace records and uploaded files.~If deletion fails, retry or contact privacy. Ask separately for a copy of your data. Copies already sent to employers or assistants are outside your workspace.",
-  "accessibilityText": "We aim for WCAG 2.2 AA. Use Tab to move through links and Enter to open menus. The site respects reduced motion and includes text explanations alongside screenshots.~If a barrier prevents access, send the page address, device and task to support. Tell us which alternative format would help."
+  "accessibilityText": "We aim for WCAG 2.2 AA. Use Tab to move through links and Enter to open menus. The site respects reduced motion and includes text explanations alongside screenshots.~If a barrier prevents access, send the page address, device and task to support. Tell us which alternative format would help.",
+  "assistant": "Your AI assistant",
+  "builtin": "Built-in AI",
+  "draft": "I worked on the ticket app.",
+  "advice": "What did you test, and with whom? Add the result only if you can verify it.",
+  "revision": "I tested mobile ticket purchases with eight commuters and showed the team two steps they found confusing."
 }

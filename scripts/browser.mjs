@@ -1,0 +1,145 @@
+import http from "node:http";
+import fs from "node:fs";
+import { chromium } from "playwright";
+import { AxeBuilder } from "@axe-core/playwright";
+import assert from "node:assert/strict";
+const files = fs.readdirSync("dist", { recursive: true });
+const server = http.createServer((req, res) => {
+  let path = new URL(req.url, "http://localhost").pathname.slice(1);
+  if (!path || path.endsWith("/")) path += "index.html";
+  if (!files.includes(path)) {
+    res.statusCode = 404;
+    path = (path.match(/^(de|sl|hr|bs|sr)\//)?.[0] || "") + "404/index.html";
+  }
+  const ext = path.split(".").at(-1);
+  res.setHeader(
+    "content-type",
+    {
+      html: "text/html;charset=utf-8",
+      js: "application/javascript",
+      css: "text/css",
+      svg: "image/svg+xml",
+      woff2: "font/woff2",
+    }[ext] || "image/" + ext,
+  );
+  res.end(fs.readFileSync("dist/" + path));
+});
+await new Promise((r) => server.listen(0, "127.0.0.1", r));
+const origin = "http://127.0.0.1:" + server.address().port;
+const b = await chromium.launch({ channel: "chrome" });
+const errors = [];
+let renders = 0,
+  scans = 0;
+try {
+  const routes = files
+    .filter((f) => f.endsWith("index.html"))
+    .map((f) => "/" + f.slice(0, -10));
+  for (const width of [390, 768, 1440, 1920]) {
+    const context = await b.newContext({
+      viewport: { width, height: 900 },
+      reducedMotion: "reduce",
+    });
+    const p = await context.newPage();
+    p.on("pageerror", (e) => errors.push(e.message));
+    p.on("request", (r) => {
+      if (r.url().startsWith("http") && !r.url().startsWith(origin))
+        errors.push(r.url());
+    });
+    for (const url of routes) {
+      const home = /^\/(?:[a-z]{2}\/)?$/.test(url);
+      if (!home && width !== 390 && !(width === 1440 && url.startsWith("/de/")))
+        continue;
+      await p.goto(origin + url);
+      await p.evaluate(() => document.fonts.ready);
+      renders++;
+      if (
+        await p.evaluate(
+          () => document.documentElement.scrollWidth > innerWidth,
+        )
+      )
+        errors.push([width, url, "overflow"]);
+      if (home) {
+        await p.keyboard.press("Tab");
+        assert(
+          await p
+            .locator(".skip")
+            .evaluate((e) => e === document.activeElement),
+        );
+        assert.equal(
+          await p
+            .locator(".plane")
+            .evaluate((e) => getComputedStyle(e).animationName),
+          "none",
+        );
+        if (width === 390) {
+          await p.locator(".mobile summary").click();
+          assert(await p.locator(".mobile a").first().isVisible());
+          await p.keyboard.press("Escape");
+          assert(
+            await p
+              .locator(".mobile summary")
+              .evaluate((e) => e === document.activeElement),
+          );
+        }
+        await p.locator(".lang summary").focus();
+        await p.keyboard.press("Enter");
+        assert.equal(await p.locator(".lang a:visible").count(), 6);
+        await p.keyboard.press("Escape");
+        assert.equal(
+          (await p
+            .locator('a[href="https://app.onhunt.app/auth/register"]')
+            .count()) > 0,
+          true,
+        );
+        assert(
+          await p
+            .locator(".frame img")
+            .evaluate((img) => img.complete && img.naturalWidth > 0),
+        );
+      }
+      if (
+        (width === 390 &&
+          (home ||
+            [
+              "/pricing/",
+              "/blog/",
+              "/privacy-policy/",
+              "/404/",
+              "/features/",
+              "/blog/organize-job-search/",
+              "/integrations/",
+              "/faq/",
+              "/cv-builder/",
+            ].includes(url))) ||
+        (home && width === 1440)
+      ) {
+        const result = await new AxeBuilder({ page: p })
+          .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+          .analyze();
+        scans++;
+        for (const v of result.violations)
+          errors.push([width, url, v.id, v.nodes[0].target]);
+      }
+    }
+    await context.close();
+  }
+  const p = await b.newPage({ javaScriptEnabled: false });
+  await p.goto(origin + "/pricing/");
+  await p.locator(".lang summary").click();
+  await p.locator("a[lang=sl]").click();
+  assert.equal(p.url(), origin + "/sl/cenik/");
+  assert.equal(await p.locator("tbody tr").count(), 12);
+  for (const l of ["en", "sl", "de", "hr", "sr", "bs"]) {
+    const r = await p.goto(origin + "/" + l + "/absent/");
+    assert.equal(r.status(), 404);
+    assert.equal(
+      await p.locator("html").getAttribute("lang"),
+      l === "sr" ? "sr-Latn" : l,
+    );
+  }
+  console.log({ renders, scans, errors: errors.slice(0, 20) });
+  assert.equal(errors.length, 0);
+} finally {
+  await b.close();
+  server.close();
+}

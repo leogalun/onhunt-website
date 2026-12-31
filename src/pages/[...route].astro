@@ -22,6 +22,7 @@ import {
 } from "../site";
 import { packages, costs } from "../pricing";
 import Head from "../components/Head.astro";
+import Feedback from "../components/Feedback.astro";
 import Alps from "../components/Alps.astro";
 import Preview from "../components/Preview.astro";
 interface Props {
@@ -146,7 +147,7 @@ const date = (d: Date) =>
           ))}
         </nav>
         <details class="drop lang">
-          <summary aria-label={t.language}>
+          <summary aria-label={l.toUpperCase() + " · " + t.language}>
             <svg
               width="19"
               height="19"
@@ -263,6 +264,7 @@ const date = (d: Date) =>
                 ),
               )}
             </section>
+            <Feedback {l} />
             <div class="duo">
               {(["integrations", "pricing"] as const).map((i) => (
                 <section>
@@ -321,7 +323,12 @@ const date = (d: Date) =>
             </article>
           ) : (
             <>
-              <div class:list={["focus", { split: preview }]}>
+              <div
+                class:list={[
+                  "focus",
+                  { split: preview || id === "integrations" },
+                ]}
+              >
                 <div>
                   <h1>{t[id]}</h1>
                   {body(id).map((text, i) => (
@@ -333,12 +340,32 @@ const date = (d: Date) =>
                     </a>
                   )}
                 </div>
+                {id === "integrations" && (
+                  <div class="bridge">
+                    <img
+                      src="/favicon.svg"
+                      width="78"
+                      height="78"
+                      alt="OnHunt"
+                    />
+                    <span>MCP</span>
+                    <strong>{t.assistant}</strong>
+                  </div>
+                )}
                 {preview && (
                   <a href={`/shots/${l}-${shots[preview]}.webp`}>
                     <Preview {l} tab={preview} />
                   </a>
                 )}
               </div>
+              {(id === "assess" || id === "tailor") && (
+                <aside class="sample">
+                  <b>{t.example}</b>
+                  <p>{t.draft}</p>
+                  <strong>{t.advice}</strong>
+                  <p>{t.revision}</p>
+                </aside>
+              )}
               {id === "missing" && (
                 <a class="btn" href={url("home")}>
                   ← OnHunt
@@ -451,7 +478,9 @@ const date = (d: Date) =>
           </div>
         </div>
       )}
-      {(home || ["blog", "resources", "guides"].includes(id) || preview) && (
+      {(home ||
+        ["blog", "resources", "guides"].includes(id) ||
+        (preview && local.some((a) => a.data.category === id))) && (
         <section class="wrap posts">
           {(home || id !== "blog" || entry) && (
             <h2>
@@ -466,7 +495,7 @@ const date = (d: Date) =>
               .map(({ data: a }) => (
                 <a href={path(l, "blog", a.slug)}>
                   <img
-                    loading="lazy"
+                    loading={id === "blog" && !entry ? "eager" : "lazy"}
                     src={"/" + a.category + ".svg"}
                     width="400"
                     height="200"
@@ -475,7 +504,11 @@ const date = (d: Date) =>
                   <b>
                     {t[a.category]} · {date(a.date)}
                   </b>
-                  <h3>{a.title}</h3>
+                  {id === "blog" && !entry ? (
+                    <h2 class="post-title">{a.title}</h2>
+                  ) : (
+                    <h3>{a.title}</h3>
+                  )}
                   <p>{a.summary}</p>
                 </a>
               ))}

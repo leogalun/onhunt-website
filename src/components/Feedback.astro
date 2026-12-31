@@ -1,0 +1,37 @@
+---
+import { catalog, path, type Lang } from "../site";
+interface Props {
+  l: Lang;
+}
+const { l } = Astro.props,
+  t = catalog[l];
+---
+
+<section class="feedback split">
+  <div>
+    <b>{t.builtin}</b>
+    <h2>{t.assess}</h2>
+    <p>{t.assessText.split("~")[0]}</p>
+    <a class="more" href={path(l, "assess")}>
+      {t.assess} →
+    </a>
+    <br />
+    <a class="more" href={path(l, "generate")}>
+      {t.generate} →
+    </a>
+  </div>
+  <aside>
+    <b>{t.example}</b>
+    <p>“{t.draft}”</p>
+    <div>
+      <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32">
+        <path
+          fill="#13599a"
+          d="M12 5Q13 17 24 18Q13 20 12 31Q10 20 0 18Q10 17 12 5M24 0Q25 7 32 8Q25 9 24 16Q23 9 16 8Q23 7 24 0"
+        />
+      </svg>
+      {t.advice}
+    </div>
+    <p>“{t.revision}”</p>
+  </aside>
+</section>

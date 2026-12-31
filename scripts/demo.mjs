@@ -72,23 +72,21 @@ const entries = Object.entries({
   id: crypto.randomUUID(),
   position: 0,
 }));
-const documents = applications
-  .slice(0, 4)
-  .flatMap(({ id, company, role }) =>
-    ["resume", "cover-letter"].map((kind) => ({
-      id: crypto.randomUUID(),
-      kind,
-      applicationId: id,
-      title: company + " · " + role,
-      content:
-        kind === "resume"
-          ? personal.summary
-          : "At Railvio I tested ticket checkout with eight commuters. I would bring the same approach to " +
-            company +
-            ".",
-      updatedAt: date(-2),
-    })),
-  );
+const documents = applications.slice(0, 4).flatMap(({ id, company, role }) =>
+  ["resume", "cover-letter"].map((kind) => ({
+    id: crypto.randomUUID(),
+    kind,
+    applicationId: id,
+    title: company + " · " + role,
+    content:
+      kind === "resume"
+        ? personal.summary
+        : "At Railvio I tested ticket checkout with eight commuters. I would bring the same approach to " +
+          company +
+          ".",
+    updatedAt: date(-2),
+  })),
+);
 export const snapshot = {
   personal,
   entries,

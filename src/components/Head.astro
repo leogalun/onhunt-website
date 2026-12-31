@@ -127,7 +127,7 @@ if (article)
     <link
       rel="alternate"
       hreflang="x-default"
-      href={origin + (variants.en || variants[l])}
+      href={origin + (variants.en || Object.values(variants)[0])}
     />
     <meta property="og:url" content={url} />
     <meta property="og:title" content={title} />

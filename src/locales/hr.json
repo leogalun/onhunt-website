@@ -62,7 +62,7 @@
   "claudeText": "U imeniku Claude otvori OnHunt, poveži račun i provjeri dopuštenja. Prvo zatraži samo pregled.~„Kojim spremljenim natječajima rok istječe u idućih sedam dana? Poredaj ih po roku, dodaj poveznice i ništa ne mijenjaj.”",
   "mcpText": "Model Context Protocol (MCP) omogućuje asistentu da uz tvoje dopuštenje čita podatke i sprema prilike ili inačice dokumenata.~U klijent koji podržava udaljeni MCP i OAuth dodaj adresu poslužitelja. Prijavi se u OnHunt i provjeri pristup. Oglase traži asistent vlastitim alatima.",
   "pricingText": "Praćenje prijava, uređivanje dokumenata i izvoz u PDF su besplatni. Ugrađeni AI troši kredite po radnji. Prvi uspješan uvoz životopisa pri postavljanju profila je besplatan.~Najprije se troše besplatni krediti. Kupljeni ne istječu. Provjeri dostupnost i cijene u odjeljku za AI kredite na računu. Kupi samo ako je omogućeno stvarno plaćanje.",
-  "packs": "Predviđeni paketi · prodajne cijene nisu potvrđene",
+  "packs": "Paketi kredita · provjeri dostupnost u aplikaciji",
   "actions": "Doradi stavku životopisa;Predloži tekst profila;Doradi molbu;Ponovni uvoz životopisa;Izradi molbu;Prilagodi molbu;Prevedi molbu;Ocijeni molbu;Ocijeni životopis;Prilagodi životopis;Napredna analiza molbe;Napredna analiza životopisa",
   "aboutText": "OnHunt je privatni prostor za traženje posla slovenske tvrtke Mondella d.o.o. Namijenjen je svima koji prate više prijava, jezika i inačica životopisa.~Od prve prakse do posla u inozemstvu samostalno biraš između ručnog uređivanja, ugrađenog AI-ja i povezanog asistenta.",
   "contactText": "Za upite, suradnju ili prijedloge obrati se tvrtki Mondella d.o.o. Odaberi odgovarajuću adresu.",
@@ -80,5 +80,10 @@
   "paymentsText": "Ovdje nema naplate. Kad su dostupni, krediti se kupuju jednokratno u aplikaciji. Provjeri valutu, ukupan iznos i količinu. Postupak možeš prekinuti prije plaćanja.~Za otkazivanje, raskid, dvostruku naplatu ili povrat pošalji broj i datum narudžbe bez podataka kartice. Zakonska prava na raskid i otklanjanje nedostataka ostaju na snazi. Vanjske pretplate uređuješ kod pružatelja.",
   "processorsText": "Supabase podržava prijavu, bazu podataka i privatnu pohranu datoteka. OpenAI obrađuje potrebne unose pri uporabi ugrađenog AI-ja.~Stripe je predviđen za omogućena mrežna plaćanja. Vanjski asistent obrađuje podijeljene podatke prema svojim uvjetima. Javi nam se za podatke o pružateljima i prijenosima.",
   "deletionText": "Spremi potrebne PDF-ove. U računu odaberi brisanje, potvrdi prijavu i zatim trajno brisanje. Uklanjaju se račun, zapisi i učitane datoteke.~Ako postupak ne uspije, pokušaj ponovno ili nam piši. Kopiju podataka zatraži zasebno. Primjerci kod poslodavaca ili asistenata izvan su računa.",
-  "accessibilityText": "Cilj nam je WCAG 2.2 AA. Tipkom Tab prelazi po poveznicama, a tipkom Enter otvori izbornik. Stranica poštuje smanjeno kretanje i opisuje snimke zaslona.~Podršci pošalji adresu, uređaj, opis prepreke i željeni oblik sadržaja."
+  "accessibilityText": "Cilj nam je WCAG 2.2 AA. Tipkom Tab prelazi po poveznicama, a tipkom Enter otvori izbornik. Stranica poštuje smanjeno kretanje i opisuje snimke zaslona.~Podršci pošalji adresu, uređaj, opis prepreke i željeni oblik sadržaja.",
+  "assistant": "Tvoj AI asistent",
+  "builtin": "Ugrađeni AI",
+  "draft": "Radila sam na aplikaciji za kupnju karata.",
+  "advice": "Što si testirala i s kim? Dodaj rezultat samo ako ga možeš potvrditi.",
+  "revision": "S osam putnika testirala sam kupnju karte mobitelom i timu pokazala dva nejasna koraka."
 }

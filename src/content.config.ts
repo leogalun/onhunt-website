@@ -4,7 +4,11 @@ import { z } from "astro/zod";
 import { languages } from "./site";
 export const collections = {
   articles: defineCollection({
-    loader: glob({ pattern: "**/*.md", base: "./src/articles" }),
+    loader: glob({
+      pattern: "**/*.md",
+      base: "./src/articles",
+      generateId: ({ entry }) => entry.replace(/\.md$/, ""),
+    }),
     schema: z.object({
       lang: z.enum(languages),
       title: z.string(),

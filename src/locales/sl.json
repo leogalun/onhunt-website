@@ -62,7 +62,7 @@
   "claudeText": "V imeniku Claude odpri OnHunt, poveži račun in preveri dovoljenja. Najprej poskusi samo branje.~»Katerim shranjenim oglasom poteče rok v naslednjih sedmih dneh? Uredi jih po roku, dodaj povezave in ničesar ne spreminjaj.«",
   "mcpText": "Model Context Protocol (MCP) omogoča pomočniku, da z dovoljenjem bere podatke in shrani priložnosti ali različice dokumentov.~V odjemalcu s podporo za oddaljeni MCP in OAuth dodaj naslov strežnika. Prijavi se v OnHunt in preveri dostop. Oglase išče pomočnik s svojimi orodji.",
   "pricingText": "Spremljanje prijav, urejanje dokumentov in izvoz PDF so brezplačni. Vgrajena UI porablja kredite po opravilih. Prvi uspešen uvoz življenjepisa ob nastavitvi je brezplačen.~Najprej se porabijo brezplačni krediti. Kupljeni ne potečejo. Cene in razpoložljivost preveri v računu med krediti za UI. Nakup opravi le ob omogočenem plačilu v živo.",
-  "packs": "Predvideni paketi · prodajne cene niso potrjene",
+  "packs": "Paketi kreditov · ponudbo preveri v aplikaciji",
   "actions": "Izboljšava alineje;Predlog besedila profila;Izboljšava pisma;Ponovni uvoz življenjepisa;Priprava pisma;Prilagoditev pisma;Prevod pisma;Ocena pisma;Ocena življenjepisa;Prilagoditev življenjepisa;Napredna ocena pisma;Napredna ocena življenjepisa",
   "aboutText": "OnHunt je zasebni prostor za iskanje zaposlitve slovenskega podjetja Mondella d.o.o. Namenjen je vsem, ki usklajujejo več prijav, jezikov in različic življenjepisa.~Od prve prakse do dela v tujini sam izbereš, kdaj boš delal ročno, z vgrajeno UI ali s povezanim pomočnikom.",
   "contactText": "Za vprašanja, sodelovanje ali predloge piši podjetju Mondella d.o.o. Izberi ustrezen naslov spodaj.",
@@ -80,5 +80,10 @@
   "paymentsText": "Na tej strani ni plačil. Kadar je nakup na voljo, kredite kupiš enkratno v aplikaciji. Preveri valuto, skupni znesek in količino. Pred plačilom lahko postopek prekineš.~Za preklic, odstop, dvojno bremenitev ali vračilo pošlji številko in datum naročila brez podatkov kartice. Zakonske pravice do odstopa in odprave neskladnosti ostanejo v veljavi. Zunanje naročnine urejaš pri ponudniku.",
   "processorsText": "Supabase podpira prijavo, podatkovno zbirko in zasebno hrambo datotek. OpenAI ob uporabi vgrajene UI obdela ustrezne vnose.~Stripe je predviden za spletna plačila, ko so omogočena. Zunanji pomočnik obdeluje deljene podatke po svojih pogojih. Za podatke o ponudnikih in prenosih nam piši.",
   "deletionText": "Shrani želene PDF-je. V računu izberi izbris, potrdi prijavo in nato trajni izbris. S tem odstraniš račun, zapise in naložene datoteke.~Če ne uspe, poskusi znova ali piši za pomoč. Kopijo podatkov zahtevaj posebej. Kopije pri delodajalcih ali pomočnikih so zunaj računa.",
-  "accessibilityText": "Naš cilj je WCAG 2.2 AA. S tabulatorko se pomikaj po povezavah, z Enter odpri meni. Stran upošteva zmanjšano gibanje in slike pojasni z besedilom.~Podpori sporoči naslov strani, napravo, oviro in želeno obliko vsebine."
+  "accessibilityText": "Naš cilj je WCAG 2.2 AA. S tabulatorko se pomikaj po povezavah, z Enter odpri meni. Stran upošteva zmanjšano gibanje in slike pojasni z besedilom.~Podpori sporoči naslov strani, napravo, oviro in želeno obliko vsebine.",
+  "assistant": "Tvoj pomočnik UI",
+  "builtin": "Vgrajena UI",
+  "draft": "Sodelovala sem pri razvoju aplikacije za vozovnice.",
+  "advice": "Kaj si preizkusila in s kom? Rezultat dodaj le, če ga lahko preveriš.",
+  "revision": "Z osmimi potniki sem preizkusila nakup vozovnice na telefonu in ekipi pokazala dva nejasna koraka."
 }

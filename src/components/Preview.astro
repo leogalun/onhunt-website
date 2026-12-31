@@ -27,6 +27,13 @@ const { l, tab, hero } = Astro.props,
         height="1104"
       />
     )}
+    {tab === "tracker" && (
+      <source
+        type="image/avif"
+        media="(max-width:1024px)"
+        srcset={`/shots/${l}-applications.avif`}
+      />
+    )}
     <img
       width="1800"
       height="1096"

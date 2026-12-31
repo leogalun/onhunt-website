@@ -62,7 +62,7 @@
   "claudeText": "Öffne OnHunt im Claude-Verzeichnis, verbinde dein Konto und prüfe die Berechtigungen. Starte mit einer reinen Abfrage.~„Welche gespeicherten Stellen laufen in den nächsten sieben Tagen aus? Sortiere nach Frist, verlinke die Stellen und ändere nichts.“",
   "mcpText": "Über das Model Context Protocol (MCP) können kompatible Assistenten mit deiner Erlaubnis Daten lesen, Stellen speichern oder Dokumentvarianten anlegen.~Trage die Serveradresse in einen Client mit Remote-MCP und OAuth ein. Melde dich bei OnHunt an und prüfe die Freigabe. Die Stellensuche erfolgt über den Assistenten.",
   "pricingText": "Bewerbungen verwalten, Dokumente bearbeiten und PDFs exportieren ist kostenlos. Die integrierte KI kostet Credits pro Aktion. Der erste erfolgreiche Lebenslaufimport bei der Einrichtung ist gratis.~Kostenlose Credits werden zuerst verbraucht. Gekaufte verfallen nicht. Verfügbarkeit und Preise findest du unter KI-Credits im Konto. Kaufe nur bei aktivierter Echtzahlung.",
-  "packs": "Vorgesehene Pakete · Verkaufspreise unbestätigt",
+  "packs": "Credit-Pakete · Verfügbarkeit in der App prüfen",
   "actions": "Stichpunkt verbessern;Profiltext vorschlagen;Anschreiben verbessern;Erneuter Lebenslaufimport;Anschreiben erstellen;Anschreiben anpassen;Anschreiben übersetzen;Anschreiben prüfen;Lebenslauf prüfen;Lebenslauf anpassen;Erweiterte Prüfung des Anschreibens;Erweiterte Prüfung des Lebenslaufs",
   "aboutText": "OnHunt ist ein privater Bewerbungsbereich von Mondella d.o.o. aus Slowenien für Menschen, die mehrere Bewerbungen, Sprachen und Lebenslaufversionen im Blick behalten möchten.~Vom ersten Praktikum bis zur Stelle im Ausland entscheidest du selbst, wann du von Hand, mit integrierter KI oder einem Assistenten arbeitest.",
   "contactText": "Für Fragen, Kooperationen oder Feedback erreichst du Mondella d.o.o. über die passende Adresse unten.",
@@ -80,5 +80,10 @@
   "paymentsText": "Diese Seite nimmt keine Zahlungen an. Soweit verfügbar, kaufst du Credits einmalig in der App. Prüfe Währung, Gesamtpreis und Menge. Vor der Zahlung kannst du abbrechen.~Für Storno, Widerruf, Doppelbelastung oder Erstattung sende Bestellnummer und Datum an die Abrechnung. Sende keine Kartendaten. Gesetzliche Widerrufs- und Gewährleistungsrechte bleiben bestehen. Externe Abos verwaltest du beim Anbieter.",
   "processorsText": "Supabase unterstützt Anmeldung, Datenbank und private Dateiablage. OpenAI verarbeitet relevante Eingaben bei Nutzung der integrierten KI.~Stripe ist für aktivierte Webzahlungen vorgesehen. Dein externer Assistent verarbeitet freigegebene Daten nach eigenen Bedingungen. Frage uns nach Anbietern und Übermittlungen.",
   "deletionText": "Sichere deine PDFs. Wähle im Konto die Löschoption, bestätige die Anmeldung und dann die endgültige Löschung. Konto, Arbeitsdaten und hochgeladene Dateien werden entfernt.~Bei Fehlern versuche es erneut oder schreibe dem Datenschutzkontakt. Eine Datenkopie kannst du separat anfordern. Bereits übermittelte Kopien bei Firmen oder Assistenten bleiben außerhalb des Kontos.",
-  "accessibilityText": "Unser Ziel ist WCAG 2.2 AA. Navigiere mit Tab und öffne Menüs mit Enter. Die Seite berücksichtigt reduzierte Bewegung und erklärt Bildschirmfotos im Text.~Melde Barrieren mit Adresse, Gerät und Aufgabe. Nenne uns ein hilfreiches Alternativformat."
+  "accessibilityText": "Unser Ziel ist WCAG 2.2 AA. Navigiere mit Tab und öffne Menüs mit Enter. Die Seite berücksichtigt reduzierte Bewegung und erklärt Bildschirmfotos im Text.~Melde Barrieren mit Adresse, Gerät und Aufgabe. Nenne uns ein hilfreiches Alternativformat.",
+  "assistant": "Dein KI-Assistent",
+  "builtin": "Integrierte KI",
+  "draft": "Ich habe an der Ticket-App gearbeitet.",
+  "advice": "Was hast du mit wem getestet? Ergänze ein Ergebnis nur, wenn du es belegen kannst.",
+  "revision": "Ich habe den mobilen Ticketkauf mit acht Fahrgästen getestet und dem Team zwei unklare Schritte gezeigt."
 }
