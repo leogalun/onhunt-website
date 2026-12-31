@@ -1,0 +1,351 @@
+.home {
+  --space: clamp(80px, 9vw, 140px);
+  --measure: 1060px;
+}
+.home :is(.journey, .feedback, .options, .posts, .faq) {
+  margin-block: var(--space);
+}
+.home :is(.journey, .options, .posts, .faq) > h2 {
+  text-align: center;
+  margin: 0 auto 54px;
+}
+.home .more {
+  font-size: 16px;
+  text-decoration: none;
+}
+.home .more:hover {
+  text-decoration: underline;
+}
+.journey .steps {
+  min-height: 540px;
+}
+.journey .steps details {
+  width: 42%;
+}
+.journey .steps summary {
+  font-size: clamp(19px, 1.56vw, 23px);
+  line-height: 1.35;
+  padding: 21px 0;
+  gap: 16px;
+}
+.journey .steps p,
+.feedback p,
+.options p {
+  font-size: clamp(18px, 1.32vw, 20px);
+  line-height: 1.65;
+}
+.journey .steps .explanation {
+  padding: 0 12px 19px 52px;
+}
+.journey .steps figure {
+  width: 50%;
+}
+.journey .browser {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 1.2;
+  border: 0;
+  box-shadow: none;
+  background: #f4f7fb;
+  cursor: zoom-in;
+}
+.journey .browser img {
+  position: absolute;
+  max-width: none;
+  width: 225%;
+  height: auto;
+  left: 50%;
+  top: 50%;
+  transform: translate(calc(-1 * var(--x)), calc(-1 * var(--y)));
+}
+.journey [data-screen="setup"] img {
+  width: 268%;
+  --x: 50%;
+  --y: 49%;
+}
+.journey [data-screen="applications"] img {
+  --x: 39%;
+  --y: 49%;
+}
+.journey [data-screen="offer"] img {
+  --x: 78%;
+  --y: 49%;
+}
+.journey [data-screen="resumes"] img {
+  --x: 41%;
+  --y: 35%;
+  width: 205%;
+}
+.journey [data-screen="cover-letters"] img {
+  --x: 41%;
+  --y: 35%;
+  width: 205%;
+}
+.enlarge {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  background: white;
+  border-radius: 50%;
+  padding: 8px;
+  box-shadow: 0 2px 10px #12375e24;
+  color: var(--brand);
+}
+.browser:hover .enlarge {
+  color: white;
+  background: var(--brand);
+}
+.journey figcaption {
+  font-size: 14px;
+  margin-top: 16px;
+}
+.feedback {
+  background: #eff6fc;
+  padding: clamp(64px, 7vw, 110px) 0;
+}
+.feedback .wrap,
+.home .options,
+.home .posts {
+  max-width: var(--measure);
+}
+.feedback .wrap {
+  display: grid;
+  grid-template-columns: 1fr 1.24fr;
+  gap: 9%;
+  align-items: center;
+}
+.feedback h2 {
+  margin-top: 16px;
+}
+.feedback figure {
+  background: white;
+  border-radius: 18px;
+  padding: clamp(30px, 3.2vw, 52px);
+  box-shadow: 0 14px 40px #1733550b;
+}
+.feedback figure div + div {
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.feedback figure div:first-child b {
+  color: var(--text);
+}
+.feedback figure p {
+  margin: 8px 0 0;
+}
+.feedback figure div:last-child p {
+  font-weight: 680;
+  color: var(--ink);
+  font-size: clamp(19px, 1.6vw, 24px);
+  line-height: 1.52;
+}
+.home .options > h2 {
+  margin-bottom: 20px;
+}
+.options > p {
+  text-align: center;
+  text-wrap: balance;
+  margin: 0 auto;
+}
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 64px 0;
+}
+.choices > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-inline: clamp(32px, 5vw, 80px);
+}
+.choices > div + div {
+  border-left: 1px solid var(--line);
+}
+.choices svg,
+.privacy-note svg {
+  color: var(--brand);
+  flex: none;
+}
+.choices h3 {
+  margin-top: 22px;
+  font-size: clamp(25px, 2.1vw, 32px);
+}
+.choices .more {
+  margin: auto 0 0;
+  padding-top: 6px;
+}
+.privacy-note {
+  border-block: 1px solid var(--line);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  padding: 26px 0;
+  color: var(--text);
+}
+.privacy-note .more {
+  margin: 0 0 0 8px;
+  flex-shrink: 0;
+}
+.home .posts > div {
+  gap: 6%;
+}
+.home .posts h3 {
+  font-size: clamp(23px, 2vw, 29px);
+  line-height: 1.32;
+  text-wrap: pretty;
+  margin: 0;
+}
+.home .posts img {
+  margin-bottom: 26px;
+}
+.home .faq details {
+  padding-block: 15px;
+}
+.home .faq > .more {
+  margin: 26px 0 0;
+}
+@media (max-width: 1050px) {
+  .choices > div {
+    padding-inline: 32px;
+  }
+  .journey .steps summary {
+    gap: 10px;
+  }
+  .journey .steps .explanation {
+    padding-left: 46px;
+  }
+}
+@media (max-width: 900px) {
+  .journey .steps details,
+  .journey .steps figure {
+    width: 100%;
+  }
+  .journey .steps .explanation {
+    padding: 0 0 16px;
+  }
+  .journey .steps figure {
+    max-width: 540px;
+    margin: 0 auto 26px;
+  }
+  .journey .steps {
+    min-height: 0;
+  }
+  .feedback .wrap {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    max-width: 600px;
+  }
+  .home :is(.journey, .posts, .faq) > h2 {
+    margin-bottom: 32px;
+  }
+  .home .posts > div {
+    gap: 40px;
+  }
+  .home .faq summary {
+    font-size: 19px;
+  }
+  .privacy-note {
+    flex-wrap: wrap;
+    text-align: center;
+  }
+}
+@media (max-width: 760px) {
+  .home {
+    --space: 74px;
+  }
+  .choices {
+    grid-template-columns: 1fr;
+    gap: 38px;
+    margin-block: 40px;
+  }
+  .choices > div {
+    padding: 0;
+    align-items: center;
+    text-align: center;
+  }
+  .choices > div + div {
+    border: 0;
+    padding-top: 38px;
+    border-top: 1px solid var(--line);
+  }
+  .choices p {
+    max-width: 430px;
+    text-wrap: balance;
+    margin: 12px auto;
+  }
+  .choices h3 {
+    margin-top: 14px;
+  }
+  .privacy-note {
+    flex-direction: column;
+    gap: 10px;
+    text-wrap: balance;
+  }
+  .privacy-note .more {
+    margin: 0;
+  }
+  .home .faq details {
+    padding-block: 8px;
+  }
+  .home .posts img {
+    margin-bottom: 16px;
+  }
+  .feedback figure {
+    padding: 24px;
+  }
+  .feedback figure div + div {
+    margin-top: 20px;
+    padding-top: 20px;
+  }
+  .journey .steps summary {
+    padding: 18px 0;
+  }
+}
+.journey dialog {
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  width: min(94vw, 1380px);
+  max-width: 94vw;
+  background: var(--mist);
+}
+.journey dialog::backdrop {
+  background: #0b213ed9;
+}
+.journey form {
+  display: flex;
+  justify-content: flex-end;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.journey button {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--ink);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+}
+.journey button:focus-visible,
+.full-shot:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: -3px;
+}
+.full-shot {
+  overflow: auto;
+  max-height: calc(90dvh - 60px);
+}
+.full-shot img {
+  width: 100%;
+  min-width: 1180px;
+  max-width: none;
+}
+body:has(.journey dialog[open]) {
+  overflow: hidden;
+}

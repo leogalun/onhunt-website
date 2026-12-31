@@ -61,6 +61,23 @@ try {
           assert.equal(await p.locator(".steps details[open]").count(), 1);
           await section.locator("img").evaluate((img) => img.decode());
           assert(await section.locator("p").isVisible());
+          if (home) {
+            const expand = section.locator(".browser");
+            await expand.click();
+            const dialog = p.locator(".journey dialog");
+            assert(await dialog.isVisible());
+            await dialog.locator("img").evaluate((img) => img.decode());
+            assert.equal(
+              await dialog.locator("img").getAttribute("alt"),
+              await expand.locator("img").getAttribute("alt"),
+            );
+            if (n % 2) await p.keyboard.press("Escape");
+            else await dialog.locator("button").click();
+            assert(!(await dialog.isVisible()));
+            assert(
+              await expand.evaluate((el) => el === document.activeElement),
+            );
+          }
           if ((await title.boundingBox()).y < -1)
             errors.push([url, n, "step scrolled out of view"]);
         }

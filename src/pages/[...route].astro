@@ -22,6 +22,8 @@ import {
 } from "../site";
 import { packages, costs } from "../pricing";
 import Head from "../components/Head.astro";
+import Options from "../components/Options.astro";
+import "../homepage.css";
 import Feedback from "../components/Feedback.astro";
 import ExternalIcon from "../components/ExternalIcon.astro";
 import Walkthrough from "../components/Walkthrough.astro";
@@ -210,7 +212,7 @@ const date = (d: Date) =>
         </details>
       </div>
     </header>
-    <main id="main">
+    <main id="main" class:list={{ home }}>
       {home ? (
         <>
           <section class="hero">
@@ -256,29 +258,9 @@ const date = (d: Date) =>
           </section>
           <div class="wrap">
             <Walkthrough {l} />
-            <Feedback {l} />
-            <div class="duo">
-              {(["integrations", "pricing"] as const).map((i) => (
-                <section>
-                  <b>
-                    {i === "integrations" ? "MCP · Claude & ChatGPT" : t.credit}
-                  </b>
-                  <h2>{t[i]}</h2>
-                  <p>{body(i)[0]}</p>
-                  <a class="more" href={url(i)}>
-                    {t[i]} →
-                  </a>
-                </section>
-              ))}
-            </div>
-            <section class="privacy">
-              <h2>{t.privacy}</h2>
-              <p>{body("privacy")[1]}</p>
-              <a class="more" href={url("privacy")}>
-                {t.privacy} →
-              </a>
-            </section>
           </div>
+          <Feedback {l} />
+          <Options {l} />
         </>
       ) : (
         <div class="wrap inner">
@@ -502,15 +484,17 @@ const date = (d: Date) =>
                     height="200"
                     alt=""
                   />
-                  <b>
-                    {t[a.category]} · {date(a.date)}
-                  </b>
+                  {!home && (
+                    <b>
+                      {t[a.category]} · {date(a.date)}
+                    </b>
+                  )}
                   {id === "blog" && !entry ? (
                     <h2 class="post-title">{a.title}</h2>
                   ) : (
                     <h3>{a.title}</h3>
                   )}
-                  <p>{a.summary}</p>
+                  {!home && <p>{a.summary}</p>}
                 </a>
               ))}
           </div>
@@ -524,15 +508,22 @@ const date = (d: Date) =>
       {(home || id === "faq" || id === "support") && (
         <section class="wrap faq">
           {id !== "faq" && <h2>{t.faq}</h2>}
-          {questions(l).map((q) => (
-            <details>
-              <summary>{q.name}</summary>
-              <p>{q.text}</p>
-              <a class="more" href={url(q.id)}>
-                {t[q.id]} →
-              </a>
-            </details>
-          ))}
+          {questions(l)
+            .slice(0, home ? 4 : undefined)
+            .map((q) => (
+              <details>
+                <summary>{q.name}</summary>
+                <p>{q.text}</p>
+                <a class="more" href={url(q.id)}>
+                  {t[q.id]} →
+                </a>
+              </details>
+            ))}
+          {home && (
+            <a class="more" href={url("faq")}>
+              {t.allQuestions} →
+            </a>
+          )}
         </section>
       )}
       {!isLegal && id !== "missing" && (

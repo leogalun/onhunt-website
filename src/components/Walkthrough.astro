@@ -15,7 +15,8 @@ const prefix = setup ? "setup" : "stage";
 
 <section
   id="explore"
-  class="demo"
+  class:list={["demo", { journey: !setup }]}
+
   aria-label={setup ? t.onboarding : t.journey}
 >
   {!setup && <h2>{t.journey}</h2>}
@@ -26,7 +27,7 @@ const prefix = setup ? "setup" : "stage";
       const src = `/shots/${l}-${pictures[n - 1]}.webp`;
       const target = stages[n - 1];
       return (
-        <details name="demo" open={n === 1}>
+        <details data-screen={pictures[n - 1]} name="demo" open={n === 1}>
           <summary>
             <span aria-hidden="true">{n}</span>
             {title}
@@ -40,10 +41,7 @@ const prefix = setup ? "setup" : "stage";
             )}
           </div>
           <figure>
-            <a
-              class:list={["browser", { portrait: setup || n === 1 }]}
-              href={src}
-            >
+            <a class:list={["browser", { portrait: setup }]} href={src}>
               <img
                 loading={setup && n === 1 ? "eager" : "lazy"}
                 src={src}
@@ -51,6 +49,22 @@ const prefix = setup ? "setup" : "stage";
                 height="1096"
                 alt={`OnHunt · ${title} · ${t.example}`}
               />
+              {!setup && (
+                <svg
+                  class="enlarge"
+                  aria-hidden="true"
+                  width="36"
+                  height="36"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                >
+                  <circle cx="10" cy="10" r="7" />
+                  <path d="m15 15 6 6M7 10h6m-3-3v6" />
+                </svg>
+              )}
             </a>
             <figcaption>
               {t.example} · Lea Novak {!setup && n > 1 && " · Lunora"}
@@ -60,9 +74,72 @@ const prefix = setup ? "setup" : "stage";
       );
     })}
   </div>
+  {!setup && (
+    <dialog aria-label={t.journey}>
+      <form method="dialog">
+        <button aria-label={t.closePreview}>
+          <svg
+            aria-hidden="true"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M5 5l14 14M5 19 19 5" />
+          </svg>
+        </button>
+      </form>
+      <div
+        class="full-shot"
+        tabindex="0"
+        role="region"
+        aria-label={t.example}
+      ></div>
+    </dialog>
+  )}
 </section>
 
 <script>
+  const dialog = document.querySelector<HTMLDialogElement>(".journey dialog");
+  if (dialog) {
+    const viewport = dialog.querySelector<HTMLDivElement>(".full-shot")!;
+    document
+      .querySelectorAll<HTMLAnchorElement>(".journey .browser")
+      .forEach((link) => {
+        link.addEventListener("click", (event) => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+            return;
+          const thumb = link.querySelector("img")!;
+          const image = new Image();
+          image.alt = thumb.alt;
+          image.src = thumb.src;
+          event.preventDefault();
+          viewport.replaceChildren(image);
+          dialog.showModal();
+          const style = getComputedStyle(thumb);
+          const center = (key: string) =>
+            parseFloat(style.getPropertyValue(key)) / 100;
+          // Center the individual job card on phones rather than the gap between columns.
+          const screen = link.closest("details")?.dataset.screen;
+          const x =
+            screen === "applications"
+              ? 0.28
+              : screen === "offer"
+                ? 0.88
+                : center("--x");
+          viewport.scrollLeft =
+            viewport.scrollWidth * x - viewport.clientWidth / 2;
+          viewport.scrollTop =
+            viewport.scrollHeight * center("--y") - viewport.clientHeight / 2;
+        });
+      });
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+
   document
     .querySelectorAll<HTMLDetailsElement>(".steps details")
     .forEach((step) => {

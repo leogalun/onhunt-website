@@ -337,8 +337,6 @@ article li {
   font-weight: 650;
 }
 .demo,
-.duo,
-.privacy,
 .posts,
 .faq,
 .end {
@@ -460,7 +458,6 @@ details[open] > summary:after {
 .demo details[open] summary {
   color: var(--brand);
 }
-.duo,
 .split,
 .links,
 .posts > div {
@@ -468,8 +465,6 @@ details[open] > summary:after {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 36px;
 }
-.duo section,
-.privacy,
 aside,
 address,
 .packs div,
@@ -478,25 +473,13 @@ pre {
   border-radius: var(--radius);
   padding: clamp(24px, 3vw, 48px);
 }
-.duo section:nth-child(2) {
-  background: #fff6e3;
-}
 b,
 .by {
   font-size: 14px;
   color: var(--brand);
 }
-.duo h2,
 .posts h3 {
   margin-top: 12px;
-}
-.privacy {
-  text-align: center;
-  margin-top: 32px;
-}
-.privacy p {
-  max-width: 780px;
-  margin: 20px auto;
 }
 .posts > div {
   margin: 32px 0;
@@ -738,7 +721,6 @@ blockquote {
     font-size: 17px;
     max-width: 470px;
   }
-  .duo,
   .links,
   .posts > div {
     grid-template-columns: 1fr;
@@ -818,10 +800,7 @@ blockquote {
   .faq summary {
     font-size: 18px;
   }
-  .duo section,
-  .privacy {
-    padding: 26px;
-  }
+
   .end {
     padding: 46px 20px;
   }
@@ -852,33 +831,6 @@ blockquote {
     transition: none !important;
     scroll-behavior: auto !important;
   }
-}
-.feedback {
-  margin-top: var(--section);
-  align-items: center;
-}
-.feedback h2 {
-  margin-top: 8px;
-}
-.feedback aside {
-  line-height: 1.55;
-  margin: 0;
-}
-.feedback aside div {
-  background: white;
-  border-radius: 12px;
-  padding: 20px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  color: var(--brand);
-  font-weight: 750;
-}
-.feedback svg {
-  flex-shrink: 0;
-}
-.feedback aside p:last-child {
-  margin-bottom: 0;
 }
 .post-title {
   font-size: 26px;
