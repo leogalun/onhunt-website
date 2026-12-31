@@ -37,7 +37,7 @@ const forest = Array.from({ length: 95 }, (_, i) => {
       />
     </g>
   </defs>
-  <g data-drift="0,157">
+  <g data-drift="-100,157">
     <circle fill="url(#sun)" cx="1315" cy="219" r="77" />
   </g>
   <g data-drift="-90,120">
@@ -101,7 +101,7 @@ const forest = Array.from({ length: 95 }, (_, i) => {
       <path d="M0 464 400 620H0ZM1600 472 1330 620H1600Z" />
     </g>
   </g>
-  <g data-drift="132,76">
+  <g data-drift="182,76">
     <path
       fill="none"
       stroke="#255781"
@@ -124,26 +124,31 @@ const forest = Array.from({ length: 95 }, (_, i) => {
     );
     const plane = hero.querySelector<HTMLElement>(".plane")!;
     const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+    const compact = matchMedia("(max-width: 760px)");
     let frame = 0;
     let last = -1;
     function draw() {
       frame = 0;
-      // Travel in viewBox units so the same composition scales down on phones.
-      const progress = motion.matches
+      const fraction = motion.matches
         ? Math.min(1, Math.max(0, window.scrollY / 680))
         : 0;
+      // The phone crop hides most of the landscape behind the product preview.
+      // Bring the birds and sun into view early, easing off as the hero exits.
+      const boost = compact.matches ? 0.95 : 0.42;
+      const progress = fraction * (1 + boost * (1 - fraction));
       if (progress === last) return;
       last = progress;
+      const travel = progress * (compact.matches ? 1.18 : 1);
       for (const { node, x, y } of layers) {
         if (progress)
           node.setAttribute(
             "transform",
-            `translate(${x * progress} ${y * progress})`,
+            `translate(${x * travel} ${y * travel})`,
           );
         else node.removeAttribute("transform");
       }
       plane.style.translate = progress
-        ? `min(${progress * 28}%, 2vw) ${-progress * 30}%`
+        ? `min(${progress * 38}%, 2vw) ${-progress * 42}%`
         : "";
     }
     function schedule() {
@@ -155,6 +160,10 @@ const forest = Array.from({ length: 95 }, (_, i) => {
         window.addEventListener("scroll", schedule, { passive: true });
       draw();
     }
+    compact.addEventListener("change", () => {
+      last = -1;
+      schedule();
+    });
     motion.addEventListener("change", sync);
     window.addEventListener("pageshow", schedule);
     sync();

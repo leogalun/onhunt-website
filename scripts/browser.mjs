@@ -193,6 +193,12 @@ try {
           requestAnimationFrame(() => requestAnimationFrame(resolve)),
         );
       }, y);
+    await scroll(200);
+    const separation = await layers.evaluateAll((nodes) => {
+      const offset = (node) => node.getCTM().f;
+      return offset(nodes[0]) - offset(nodes.at(-2));
+    });
+    assert(separation > (width <= 390 ? 45 : 50), `Hero depth at ${width}px`);
     await scroll(340);
     const positions = await layers.evaluateAll((nodes) =>
       nodes.map((node) => node.getAttribute("transform")),

@@ -36,7 +36,7 @@ Shared section spacing, responsive type, article illustrations, FAQ spacing and 
 
 Contact includes the company notice, address, registration and tax details. Resources includes the guide sequence and examples. Support includes the full FAQ and its structured data. The footer links straight to each section. Apache tests check 18 retired URLs, each with a trailing slash, without a slash and with index.html, for one-hop permanent redirects and corresponding section IDs. The redirects belong to the marketing host configuration, outside the static Astro preview.
 
-The hero keeps the original SVG at rest. Scroll progress moves the sun, two cloud groups, four ridges, three forest depths, birds and the plane. The headline, controls and product preview follow normal scrolling. Motion preferences take effect without reloading. The illustration remains static without JavaScript.
+The hero keeps the original SVG at rest. Scroll progress moves the sun, two cloud groups, four ridges, three forest depths, birds and the plane. The headline, controls and product preview follow normal scrolling. Motion preferences take effect without reloading. The illustration remains static without JavaScript. Motion is strongest on the first swipe, particularly on the narrow crop. At 200px of scroll, Chrome measured 47px of relative vertical motion between sun and foreground on 320px and 390px phones, 28px at 768px and 53px at 1440px.
 
 ## Local evidence
 
