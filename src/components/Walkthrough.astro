@@ -1,0 +1,80 @@
+---
+import { catalog, path, type Lang } from "../site";
+interface Props {
+  l: Lang;
+  setup?: boolean;
+}
+const { l, setup = false } = Astro.props;
+const t = catalog[l];
+const stages = ["onboarding", "tracker", "cv", "letter", "reminders"] as const;
+const pictures = setup
+  ? ["setup", "personal", "experience", "skills", "review"]
+  : ["setup", "applications", "resumes", "cover-letters", "offer"];
+const prefix = setup ? "setup" : "stage";
+---
+
+<section
+  id="explore"
+  class="demo"
+  aria-label={setup ? t.onboarding : t.journey}
+>
+  {!setup && <h2>{t.journey}</h2>}
+  <div class="steps">
+    {([1, 2, 3, 4, 5] as const).map((n) => {
+      const title = t[`${prefix}${n}`],
+        copy = t[`${prefix}${n}Copy`];
+      const src = `/shots/${l}-${pictures[n - 1]}.webp`;
+      const target = stages[n - 1];
+      return (
+        <details name="demo" open={n === 1}>
+          <summary>
+            <span aria-hidden="true">{n}</span>
+            {title}
+          </summary>
+          <div class="explanation">
+            <p>{copy}</p>
+            {!setup && (
+              <a class="more" href={path(l, target)}>
+                {t[target]} →
+              </a>
+            )}
+          </div>
+          <figure>
+            <a
+              class:list={["browser", { portrait: setup || n === 1 }]}
+              href={src}
+            >
+              <img
+                loading={setup && n === 1 ? "eager" : "lazy"}
+                src={src}
+                width="1800"
+                height="1096"
+                alt={`OnHunt · ${title} · ${t.example}`}
+              />
+            </a>
+            <figcaption>
+              {t.example} · Lea Novak {!setup && n > 1 && " · Lunora"}
+            </figcaption>
+          </figure>
+        </details>
+      );
+    })}
+  </div>
+</section>
+
+<script>
+  document
+    .querySelectorAll<HTMLDetailsElement>(".steps details")
+    .forEach((step) => {
+      step.addEventListener("toggle", () => {
+        if (
+          !step.open ||
+          !step.matches(":focus-within") ||
+          !matchMedia("(max-width:900px)").matches
+        )
+          return;
+        if (step.getBoundingClientRect().top < 0)
+          step.scrollIntoView({ block: "start", behavior: "instant" });
+      });
+    });
+</script>

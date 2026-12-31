@@ -24,6 +24,7 @@ import { packages, costs } from "../pricing";
 import Head from "../components/Head.astro";
 import Feedback from "../components/Feedback.astro";
 import ExternalIcon from "../components/ExternalIcon.astro";
+import Walkthrough from "../components/Walkthrough.astro";
 import Alps from "../components/Alps.astro";
 import Preview from "../components/Preview.astro";
 interface Props {
@@ -96,7 +97,8 @@ const preview = (
 )[id];
 const related: Partial<Record<Id, Id[]>> = {
   tracker: ["reminders", "cv"],
-  profile: ["cv", "letter"],
+  onboarding: ["tracker", "cv", "letter", "reminders"],
+  profile: ["onboarding", "cv", "letter"],
   cv: ["tailor", "assess"],
   letter: ["generate", "cv"],
   assess: ["tailor", "pricing"],
@@ -111,7 +113,7 @@ const related: Partial<Record<Id, Id[]>> = {
   support: ["deletion", "faq"],
   contact: ["support", "notice"],
   resources: ["guides", "blog", "faq"],
-  guides: ["tracker", "profile", "cv", "letter", "reminders"],
+  guides: ["onboarding", "tracker", "profile", "cv", "letter", "reminders"],
 };
 const links = entry
   ? [entry.data.category]
@@ -253,21 +255,7 @@ const date = (d: Date) =>
             <Preview {l} tab="tracker" hero />
           </section>
           <div class="wrap">
-            <section id="explore" class="demo">
-              <h2>{t.features}</h2>
-              {(Object.keys(shots) as Array<keyof typeof shots>).map(
-                (key, i) => (
-                  <details name="demo" open={i === 1}>
-                    <summary>{t[key]}</summary>
-                    <p>{body(key)[0]}</p>
-                    <a class="more" href={url(key)}>
-                      {t[key]} →
-                    </a>
-                    <Preview {l} tab={key} />
-                  </details>
-                ),
-              )}
-            </section>
+            <Walkthrough {l} />
             <Feedback {l} />
             <div class="duo">
               {(["integrations", "pricing"] as const).map((i) => (
@@ -371,6 +359,14 @@ const date = (d: Date) =>
                   <strong>{t.advice}</strong>
                   <p>{t.revision}</p>
                 </aside>
+              )}
+              {id === "onboarding" && (
+                <>
+                  <Walkthrough {l} setup />
+                  <a href={signup} class="btn">
+                    {t.start} →
+                  </a>
+                </>
               )}
               {id === "missing" && (
                 <a class="btn" href={url("home")}>

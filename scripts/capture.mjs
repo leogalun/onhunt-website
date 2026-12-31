@@ -7,7 +7,7 @@ const origin = "https://app.onhunt.app";
 fs.mkdirSync(".cache", { recursive: true });
 function asset(path) {
   if (
-    !/^\/(applications|resumes|profile|cover-letters|_expo\/static\/js\/web\/[\w.\[\]-]+\.js|assets\/[\w@./%-]+)$/.test(
+    !/^\/(onboarding|applications|resumes|profile|cover-letters|_expo\/static\/js\/web\/[\w.\[\]-]+\.js|assets\/[\w@./%-]+)$/.test(
       path,
     ) ||
     path.includes("..")
@@ -25,6 +25,18 @@ function asset(path) {
     ]);
   return fs.readFileSync(file);
 }
+const setupShots = ["setup", "personal", "experience", "skills", "review"];
+const profile = {
+  personal: snapshot.personal,
+  projects: [],
+  certifications: [],
+  skills: [],
+  education: [],
+  languages: [],
+  experience: [],
+};
+for (const { section, details, id } of snapshot.entries)
+  profile[section].push({ id, ...details });
 const browser = await chromium.launch({ channel: "chrome" });
 for (const locale of [
   "en-GB",
@@ -34,13 +46,26 @@ for (const locale of [
   "sr-Latn-RS",
   "bs-BA",
 ]) {
-  for (const name of [
-    "applications",
-    "profile",
-    "resumes",
-    "cover-letters",
-    "mobile",
-  ]) {
+  for (const name of process.argv.length > 2
+    ? process.argv.slice(2)
+    : [
+        ...setupShots,
+        "offer",
+        "applications",
+        "profile",
+        "resumes",
+        "cover-letters",
+        "mobile",
+      ]) {
+    const step = setupShots.indexOf(name) + 1;
+    const setup = {
+      state: "in_progress",
+      step,
+      revision: 1,
+      draft: { profile, warnings: [] },
+      importKey: null,
+      importResult: null,
+    };
     const mobile = name === "mobile";
     const page = await browser.newPage({
       locale,
@@ -109,8 +134,24 @@ for (const locale of [
           {
             apply_onhunt_changes: "saved",
             user,
-            read_onhunt_workspace: snapshot,
-            read_onhunt_onboarding: { state: "completed" },
+            read_onhunt_workspace:
+              name === "offer"
+                ? {
+                    ...snapshot,
+                    applications: snapshot.applications.map((a, i) =>
+                      i === 0
+                        ? {
+                            ...a,
+                            status: "offer",
+                            updatedAt: new Date().toISOString(),
+                          }
+                        : a,
+                    ),
+                  }
+                : snapshot,
+            start_onhunt_onboarding: setup,
+            "ai-gateway": { configured: true, cost: 0 },
+            read_onhunt_onboarding: step ? setup : { state: "completed" },
             account_language_preferences: {
               interface_language: locale,
               document_language: locale,
@@ -129,11 +170,40 @@ for (const locale of [
         await r.abort();
       }
     });
-    await page.goto(origin + "/" + (mobile ? "applications" : name));
+    await page.goto(
+      origin +
+        "/" +
+        (step
+          ? "onboarding"
+          : mobile || name === "offer"
+            ? "applications"
+            : name),
+    );
     await page.waitForTimeout(1200);
+    if (step) {
+      // Expo renders setup inside a scrolling viewport. Expand it to include the final action.
+      const overflow = await page.evaluate(() =>
+        Math.max(
+          ...Array.from(
+            document.querySelectorAll("*"),
+            (el) => el.scrollHeight - el.clientHeight,
+          ),
+        ),
+      );
+      if (overflow > 0) {
+        await page.setViewportSize({
+          width: 1380,
+          height: 840 + overflow + 24,
+        });
+        await page.waitForTimeout(300);
+      }
+    }
     const body = await page.locator("body").innerText();
     console.log(locale, name, body.slice(0, 120));
-    if (!body.includes("Lunora") && name === "applications")
+    if (
+      (step && !(await page.getByRole("progressbar").count())) ||
+      (!body.includes("Lunora") && ["applications", "offer"].includes(name))
+    )
       throw Error(body.slice(0, 450));
     await sharp(await page.screenshot())
       .resize(mobile ? 585 : 1800)

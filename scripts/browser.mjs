@@ -52,6 +52,20 @@ try {
       await p.goto(origin + url);
       await p.evaluate(() => document.fonts.ready);
       renders++;
+      if (width === 390 && (await p.locator(".steps").count())) {
+        assert.equal(await p.locator(".steps details").count(), 5);
+        for (const n of [1, 2, 3, 4, 0]) {
+          const section = p.locator(".steps details").nth(n);
+          const title = section.locator("summary");
+          await title.click();
+          assert.equal(await p.locator(".steps details[open]").count(), 1);
+          await section.locator("img").evaluate((img) => img.decode());
+          assert(await section.locator("p").isVisible());
+          if ((await title.boundingBox()).y < -1)
+            errors.push([url, n, "step scrolled out of view"]);
+        }
+        await p.goto(origin + url);
+      }
       if (await p.locator(".packs").count()) {
         assert.deepEqual(
           await p
@@ -118,6 +132,7 @@ try {
         (width === 390 &&
           (home ||
             [
+              "/guided-profile-setup/",
               "/pricing/",
               "/blog/",
               "/privacy-policy/",

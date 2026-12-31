@@ -2,6 +2,7 @@
 
 > OnHunt is a private job-search workspace from Mondella d.o.o., Slovenia. Track applications, prepare CVs and cover letters, and export PDFs for free. Built-in AI normally uses credits. Supported MCP calls use no OnHunt credits. Assistant provider charges and limits may apply.
 
+- [Guided profile setup](https://onhunt.app/guided-profile-setup/)
 - [Features](https://onhunt.app/features/)
 - [Pricing and allowances](https://onhunt.app/pricing/)
 - [Connect Claude](https://onhunt.app/connect-claude/)

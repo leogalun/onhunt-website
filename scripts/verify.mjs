@@ -116,7 +116,7 @@ assert.equal(
 for (const l of langs) {
   const entries = all.filter((p) => p.l === l),
     base = l === "en" ? "" : l + "/";
-  assert.equal(entries.filter((p) => !p.article).length, 30);
+  assert.equal(entries.filter((p) => !p.article).length, 31);
   for (const key of ["title", "description"])
     assert.equal(
       new Set(entries.map((p) => p[key])).size,

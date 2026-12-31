@@ -10,6 +10,7 @@ export const languages = Object.keys(catalog) as Lang[];
 export const ids = [
   "home",
   "features",
+  "onboarding",
   "tracker",
   "profile",
   "cv",
@@ -55,7 +56,7 @@ export const nav = [
   "pricing",
   "resources",
 ] as const;
-export const tools = ids.slice(2, 10),
+export const tools = ids.slice(2, ids.indexOf("integrations")),
   legal = ids.slice(ids.indexOf("notice"), -1);
 export const groups = {
   features: tools,
@@ -79,13 +80,23 @@ export function path(l: Lang, id: Id, article?: string) {
   return prefix(l) + part + (article ? article + "/" : "");
 }
 export const questions = (l: Lang) =>
-  (["pricing", "integrations", "cv", "support", "reminders"] as const).map(
-    (id, i) => ({
-      name: catalog[l].questions.split(";")[i],
-      text: catalog[l][`${id}Text`].replaceAll("~", " "),
-      id,
-    }),
-  );
+  (
+    [
+      "onboarding",
+      "pricing",
+      "integrations",
+      "cv",
+      "support",
+      "reminders",
+    ] as const
+  ).map((id, i) => ({
+    name: catalog[l].questions.split(";")[i],
+    text:
+      id === "onboarding"
+        ? catalog[l].manualAnswer
+        : catalog[l][`${id}Text`].replaceAll("~", " "),
+    id,
+  }));
 export const shots = {
   tracker: "applications",
   profile: "profile",

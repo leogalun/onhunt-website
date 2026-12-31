@@ -7,13 +7,13 @@
 | 1 | Empty main initialized locally, AGENTS.md, Astro 7.5.5, strict TypeScript, npm lock, [app evidence](PRODUCT.md). |
 | 2 | [Qualitative regional research, competitor map and six-month calendar](SEARCH.md). No paid keyword metrics. |
 | 3 | Official logo, local font, light theme, responsive navigation and illustrated landscape. Native HTML disclosures. |
-| 4 | Six homepages with signup, actual board preview, interactive tool walkthrough, AI example, costs, privacy, resources, FAQ and footer. |
-| 5 | Eight tools, integration overview, Claude and ChatGPT via MCP. 30 real app interface screenshots using 18 fictional opportunities, one profile, four CV variants, four letters, synthetic assessments and stage-based reminder dates. Titles and example data inside the app are fictional candidate input. |
+| 4 | Six homepages with signup, actual board preview, interactive application journey and guided onboarding, AI example, costs, privacy, resources, FAQ and footer. |
+| 5 | Guided setup and eight tools, integration overview, Claude and ChatGPT via MCP. 66 real app interface screenshots using 18 fictional opportunities, one profile, four CV variants, four letters, synthetic assessments and stage-based reminder dates. Titles and example data inside the app are fictional candidate input. |
 | 6 | Pricing, contact, about, support, FAQs. 12 action costs, first successful import allowance and three seed bundles checked against sibling SQL. Prices from owner screenshot. Live checkout status still needs verification. |
 | 7 | Eight documents × six localized drafts. [Legal review and missing evidence](LEGAL.md) required before publication. |
 | 8 | Two original articles per locale, downloadable examples in editable text, RSS, structured data and related links. Publication dates are draft review dates until first release. |
-| 9 | en, de, sl, hr, sr-Latn, bs. 30 regular pages, two articles and a 404 for each. Native editorial and legal sign-off pending. |
-| 10 | [192-URL map](SITEMAP.md), six XML sitemaps and feeds, JSON-LD, canonicals, alternates, direct answers and robots controls. |
+| 9 | en, de, sl, hr, sr-Latn, bs. 31 regular pages, two articles and a 404 for each. Native editorial and legal sign-off pending. |
+| 10 | [198-URL map](SITEMAP.md), six XML sitemaps and feeds, JSON-LD, canonicals, alternates, direct answers and robots controls. |
 | 11 | [Workflow, hosting runbook and recovery](RELEASE.md) prepared. Local Apache and simulated filesystem tests passed. Actual cPanel tree unavailable, root reports LiteSpeed. No repository Actions secret or variable names returned. |
 | 12 | Local tests below. Pending production verification, human accessibility review and sign-off. |
 
@@ -30,11 +30,11 @@
 
 ## Local evidence
 
-- Clean npm ci, zero reported npm vulnerabilities, Prettier lint, Astro check (zero errors, warnings or hints), 198 HTML routes, 13,405 checks of internal references including alternate URLs and assets. XML parsed with xmllint. Reproducible checks in scripts. Patched CSS selector overrides should be revisited with Astro and SVGO updates.
-- Chrome via Playwright. 248 renders across 390, 768, 1440 and 1920px. All routes at 390, homes at each size, German desktop pages. Keyboard skip link, focus restoration, reduced motion, JS-off pricing switch, six error locales, no unexpected outgoing requests or horizontal overflow in this suite. 20 axe scans on sampled pages with WCAG rules, no violations. This does not certify WCAG or cover Safari, Firefox, assistive technology or the separate app.
+- Clean npm ci, zero reported npm vulnerabilities, Prettier lint, Astro check (zero errors, warnings or hints), 204 HTML routes, 14,149 checks of internal references including alternate URLs and assets. XML parsed with xmllint. Reproducible checks in scripts. Patched CSS selector overrides should be revisited with Astro and SVGO updates.
+- Chrome via Playwright. 255 renders across 390, 768, 1440 and 1920px. All routes at 390, homes at each size, German desktop pages. All five stages of the journey and setup tested across six mobile locales. Keyboard skip link, focus restoration, reduced motion, JS-off pricing switch, six error locales, no unexpected outgoing requests or horizontal overflow in this suite. 21 axe scans on sampled pages with WCAG rules, no violations. This does not certify WCAG or cover Safari, Firefox, assistive technology or the separate app.
 - Apache 2.4.67 local loopback with simulated TLS flag. Verified localized error status and body, 301 destinations, cache headers, test certificate path, app-host bypass and revision marker. Forced-command release simulation switched SHA, rejected a stale rollback and restored predecessor without touching unrelated test paths. No live SSH, network-failure rehearsal, GitHub runner or host validation.
 - Signed-out GETs returned HTTP 200 on app sign-in, signup, reset, account and AI credits routes. No actual account or transaction tested. Claude listing is owner-confirmed but returned a 403 browser challenge to automation. Bosnian ARZ page appeared in search, direct requests timed out. Check both from a normal target-market connection. Other cited article destinations returned 200.
-- Local mobile Lighthouse 13.9.1, one lab sample per page on Astro preview. Scores in order performance, accessibility, best practices, SEO. Lab interaction sample from six menu and disclosure clicks recorded a maximum event duration of 80 ms. No field INP, LCP or CLS is available. Repeat after production caching and actual hosting are in place.
+- Earlier local mobile Lighthouse 13.9.1, one lab sample per page on Astro preview. Scores in order performance, accessibility, best practices, SEO. Lab interaction sample from six menu and disclosure clicks recorded a maximum event duration of 80 ms. No field INP, LCP or CLS is available. Repeat after production caching and actual hosting are in place.
 
 | Route | Scores | LCP | CLS |
 |---|---|---|---|
