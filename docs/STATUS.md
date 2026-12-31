@@ -1,0 +1,52 @@
+# Delivery record · 31 December 2026
+
+**Local review only.** No push, customer access, checkout, Supabase calls, production replacement, GitHub configuration changes or sibling changes. Keep the release gate off pending approval. This is a working preview with unresolved publication checks.
+
+| Phase | Result |
+|---|---|
+| 1 | Empty main initialized locally, AGENTS.md, Astro 7.5.5, strict TypeScript, npm lock, [app evidence](PRODUCT.md). |
+| 2 | [Qualitative regional research, competitor map and six-month calendar](SEARCH.md). No paid keyword metrics. |
+| 3 | Official logo, local font, light theme, responsive navigation and illustrated landscape. Native HTML disclosures. |
+| 4 | Six homepages with signup, actual board preview, interactive tool walkthrough, AI example, costs, privacy, resources, FAQ and footer. |
+| 5 | Eight tools, integration overview, Claude and MCP. 30 real app interface screenshots using 18 fictional opportunities, one profile, four CV variants, four letters, synthetic assessments and stage-based reminder dates. Titles and example data inside the app are fictional candidate input. |
+| 6 | Pricing, contact, about, support, FAQs. 12 action costs, first successful import allowance and three seed bundles checked against sibling SQL. **Production pricing and availability unverified.** |
+| 7 | Eight documents × six localized drafts. [Legal review and missing evidence](LEGAL.md) required before publication. |
+| 8 | Two original articles per locale, downloadable examples in editable text, RSS, structured data and related links. Publication dates are draft review dates until first release. |
+| 9 | en, de, sl, hr, sr-Latn, bs. 29 regular pages, two articles and a 404 for each. Native editorial and legal sign-off pending. |
+| 10 | [186-URL map](SITEMAP.md), six XML sitemaps and feeds, JSON-LD, canonicals, alternates, direct answers and robots controls. |
+| 11 | [Workflow, hosting runbook and recovery](RELEASE.md) prepared. Local Apache and simulated filesystem tests passed. Actual cPanel tree unavailable, root reports LiteSpeed. No repository Actions secret or variable names returned. |
+| 12 | Local tests below. Pending production verification, human accessibility review and sign-off. |
+
+## Launch articles
+
+| Locale | First article | Second article |
+|---|---|---|
+| en | Weekly application review | Tailoring a CV with evidence |
+| de | Bewerbungen organisieren | Bewerbung per E-Mail in Österreich |
+| sl | Življenjepis za prvo zaposlitev | Iskanje zaposlitve v Avstriji |
+| hr | Životopis za prvi posao | Molba za posao u Sloveniji |
+| sr-Latn | CV za prvi posao | Motivaciono pismo za posao u Sloveniji |
+| bs | CV za prvi posao | Provjera oglasa u Njemačkoj |
+
+## Local evidence
+
+- Clean npm ci, zero reported npm vulnerabilities, Prettier lint, Astro check (zero errors, warnings or hints), 192 HTML routes, 12,799 checks of internal references including alternate URLs and assets. XML parsed with xmllint. Reproducible checks in scripts. Patched CSS selector overrides should be revisited with Astro and SVGO updates.
+- Chrome via Playwright. 241 renders across 390, 768, 1440 and 1920px. All routes at 390, homes at each size, German desktop pages. Keyboard skip link, focus restoration, reduced motion, JS-off pricing switch, six error locales, no unexpected outgoing requests or horizontal overflow in this suite. 20 axe scans on sampled pages with WCAG rules, no violations. This does not certify WCAG or cover Safari, Firefox, assistive technology or the separate app.
+- Apache 2.4.67 local loopback with simulated TLS flag. Verified localized error status and body, 301 destinations, cache headers, test certificate path, app-host bypass and revision marker. Forced-command release simulation switched SHA, rejected a stale rollback and restored predecessor without touching unrelated test paths. No live SSH, network-failure rehearsal, GitHub runner or host validation.
+- Signed-out GETs returned HTTP 200 on app sign-in, signup, reset, account and AI credits routes. No actual account or transaction tested. Claude listing is owner-confirmed but returned a 403 browser challenge to automation. Bosnian ARZ page appeared in search, direct requests timed out. Check both from a normal target-market connection. Other cited article destinations returned 200.
+- Local mobile Lighthouse 13.9.1, one lab sample per page on Astro preview. Scores in order performance, accessibility, best practices, SEO. Lab interaction sample from six menu and disclosure clicks recorded a maximum event duration of 80 ms. No field INP, LCP or CLS is available. Repeat after production caching and actual hosting are in place.
+
+| Route | Scores | LCP | CLS |
+|---|---|---|---|
+| /sl/ | 100 / 100 / 100 / 100 | 1.36 s | 0.001 |
+| /pricing/ | 100 / 100 / 100 / 100 | 0.76 s | 0.001 |
+| /blog/ | 100 / 100 / 100 / 100 | 0.91 s | 0.002 |
+| / | 100 / 100 / 100 / 100 | 1.39 s | 0.059 |
+
+Additional manual screenshot inspection covered 320px German, 390px Croatian and Slovenian, 768px Bosnian, 1280px Serbian, 1440px Slovenian and 1920px English. Sampled homepage loads returned zero localStorage entries and no document cookies. These observations apply to the static preview, not production hosting.
+
+## Handoff sequence
+
+1. Confirm the operator evidence, legal text and actual billing catalog. Verify the two external destinations in a regular browser. Review regional copy, article dates and wording of the optional AI cost.
+2. Inspect cPanel with dedicated access, back up selectively, rehearse LiteSpeed rules and release recovery. Review screenshots and plan with owner. No first push or replacement until approved.
+3. After launch verify actual headers, revision, errors, SMTP, subdomains and cross-device flows. Submit sitemaps, check field metrics when data exist, then use the monthly regional calendar. Keep analytics off unless separately reviewed.
