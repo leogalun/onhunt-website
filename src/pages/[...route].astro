@@ -23,6 +23,7 @@ import {
 import { packages, costs } from "../pricing";
 import Head from "../components/Head.astro";
 import Feedback from "../components/Feedback.astro";
+import ExternalIcon from "../components/ExternalIcon.astro";
 import Alps from "../components/Alps.astro";
 import Preview from "../components/Preview.astro";
 interface Props {
@@ -67,13 +68,15 @@ for (const k of languages) {
 }
 const parent = tools.includes(id)
   ? "features"
-  : ["mcp", "claude"].includes(id)
+  : ["mcp", "claude", "chatgpt"].includes(id)
     ? "integrations"
     : ["blog", "guides"].includes(id)
       ? "resources"
       : null;
 const crumbs = [{ name: "OnHunt", url: url("home") }];
 if (parent) crumbs.push({ name: t[parent], url: url(parent) });
+if (id === "claude" || id === "chatgpt")
+  crumbs.push({ name: t.mcp, url: url("mcp") });
 if (!home) crumbs.push({ name: t[id], url: url(id) });
 if (entry) crumbs.push({ name: entry.data.title, url: variants[l]! });
 const local = articles.filter((a) => a.data.lang === l && a.id !== entry?.id);
@@ -101,7 +104,8 @@ const related: Partial<Record<Id, Id[]>> = {
   tailor: ["assess", "pricing"],
   reminders: ["tracker", "support"],
   claude: ["mcp", "pricing"],
-  mcp: ["claude", "privacy"],
+  chatgpt: ["mcp", "pricing"],
+  mcp: ["claude", "chatgpt"],
   pricing: ["payments", "integrations"],
   about: ["privacy", "contact"],
   support: ["deletion", "faq"],
@@ -268,7 +272,9 @@ const date = (d: Date) =>
             <div class="duo">
               {(["integrations", "pricing"] as const).map((i) => (
                 <section>
-                  <b>{i === "integrations" ? "Claude + MCP" : t.credit}</b>
+                  <b>
+                    {i === "integrations" ? "MCP · Claude & ChatGPT" : t.credit}
+                  </b>
                   <h2>{t[i]}</h2>
                   <p>{body(i)[0]}</p>
                   <a class="more" href={url(i)}>
@@ -318,7 +324,7 @@ const date = (d: Date) =>
               </aside>
               <Content />
               <a class="more" href={entry.data.source}>
-                {new URL(entry.data.source).hostname} ↗
+                {new URL(entry.data.source).hostname} <ExternalIcon />
               </a>
             </article>
           ) : (
@@ -373,14 +379,14 @@ const date = (d: Date) =>
               )}
               {id === "claude" && (
                 <a class="btn" href={integrations.claude}>
-                  {t.claude} ↗
+                  {t.claude} <ExternalIcon />
                 </a>
               )}
               {id === "mcp" && <pre>{integrations.mcp}</pre>}
               {parent === "integrations" && <p>{t.integrationsText}</p>}
-              {id === "integrations" && integrations.chatgpt && (
+              {id === "chatgpt" && integrations.chatgpt && (
                 <a class="btn" href={integrations.chatgpt}>
-                  ChatGPT ↗
+                  {t.chatgpt} <ExternalIcon />
                 </a>
               )}
               {id === "pricing" && (
@@ -389,17 +395,16 @@ const date = (d: Date) =>
                   <div class="packs">
                     {packages.map((p) => (
                       <div>
-                        {p.name}
-                        <strong>{p.credits}</strong>
-                        {t.credit}
-                        {p.quote && (
-                          <p>
-                            {new Intl.NumberFormat(code(l), {
-                              style: "currency",
-                              currency: p.quote.currency,
-                            }).format(p.quote.minor / 100)}
-                          </p>
-                        )}
+                        <span>{t[p.label]}</span>
+                        <strong>
+                          {p.credits} <small>{t.unit}</small>
+                        </strong>
+                        <data value={(p.cents / 100).toFixed(2)}>
+                          {new Intl.NumberFormat(code(l), {
+                            style: "currency",
+                            currency: "EUR",
+                          }).format(p.cents / 100)}
+                        </data>
                       </div>
                     ))}
                   </div>
@@ -416,7 +421,7 @@ const date = (d: Date) =>
                   </table>
                   <p>{t.integrationsText}</p>
                   <a class="btn" href={app + "/ai-credits"}>
-                    {t.credit} ↗
+                    {t.credit} <ExternalIcon />
                   </a>
                 </section>
               )}
@@ -445,12 +450,12 @@ const date = (d: Date) =>
               )}
               {id === "deletion" && (
                 <a class="more" href={app + "/account"}>
-                  {t.deletion} ↗
+                  {t.deletion} <ExternalIcon />
                 </a>
               )}
               {id === "support" && (
                 <a class="more" href={app + "/auth/forgot-password"}>
-                  {t.login} ↗
+                  {t.login} <ExternalIcon />
                 </a>
               )}
               {(["resources", "guides", "cv", "letter"] as Id[]).includes(

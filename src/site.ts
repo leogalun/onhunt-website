@@ -19,8 +19,9 @@ export const ids = [
   "tailor",
   "reminders",
   "integrations",
-  "claude",
   "mcp",
+  "claude",
+  "chatgpt",
   "pricing",
   "about",
   "contact",
@@ -55,10 +56,10 @@ export const nav = [
   "resources",
 ] as const;
 export const tools = ids.slice(2, 10),
-  legal = ids.slice(21, -1);
+  legal = ids.slice(ids.indexOf("notice"), -1);
 export const groups = {
   features: tools,
-  integrations: ["claude", "mcp"],
+  integrations: ["mcp", "claude", "chatgpt"],
   resources: ["guides", "blog", "faq", "support"],
   about: ["contact", "pricing", "privacy", "accessibility"],
 } satisfies Partial<Record<Id, readonly Id[]>>;

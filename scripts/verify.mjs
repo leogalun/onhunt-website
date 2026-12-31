@@ -23,10 +23,7 @@ for (const f of files.filter((x) => x.endsWith("index.html"))) {
     html = read("dist/" + f),
     document = new JSDOM(html).window.document,
     $ = (selector) => document.querySelectorAll(selector);
-  assert(
-    !/chatgpt|admin@onhunt|sb_secret_|sk_live_|undefined/i.test(html),
-    url,
-  );
+  assert(!/admin@onhunt|sb_secret_|sk_live_|undefined/i.test(html), url);
   const lang = $("html")[0].getAttribute("lang"),
     l = lang.split("-")[0],
     title = $("title")[0].textContent,
@@ -119,7 +116,7 @@ assert.equal(
 for (const l of langs) {
   const entries = all.filter((p) => p.l === l),
     base = l === "en" ? "" : l + "/";
-  assert.equal(entries.filter((p) => !p.article).length, 29);
+  assert.equal(entries.filter((p) => !p.article).length, 30);
   for (const key of ["title", "description"])
     assert.equal(
       new Set(entries.map((p) => p[key])).size,

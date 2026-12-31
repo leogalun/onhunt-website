@@ -5,6 +5,7 @@
 - [Features](https://onhunt.app/features/)
 - [Pricing and allowances](https://onhunt.app/pricing/)
 - [Connect Claude](https://onhunt.app/connect-claude/)
+- [Connect ChatGPT](https://onhunt.app/connect-chatgpt/)
 - [MCP](https://onhunt.app/mcp-connector/)
 - [Privacy](https://onhunt.app/privacy-policy/)
 - [All languages](https://onhunt.app/sitemap.xml)

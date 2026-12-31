@@ -58,11 +58,11 @@
   "generateText": "Na osnovu iskustva i oglasa dobij prvi nacrt pisma. Ugrađena AI može da doradi, prevede ili oceni tekst.~U uvod dodaj detalj o timu. Proveri sve tvrdnje i pročitaj pismo naglas pre slanja. Svaka AI radnja posebno troši kredite.",
   "tailorText": "Sačuvaj osnovni CV i prilagodi kopiju konkursu ručno ili uz AI na osnovu sačuvanog oglasa.~Za posao u podršci istakni rad sa klijentom, a za operativni posao unapređenje procesa. Zadrži iste nazive, datume i rezultate.",
   "remindersText": "Proveri rokove i kada da se ponovo javiš posle prijave, razgovora ili ponude.~Podsetnik u aplikaciji je podešen na sedam dana posle prijave, tri posle razgovora i dva posle ponude. Prilagodi rokove dogovoru s poslodavcem.",
-  "integrationsText": "Poveži svog AI asistenta preko MCP-a. Podržani pozivi ne troše OnHunt kredite. Provajder može da zahteva pretplatu, naplati uslugu ili ograniči korišćenje.",
+  "integrationsText": "Poveži Claude ili ChatGPT sa OnHuntom preko MCP-a. Podržani pozivi ne troše OnHunt kredite. Provajder može da zahteva pretplatu, naplati uslugu ili ograniči korišćenje.",
   "claudeText": "U Claude katalogu otvori OnHunt, poveži nalog i proveri dozvole. Za početak traži samo pregled.~„Kojim sačuvanim oglasima ističe rok u narednih sedam dana? Poređaj ih po roku, dodaj linkove i ništa ne menjaj.”",
   "mcpText": "Model Context Protocol (MCP) omogućava asistentu da uz tvoju dozvolu čita podatke i čuva prilike ili verzije dokumenata.~U klijent koji podržava udaljeni MCP i OAuth dodaj adresu servera. Prijavi se na OnHunt i proveri pristup. Asistent pretražuje oglase svojim alatima.",
-  "pricingText": "Praćenje prijava, uređivanje dokumenata i izvoz u PDF su besplatni. Ugrađena AI troši kredite po radnji. Prvi uspešan uvoz CV-ja pri podešavanju profila je besplatan.~Prvo se troše besplatni krediti. Kupljeni ne ističu. Dostupnost i cene proveri u odeljku za AI kredite na nalogu. Kupi samo ako je omogućeno stvarno plaćanje.",
-  "packs": "Paketi kredita · proveri dostupnost u aplikaciji",
+  "pricingText": "Praćenje prijava, uređivanje dokumenata i izvoz u PDF su besplatni. Ugrađena AI troši kredite po radnji. Prvi uspešan uvoz CV-ja pri podešavanju profila je besplatan.~Prvo se troše besplatni krediti. Kupljeni ne ističu. Izaberi paket u odeljku za AI kredite na svom nalogu.",
+  "packs": "Paketi kredita",
   "actions": "Doradi stavku CV-ja;Predloži tekst profila;Poboljšaj pismo;Ponovni uvoz CV-ja;Napiši pismo;Prilagodi pismo;Prevedi pismo;Oceni pismo;Oceni CV;Prilagodi CV;Napredna analiza pisma;Napredna analiza CV-ja",
   "aboutText": "OnHunt je privatni prostor za traženje posla slovenačkog preduzeća Mondella d.o.o. Namenjen je svima koji prate više prijava, jezika i verzija CV-ja.~Od prve prakse do posla u inostranstvu biraš između ručnog uređivanja, ugrađene AI i povezanog asistenta.",
   "contactText": "Za pitanja, saradnju ili predloge obrati se preduzeću Mondella d.o.o. Izaberi odgovarajuću adresu.",
@@ -85,5 +85,11 @@
   "builtin": "Ugrađena AI",
   "draft": "Radila sam na aplikaciji za kupovinu karata.",
   "advice": "Šta si testirala i sa kim? Dodaj rezultat samo ako možeš da ga potvrdiš.",
-  "revision": "Sa osam putnika testirala sam kupovinu karte telefonom i timu pokazala dva nejasna koraka."
+  "revision": "Sa osam putnika testirala sam kupovinu karte telefonom i timu pokazala dva nejasna koraka.",
+  "starter": "Početni",
+  "active": "Aktivni",
+  "power": "Veliki",
+  "unit": "kredita",
+  "chatgpt": "Poveži ChatGPT",
+  "chatgptText": "U ChatGPT-u poveži OnHunt, prijavi se i proveri dozvole. Prvo zatraži poređenje sačuvanog oglasa sa karijernim profilom.~„Uporedi moj profil sa poslednjim sačuvanim oglasom. Koje zahteve mogu da potkrepim primerima? Pre nego što sastaviš CV, pitaj me za podatke koji nedostaju.”"
 }

@@ -52,6 +52,23 @@ try {
       await p.goto(origin + url);
       await p.evaluate(() => document.fonts.ready);
       renders++;
+      if (await p.locator(".packs").count()) {
+        assert.deepEqual(
+          await p
+            .locator(".packs data")
+            .evaluateAll((nodes) => nodes.map((el) => el.value)),
+          ["2.99", "7.99", "14.99"],
+        );
+        const button = p.locator('a[href="https://app.onhunt.app/ai-credits"]');
+        const icon = button.locator("svg.external-icon");
+        const a = await button.boundingBox(),
+          i = await icon.boundingBox();
+        assert(Math.abs(a.y + a.height / 2 - i.y - i.height / 2) < 1, url);
+      }
+      if (url.includes("mcp")) {
+        const links = await p.locator(".links").innerText();
+        assert(links.includes("Claude") && links.includes("ChatGPT"), url);
+      }
       if (
         await p.evaluate(
           () => document.documentElement.scrollWidth > innerWidth,

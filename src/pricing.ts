@@ -12,12 +12,9 @@ export const costs = {
   analyze_letter_advanced: 8,
   analyze_resume_advanced: 8,
 } as const;
-export const packages: {
-  name: string;
-  credits: number;
-  quote: null | { currency: string; minor: number };
-}[] = [
-  { name: "Starter", credits: 30, quote: null },
-  { name: "Active", credits: 100, quote: null },
-  { name: "Power", credits: 250, quote: null },
-];
+// EUR amounts from the owner’s credit catalog screenshot, in cents.
+export const packages = [
+  { name: "Starter", label: "starter", credits: 30, cents: 299 },
+  { name: "Active", label: "active", credits: 100, cents: 799 },
+  { name: "Power", label: "power", credits: 250, cents: 1499 },
+] as const;

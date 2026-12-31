@@ -58,11 +58,11 @@
   "generateText": "Get a first draft based on your experience and the vacancy. Use built-in AI to revise, translate or assess a letter before sending it yourself.~Replace a generic opening with a detail about the team. Verify every claim and read the letter aloud. Each AI action has its own credit cost.",
   "tailorText": "Make a role-specific CV without losing your base version. Adjust it by hand or ask AI to adapt it to a saved description.~For a support role, put the customer handover first. For an operations role, lead with the process you improved. Keep titles, dates and results consistent across both.",
   "remindersText": "See upcoming deadlines and when to follow up after applying, interviewing or receiving an offer.~By default, OnHunt reminds you in the workspace after seven, three and two days respectively. Change the delay for each stage to suit the employer’s timeline.",
-  "integrationsText": "Connect your own AI assistant through MCP. Supported tool calls use no OnHunt credits. Your provider may require a subscription and apply its own fees or limits.",
+  "integrationsText": "Connect Claude or ChatGPT to OnHunt through MCP. Supported tool calls use no OnHunt credits. Your provider may require a subscription and apply its own fees or limits.",
   "claudeText": "Open OnHunt in the Claude directory, connect your account and review the permissions. Try a read-only request first.~“Which saved jobs close in the next seven days? Sort them by deadline, link to each opportunity and leave my workspace unchanged.”",
   "mcpText": "Model Context Protocol (MCP) lets compatible assistants read selected workspace data and save opportunities or document variations with your permission.~In a client with remote MCP and OAuth support, add this server URL. Sign in to OnHunt and check access before approving. Job searches rely on your assistant’s own search tools.",
-  "pricingText": "Track applications, edit documents and export PDFs for free. Built-in AI uses credits per action. Your first successful CV import during setup is free.~Complimentary credits go first. Purchased credits never expire. Check AI Credits in your account for current availability and prices. Only buy there if live checkout is enabled.",
-  "packs": "Credit packages · check availability in the app",
+  "pricingText": "Track applications, edit documents and export PDFs for free. Built-in AI uses credits per action. Your first successful CV import during setup is free.~Complimentary credits go first. Purchased credits never expire. Choose a package in AI Credits in your account.",
+  "packs": "Credit packages",
   "actions": "Improve a CV bullet;Suggest profile text;Improve a letter;Repeat CV import;Generate a letter;Tailor a letter;Translate a letter;Assess a letter;Assess a CV;Tailor a CV;Advanced letter assessment;Advanced CV assessment",
   "aboutText": "OnHunt is a private job-search workspace from Mondella d.o.o. in Slovenia. We built it for people juggling several applications, languages and versions of the same CV.~Keep a record you control, from a first internship to a move abroad. Choose manual editing, built-in AI or a connected assistant for each task.",
   "contactText": "For general questions, partnerships or feedback, contact Mondella d.o.o. Choose the most relevant address below.",
@@ -85,5 +85,11 @@
   "builtin": "Built-in AI",
   "draft": "I worked on the ticket app.",
   "advice": "What did you test, and with whom? Add the result only if you can verify it.",
-  "revision": "I tested mobile ticket purchases with eight commuters and showed the team two steps they found confusing."
+  "revision": "I tested mobile ticket purchases with eight commuters and showed the team two steps they found confusing.",
+  "starter": "Starter",
+  "active": "Active",
+  "power": "Power",
+  "unit": "credits",
+  "chatgpt": "Connect ChatGPT",
+  "chatgptText": "Connect OnHunt in ChatGPT, sign in and review the permissions. Ask ChatGPT to compare a saved job with your career profile before making any changes.~“Compare my profile with the most recent job I saved. Which requirements can I support with examples? Ask me about any gaps before drafting a CV.”"
 }

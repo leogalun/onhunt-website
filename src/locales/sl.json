@@ -58,11 +58,11 @@
   "generateText": "Iz izkušenj in oglasa pripravi prvi osnutek. Z vgrajeno UI lahko pismo popraviš, prevedeš ali oceniš.~V uvodu omeni posebnost ekipe. Preveri vsako trditev in pred pošiljanjem pismo preberi na glas. Vsako opravilo UI ima svojo ceno v kreditih.",
   "tailorText": "Ohrani osnovni življenjepis in prilagodi kopijo razpisu. Uredi jo ročno ali z UI na podlagi shranjenega opisa.~Pri podpori kupcem izpostavi predajo stranki, pri organizaciji dela izboljšavo postopka. Nazivi, datumi in rezultati naj bodo v obeh različicah enaki.",
   "remindersText": "Preveri roke in čas za ponoven stik po prijavi, razgovoru ali ponudbi.~V aplikaciji se opomnik privzeto pojavi sedem dni po prijavi, tri po razgovoru in dva po ponudbi. Razmik prilagodi dogovoru z delodajalcem.",
-  "integrationsText": "Prek MCP poveži svojega pomočnika UI. Podprti klici ne porabijo kreditov OnHunt. Ponudnik lahko zahteva naročnino, zaračuna uporabo ali jo omeji.",
+  "integrationsText": "Prek MCP poveži Claude ali ChatGPT z OnHuntom. Podprti klici ne porabijo kreditov OnHunt. Ponudnik lahko zahteva naročnino, zaračuna uporabo ali jo omeji.",
   "claudeText": "V imeniku Claude odpri OnHunt, poveži račun in preveri dovoljenja. Najprej poskusi samo branje.~»Katerim shranjenim oglasom poteče rok v naslednjih sedmih dneh? Uredi jih po roku, dodaj povezave in ničesar ne spreminjaj.«",
   "mcpText": "Model Context Protocol (MCP) omogoča pomočniku, da z dovoljenjem bere podatke in shrani priložnosti ali različice dokumentov.~V odjemalcu s podporo za oddaljeni MCP in OAuth dodaj naslov strežnika. Prijavi se v OnHunt in preveri dostop. Oglase išče pomočnik s svojimi orodji.",
-  "pricingText": "Spremljanje prijav, urejanje dokumentov in izvoz PDF so brezplačni. Vgrajena UI porablja kredite po opravilih. Prvi uspešen uvoz življenjepisa ob nastavitvi je brezplačen.~Najprej se porabijo brezplačni krediti. Kupljeni ne potečejo. Cene in razpoložljivost preveri v računu med krediti za UI. Nakup opravi le ob omogočenem plačilu v živo.",
-  "packs": "Paketi kreditov · ponudbo preveri v aplikaciji",
+  "pricingText": "Spremljanje prijav, urejanje dokumentov in izvoz PDF so brezplačni. Vgrajena UI porablja kredite po opravilih. Prvi uspešen uvoz življenjepisa ob nastavitvi je brezplačen.~Najprej se porabijo brezplačni krediti. Kupljeni ne potečejo. Paket izberi v razdelku Krediti za UI v svojem računu.",
+  "packs": "Paketi kreditov",
   "actions": "Izboljšava alineje;Predlog besedila profila;Izboljšava pisma;Ponovni uvoz življenjepisa;Priprava pisma;Prilagoditev pisma;Prevod pisma;Ocena pisma;Ocena življenjepisa;Prilagoditev življenjepisa;Napredna ocena pisma;Napredna ocena življenjepisa",
   "aboutText": "OnHunt je zasebni prostor za iskanje zaposlitve slovenskega podjetja Mondella d.o.o. Namenjen je vsem, ki usklajujejo več prijav, jezikov in različic življenjepisa.~Od prve prakse do dela v tujini sam izbereš, kdaj boš delal ročno, z vgrajeno UI ali s povezanim pomočnikom.",
   "contactText": "Za vprašanja, sodelovanje ali predloge piši podjetju Mondella d.o.o. Izberi ustrezen naslov spodaj.",
@@ -85,5 +85,11 @@
   "builtin": "Vgrajena UI",
   "draft": "Sodelovala sem pri razvoju aplikacije za vozovnice.",
   "advice": "Kaj si preizkusila in s kom? Rezultat dodaj le, če ga lahko preveriš.",
-  "revision": "Z osmimi potniki sem preizkusila nakup vozovnice na telefonu in ekipi pokazala dva nejasna koraka."
+  "revision": "Z osmimi potniki sem preizkusila nakup vozovnice na telefonu in ekipi pokazala dva nejasna koraka.",
+  "starter": "Začetni",
+  "active": "Aktivni",
+  "power": "Veliki",
+  "unit": "kreditov",
+  "chatgpt": "Poveži ChatGPT",
+  "chatgptText": "V ChatGPT poveži OnHunt, se prijavi in preveri dovoljenja. Najprej prosi ChatGPT, naj primerja shranjeni oglas s tvojim kariernim profilom.~»Primerjaj moj profil z zadnjim shranjenim oglasom. Katere zahteve lahko podkrepim s primeri? Pred pripravo življenjepisa me vprašaj, kaj še manjka.«"
 }

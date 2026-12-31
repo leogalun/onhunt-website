@@ -9,6 +9,7 @@
 - [AI CV assessment](https://onhunt.app/ai-cv-assessment/) — Compare your CV with a job description. Use a standard or advanced AI assessment to spot experience that needs clearer evidence.
 - [Blog](https://onhunt.app/blog/) — Practical notes on writing applications and deciding what to do next.
 - [Career profile](https://onhunt.app/career-profile/) — Enter your experience, education, skills and languages once. Use that record as the starting point for different CVs.
+- [Connect ChatGPT](https://onhunt.app/connect-chatgpt/) — Connect OnHunt in ChatGPT, sign in and review the permissions. Ask ChatGPT to compare a saved job with your career profile before making any changes.
 - [Connect Claude](https://onhunt.app/connect-claude/) — Open OnHunt in the Claude directory, connect your account and review the permissions. Try a read-only request first.
 - [Contact](https://onhunt.app/contact/) — For general questions, partnerships or feedback, contact Mondella d.o.o. Choose the most relevant address below.
 - [Cookie policy](https://onhunt.app/cookie-policy/) — This marketing site sets no analytics or advertising cookies and saves no language preference. The language is part of the address.
@@ -20,7 +21,7 @@
 - [Follow-up reminders](https://onhunt.app/follow-up-reminders/) — See upcoming deadlines and when to follow up after applying, interviewing or receiving an offer.
 - [Frequently asked questions](https://onhunt.app/frequently-asked-questions/) — Quick answers about accounts, costs, document versions and AI connections.
 - [Guides](https://onhunt.app/guides/) — Work through an application step by step. Start with a real vacancy and check your draft against the examples.
-- [Integrations](https://onhunt.app/integrations/) — Connect your own AI assistant through MCP. Supported tool calls use no OnHunt credits. Your provider may require a subscription and apply its own fees or limits.
+- [Integrations](https://onhunt.app/integrations/) — Connect Claude or ChatGPT to OnHunt through MCP. Supported tool calls use no OnHunt credits. Your provider may require a subscription and apply its own fees or limits.
 - [Job application tracker](https://onhunt.app/job-application-tracker/) — Keep the vacancy, your notes and the documents you sent together. Switch between a board and a list to see where each application stands.
 - [Legal notice](https://onhunt.app/legal-notice/) — Mondella d.o.o. operates onhunt.app and the OnHunt application. Contact us directly about the site or service.
 - [MCP connector](https://onhunt.app/mcp-connector/) — Model Context Protocol (MCP) lets compatible assistants read selected workspace data and save opportunities or document variations with your permission.
@@ -59,7 +60,8 @@
 - [Politika zasebnosti](https://onhunt.app/sl/politika-zasebnosti/) — Upravljavec osebnih podatkov je Mondella d.o.o. Ob obisku ponudnik gostovanja prejme naslov IP in podatke o zahtevi. Po e-pošti prejmemo naslov, sporočilo in priloge.
 - [Pomoč](https://onhunt.app/sl/pomoc/) — Težave s prijavo? Preveri potrditveno sporočilo in neželeno pošto. Na prijavni strani lahko ponastaviš geslo.
 - [Povezava MCP](https://onhunt.app/sl/povezava-mcp/) — Model Context Protocol (MCP) omogoča pomočniku, da z dovoljenjem bere podatke in shrani priložnosti ali različice dokumentov.
-- [Povezave](https://onhunt.app/sl/povezave/) — Prek MCP poveži svojega pomočnika UI. Podprti klici ne porabijo kreditov OnHunt. Ponudnik lahko zahteva naročnino, zaračuna uporabo ali jo omeji.
+- [Povezave](https://onhunt.app/sl/povezave/) — Prek MCP poveži Claude ali ChatGPT z OnHuntom. Podprti klici ne porabijo kreditov OnHunt. Ponudnik lahko zahteva naročnino, zaračuna uporabo ali jo omeji.
+- [Poveži ChatGPT](https://onhunt.app/sl/povezi-chatgpt/) — V ChatGPT poveži OnHunt, se prijavi in preveri dovoljenja. Najprej prosi ChatGPT, naj primerja shranjeni oglas s tvojim kariernim profilom.
 - [Poveži Claude](https://onhunt.app/sl/povezi-claude/) — V imeniku Claude odpri OnHunt, poveži račun in preveri dovoljenja. Najprej poskusi samo branje.
 - [Prilagajanje življenjepisa](https://onhunt.app/sl/prilagajanje-zivljenjepisa/) — Ohrani osnovni življenjepis in prilagodi kopijo razpisu. Uredi jo ročno ali z UI na podlagi shranjenega opisa.
 - [Spremljanje prijav](https://onhunt.app/sl/spremljanje-prijav/) — Ob oglasu hrani zapiske in poslane dokumente. Na tabli ali seznamu takoj vidiš, kje je posamezna prijava.
@@ -76,7 +78,7 @@
 - [Brisanje računa i podataka](https://onhunt.app/hr/brisanje-racuna-i-podataka/) — Spremi potrebne PDF-ove. U računu odaberi brisanje, potvrdi prijavu i zatim trajno brisanje. Uklanjaju se račun, zapisi i učitane datoteke.
 - [Česta pitanja](https://onhunt.app/hr/cesta-pitanja/) — Odgovori o računima, troškovima, inačicama dokumenata i povezivanju s AI alatima.
 - [Cijene](https://onhunt.app/hr/cijene/) — Praćenje prijava, uređivanje dokumenata i izvoz u PDF su besplatni. Ugrađeni AI troši kredite po radnji. Prvi uspješan uvoz životopisa pri postavljanju profila je besplatan.
-- [Integracije](https://onhunt.app/hr/integracije/) — Poveži svojeg AI asistenta putem MCP-a. Podržani pozivi ne troše OnHunt kredite. Pružatelj može tražiti pretplatu, naplatiti uslugu ili ograničiti uporabu.
+- [Integracije](https://onhunt.app/hr/integracije/) — Poveži Claude ili ChatGPT s OnHuntom putem MCP-a. Podržani pozivi ne troše OnHunt kredite. Pružatelj može tražiti pretplatu, naplatiti uslugu ili ograničiti uporabu.
 - [Izrada životopisa](https://onhunt.app/hr/izrada-zivotopisa/) — Od podataka iz profila sastavi životopis, uredi inačicu za svaki natječaj i izvezi je u PDF. Izvornik ostaje za iduću prijavu.
 - [Izvršitelji obrade](https://onhunt.app/hr/izvrsitelji-obrade/) — Supabase podržava prijavu, bazu podataka i privatnu pohranu datoteka. OpenAI obrađuje potrebne unose pri uporabi ugrađenog AI-ja.
 - [Kolačići](https://onhunt.app/hr/kolacici/) — Stranica ne postavlja analitičke ni oglasne kolačiće. Jezik je dio adrese i ne sprema se.
@@ -89,6 +91,7 @@
 - [Podaci o društvu](https://onhunt.app/hr/podaci-o-drustvu/) — Društvo Mondella d.o.o. upravlja stranicom onhunt.app i aplikacijom OnHunt. Obrati nam se za pitanja o usluzi.
 - [Podrška](https://onhunt.app/hr/podrska/) — Problemi s prijavom? Provjeri potvrdnu poruku i neželjenu poštu. Na stranici za prijavu možeš ponovno postaviti lozinku.
 - [Podsjetnici za provjeru prijave](https://onhunt.app/hr/podsjetnici-za-provjeru-prijave/) — Provjeri rokove i kada se ponovno javiti nakon prijave, razgovora ili ponude.
+- [Poveži ChatGPT](https://onhunt.app/hr/povezi-chatgpt/) — U ChatGPT-u poveži OnHunt, prijavi se i provjeri dopuštenja. Najprije zatraži usporedbu spremljenog oglasa s profesionalnim profilom.
 - [Poveži Claude](https://onhunt.app/hr/povezi-claude/) — U imeniku Claude otvori OnHunt, poveži račun i provjeri dopuštenja. Prvo zatraži samo pregled.
 - [Povezivanje putem MCP-a](https://onhunt.app/hr/povezivanje-putem-mcp-a/) — Model Context Protocol (MCP) omogućuje asistentu da uz tvoje dopuštenje čita podatke i sprema prilike ili inačice dokumenata.
 - [Praćenje prijava za posao](https://onhunt.app/hr/pracenje-prijava-za-posao/) — Drži oglas, bilješke i poslane dokumente na okupu. Pregledaj status prijava na ploči ili popisu.
@@ -113,7 +116,7 @@
 - [Česta pitanja](https://onhunt.app/sr/cesta-pitanja/) — Odgovori o nalozima, troškovima, verzijama dokumenata i povezivanju sa AI alatima.
 - [Evidencija prijava za posao](https://onhunt.app/sr/evidencija-prijava-za-posao/) — Uz oglas čuvaj beleške i poslata dokumenta. Izaberi tablu ili spisak da vidiš dokle je stigla svaka prijava.
 - [Funkcije](https://onhunt.app/sr/funkcije/) — Sačuvaj oglas, izaberi odgovarajući CV i isplaniraj kada da proveriš status prijave. Istraži alate za svaki korak.
-- [Integracije](https://onhunt.app/sr/integracije/) — Poveži svog AI asistenta preko MCP-a. Podržani pozivi ne troše OnHunt kredite. Provajder može da zahteva pretplatu, naplati uslugu ili ograniči korišćenje.
+- [Integracije](https://onhunt.app/sr/integracije/) — Poveži Claude ili ChatGPT sa OnHuntom preko MCP-a. Podržani pozivi ne troše OnHunt kredite. Provajder može da zahteva pretplatu, naplati uslugu ili ograniči korišćenje.
 - [Izrada CV-ja](https://onhunt.app/sr/izrada-cv-ja/) — Od podataka sa profila napravi CV. Za svaki konkurs uredi posebnu verziju i preuzmi PDF, a original sačuvaj.
 - [Karijerni profil](https://onhunt.app/sr/karijerni-profil/) — Unesi iskustvo, obrazovanje, veštine i jezike na jednom mestu. Od tih podataka sastavi više verzija CV-ja.
 - [Kolačići](https://onhunt.app/sr/kolacici/) — Sajt ne postavlja analitičke ni reklamne kolačiće. Jezik je deo adrese i ne čuva se.
@@ -126,6 +129,7 @@
 - [Podrška](https://onhunt.app/sr/podrska/) — Problem sa prijavom? Proveri poruku za potvrdu i neželjenu poštu. Na stranici za prijavu možeš da promeniš zaboravljenu lozinku.
 - [Podsetnici za odgovor](https://onhunt.app/sr/podsetnici-za-odgovor/) — Proveri rokove i kada da se ponovo javiš posle prijave, razgovora ili ponude.
 - [Politika privatnosti](https://onhunt.app/sr/politika-privatnosti/) — Rukovalac podacima je Mondella d.o.o. Prilikom posete hosting provajder prima IP adresu i podatke o zahtevu. Imejlom dobijamo adresu, poruku i priloge.
+- [Poveži ChatGPT](https://onhunt.app/sr/povezi-chatgpt/) — U ChatGPT-u poveži OnHunt, prijavi se i proveri dozvole. Prvo zatraži poređenje sačuvanog oglasa sa karijernim profilom.
 - [Poveži Claude](https://onhunt.app/sr/povezi-claude/) — U Claude katalogu otvori OnHunt, poveži nalog i proveri dozvole. Za početak traži samo pregled.
 - [Povezivanje preko MCP-a](https://onhunt.app/sr/povezivanje-preko-mcp-a/) — Model Context Protocol (MCP) omogućava asistentu da uz tvoju dozvolu čita podatke i čuva prilike ili verzije dokumenata.
 - [Prilagođavanje CV-ja](https://onhunt.app/sr/prilagodjavanje-cv-ja/) — Sačuvaj osnovni CV i prilagodi kopiju konkursu ručno ili uz AI na osnovu sačuvanog oglasa.
@@ -157,8 +161,9 @@
 - [Podaci o društvu](https://onhunt.app/bs/podaci-o-drustvu/) — Kompanija Mondella d.o.o. upravlja stranicom onhunt.app i aplikacijom OnHunt. Za pitanja o usluzi obrati nam se direktno.
 - [Podrška](https://onhunt.app/bs/podrska/) — Poteškoće s prijavom? Provjeri poruku za potvrdu i neželjenu poštu. Na stranici za prijavu možeš obnoviti lozinku.
 - [Podsjetnici za javljanje](https://onhunt.app/bs/podsjetnici-za-javljanje/) — Provjeri rokove i kada se ponovo javiti nakon prijave, razgovora ili ponude.
+- [Poveži ChatGPT](https://onhunt.app/bs/povezi-chatgpt/) — U ChatGPT-u poveži OnHunt, prijavi se i provjeri dozvole. Prvo zatraži poređenje sačuvanog konkursa s profesionalnim profilom.
 - [Poveži Claude](https://onhunt.app/bs/povezi-claude/) — U imeniku Claude otvori OnHunt, poveži račun i provjeri dozvole. Prvo zatraži samo pregled.
-- [Povezivanja](https://onhunt.app/bs/povezivanja/) — Poveži svog AI asistenta putem MCP-a. Podržani pozivi ne troše OnHunt kredite. Pružalac usluge može tražiti pretplatu, naplatiti korištenje ili uvesti ograničenja.
+- [Povezivanja](https://onhunt.app/bs/povezivanja/) — Poveži Claude ili ChatGPT s OnHuntom putem MCP-a. Podržani pozivi ne troše OnHunt kredite. Pružalac usluge može tražiti pretplatu, naplatiti korištenje ili uvesti ograničenja.
 - [Povezivanje putem MCP-a](https://onhunt.app/bs/povezivanje-putem-mcp-a/) — Model Context Protocol (MCP) omogućava asistentu da uz tvoju dozvolu čita podatke i sprema prilike ili verzije dokumenata.
 - [Pravila privatnosti](https://onhunt.app/bs/pravila-privatnosti/) — Kontrolor podataka je Mondella d.o.o. Prilikom posjete pružalac hostinga prima IP adresu i podatke o zahtjevu. E-poštom primamo adresu, poruku i priloge.
 - [Pregled prijava za posao](https://onhunt.app/bs/pregled-prijava-za-posao/) — Uz svaki konkurs čuvaj bilješke i dokumente koje si poslao. Stanje prijava možeš pratiti na tabli ili listi.
@@ -180,6 +185,7 @@
 - [Berufsprofil](https://onhunt.app/de/berufsprofil/) — Erfasse Berufserfahrung, Ausbildung, Kenntnisse und Sprachen einmal als Grundlage für mehrere Lebensläufe.
 - [Bewerbungsübersicht](https://onhunt.app/de/bewerbungsubersicht/) — Behalte Anzeige, Notizen und verschickte Unterlagen zusammen. Wechsle zwischen Board und Liste, um den Stand deiner Bewerbungen zu sehen.
 - [Blog](https://onhunt.app/de/blog/) — Tipps aus der Praxis für deine Unterlagen und die nächsten Schritte.
+- [ChatGPT verbinden](https://onhunt.app/de/chatgpt-verbinden/) — Verbinde OnHunt in ChatGPT, melde dich an und prüfe die Berechtigungen. Lass ChatGPT zuerst eine gespeicherte Stelle mit deinem Berufsprofil vergleichen.
 - [Claude verbinden](https://onhunt.app/de/claude-verbinden/) — Öffne OnHunt im Claude-Verzeichnis, verbinde dein Konto und prüfe die Berechtigungen. Starte mit einer reinen Abfrage.
 - [Cookies und Speicher](https://onhunt.app/de/cookies-und-speicher/) — Diese Website setzt keine Analyse- oder Werbecookies. Die Sprache steht in der Adresse und wird hier nicht gespeichert.
 - [Datenschutz](https://onhunt.app/de/datenschutz/) — Mondella d.o.o. ist für die Verarbeitung bei OnHunt verantwortlich. Beim Besuch erhält der Webhoster IP-Adresse und Anfragedaten. Bei E-Mails erhalten wir Adresse, Nachricht und Anhänge.
@@ -188,7 +194,7 @@
 - [Häufige Fragen](https://onhunt.app/de/haufige-fragen/) — Antworten zu Konto, Kosten, Dokumentvarianten und KI-Verbindungen.
 - [Hilfe](https://onhunt.app/de/hilfe/) — Probleme beim Anmelden? Prüfe die Bestätigungsmail und den Spamordner. Setze bei Bedarf dein Passwort über die Anmeldeseite zurück.
 - [Impressum](https://onhunt.app/de/impressum/) — Mondella d.o.o. betreibt onhunt.app und die Anwendung OnHunt. Bei Fragen zum Angebot erreichst du uns direkt.
-- [Integrationen](https://onhunt.app/de/integrationen/) — Verbinde deinen KI-Assistenten über MCP. Unterstützte Aufrufe verbrauchen keine OnHunt-Credits. Dein Anbieter kann ein Abo verlangen, Gebühren berechnen oder die Nutzung begrenzen.
+- [Integrationen](https://onhunt.app/de/integrationen/) — Verbinde Claude oder ChatGPT über MCP mit OnHunt. Unterstützte Aufrufe verbrauchen keine OnHunt-Credits. Dein Anbieter kann ein Abo verlangen, Gebühren berechnen oder die Nutzung begrenzen.
 - [Kontakt](https://onhunt.app/de/kontakt/) — Für Fragen, Kooperationen oder Feedback erreichst du Mondella d.o.o. über die passende Adresse unten.
 - [Konto und Daten löschen](https://onhunt.app/de/konto-und-daten-loschen/) — Sichere deine PDFs. Wähle im Konto die Löschoption, bestätige die Anmeldung und dann die endgültige Löschung. Konto, Arbeitsdaten und hochgeladene Dateien werden entfernt.
 - [Lebenslauf anpassen](https://onhunt.app/de/lebenslauf-anpassen/) — Passe eine Variante an die Stelle an und behalte das Original. Bearbeite sie selbst oder nutze KI mit der gespeicherten Anzeige.
