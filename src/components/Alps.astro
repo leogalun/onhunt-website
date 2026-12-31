@@ -102,15 +102,82 @@ const forest = Array.from({ length: 95 }, (_, i) => {
     </g>
   </g>
   <g data-drift="182,76">
-    <path
+    <g
+      class="flock"
       fill="none"
       stroke="#255781"
       stroke-width="3"
       stroke-linecap="round"
-      d="M243 102q10 -3 17 6 3 -11 16 -14 M291 126q8 -3 13 4 3 -8 12 -11 M306 70q12 -1 19 8 4 -12 18 -13"
-    />
+    >
+      {[
+        [260, 108, 1, 1.3],
+        [304, 130, 0.78, 1.08],
+        [325, 78, 1.12, 1.51],
+      ].map(([x, y, size, beat], i) => (
+        <g
+          transform={`translate(${x} ${y}) scale(${size}) rotate(-12)`}
+          style={`--beat:${beat}s;--phase:-${i * 0.47}s`}
+        >
+          <g class="bird">
+            <path class="left-wing" d="M0 0 Q-6 -12 -16 -10" />
+            <path class="right-wing" d="M0 0 Q6 -12 16 -10" />
+          </g>
+        </g>
+      ))}
+    </g>
   </g>
 </svg>
+<style>
+  @media (max-width: 760px) {
+    .flock {
+      transform: translateX(65px);
+    }
+  }
+  @media (max-width: 640px) {
+    .flock {
+      transform: translateX(118px);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bird {
+      animation: soar 5s ease-in-out var(--phase) infinite;
+    }
+    .left-wing,
+    .right-wing {
+      animation: flap var(--beat) ease-in-out var(--phase) infinite;
+    }
+    .left-wing {
+      --down: -46deg;
+      --up: 12deg;
+    }
+    .right-wing {
+      --down: 46deg;
+      --up: -12deg;
+    }
+  }
+  @keyframes flap {
+    0%,
+    68%,
+    100% {
+      transform: rotate(0deg);
+    }
+    18% {
+      transform: rotate(var(--up));
+    }
+    40% {
+      transform: rotate(var(--down));
+    }
+  }
+  @keyframes soar {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+    50% {
+      transform: translate(14px, -12px);
+    }
+  }
+</style>
 
 <script>
   const hero = document.querySelector<HTMLElement>(".hero");

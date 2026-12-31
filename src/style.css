@@ -279,16 +279,11 @@ article li {
 }
 .plane {
   position: absolute;
-  left: calc(50% + min(23vw, 370px));
+  left: calc(50% + min(25vw, 400px));
   top: 23%;
   width: min(17vw, 270px);
-  animation: glide 6s ease-in-out infinite;
+
   z-index: -1;
-}
-@keyframes glide {
-  50% {
-    transform: translate(5px, -8px) rotate(2deg);
-  }
 }
 .browser {
   overflow: hidden;
@@ -621,8 +616,8 @@ blockquote {
     font-size: 8vw;
   }
   .plane {
-    width: 94px;
-    top: 6px;
+    width: 102px;
+    top: 1px;
     right: 5%;
   }
   .sky {
@@ -708,9 +703,7 @@ blockquote {
   .end {
     padding: 46px 20px;
   }
-  .plane {
-    width: 80px;
-  }
+
   .columns {
     font-size: 13px;
   }

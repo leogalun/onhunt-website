@@ -30,6 +30,7 @@ import Zoom from "../components/Zoom.astro";
 import Feedback from "../components/Feedback.astro";
 import ExternalIcon from "../components/ExternalIcon.astro";
 import Walkthrough from "../components/Walkthrough.astro";
+import Flight from "../components/Flight.astro";
 import Alps from "../components/Alps.astro";
 import Preview from "../components/Preview.astro";
 interface Props {
@@ -222,13 +223,7 @@ const date = (d: Date) =>
               <Alps />
             </div>
             <div class="intro">
-              <img
-                class="plane"
-                width="300"
-                height="180"
-                src="/flight.svg"
-                alt=""
-              />
+              <Flight />
               <h1>
                 {t.first}
                 <br />

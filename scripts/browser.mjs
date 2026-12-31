@@ -193,6 +193,27 @@ try {
           requestAnimationFrame(() => requestAnimationFrame(resolve)),
         );
       }, y);
+    const flightSample = async (time) =>
+      page.evaluate((ms) => {
+        for (const animation of document
+          .querySelector(".hero")
+          .getAnimations({ subtree: true })) {
+          animation.pause();
+          animation.currentTime = ms;
+        }
+        const style = (selector) =>
+          getComputedStyle(document.querySelector(selector));
+        return {
+          travel: parseFloat(style(".flight").offsetDistance),
+          wake: parseFloat(style(".reveal").strokeDashoffset),
+          wing: style(".left-wing").transform,
+        };
+      }, time);
+    const early = await flightSample(500),
+      late = await flightSample(3200);
+    assert(early.travel < late.travel && early.wake > late.wake);
+    assert(Math.abs(late.travel / 100 + late.wake - 1) < 0.01);
+    assert.notEqual(early.wing, late.wing);
     await scroll(200);
     const separation = await layers.evaluateAll((nodes) => {
       const offset = (node) => node.getCTM().f;
@@ -219,6 +240,12 @@ try {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.waitForFunction(
       () => !document.querySelector("[data-drift][transform]"),
+    );
+    assert.equal(
+      await page
+        .locator(".hero")
+        .evaluate((el) => el.getAnimations({ subtree: true }).length),
+      0,
     );
     await scroll(540);
     assert.equal(await page.locator("[data-drift][transform]").count(), 0);

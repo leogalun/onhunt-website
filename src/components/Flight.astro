@@ -1,0 +1,181 @@
+---
+const route =
+  "M6 151 C62 151 155 94 118 68 C81 42 57 113 105 121 C141 127 182 96 218 65";
+---
+
+<svg
+  class="plane"
+  width="300"
+  height="180"
+  viewBox="0 0 300 180"
+  aria-hidden="true"
+  style={`--route: path("${route}")`}
+>
+  <defs>
+    <mask
+      id="wake"
+      maskUnits="userSpaceOnUse"
+      x="0"
+      y="0"
+      width="300"
+      height="180"
+    >
+      <path
+        class="reveal"
+        d={route}
+        fill="none"
+        stroke="white"
+        stroke-width="5"
+        pathLength="1"
+        stroke-dasharray="1"
+      />
+    </mask>
+  </defs>
+  <path
+    class="trail"
+    d={route}
+    mask="url(#wake)"
+    stroke="#5185b8"
+    stroke-width="2.6"
+    stroke-linecap="round"
+    stroke-dasharray="6 8"
+    fill="none"
+  />
+  <path
+    class="exit"
+    d="M218 65 Q244 45 288 53"
+    pathLength="1"
+    stroke="#5185b8"
+    stroke-width="2.6"
+    stroke-dasharray=".075 .095"
+    stroke-linecap="round"
+    fill="none"
+  />
+  <g class="flight">
+    <g class="bank">
+      <g transform="translate(-218 -65)">
+        <path fill="#458fde" d="m177 36 113-29-51 88-16-37Z" />
+        <path fill="#13599A" d="m215 51 75-44-65 56-10 15Z" />
+        <path fill="#89c3f6" d="M215 51v27l10-15 65-56Z" />
+        <path fill="#286ab0" d="m215 78 10-15 5 11Z" />
+      </g>
+    </g>
+  </g>
+</svg>
+
+<style>
+  .plane {
+    height: auto;
+    pointer-events: none;
+  }
+  .exit {
+    opacity: 0;
+  }
+  .flight {
+    transform: translate(218px, 65px);
+  }
+  @supports (offset-path: path("M0 0L1 1")) {
+    @media (prefers-reduced-motion: no-preference) {
+      .plane {
+        --period: 10s;
+        --pace: cubic-bezier(0.27, 0.12, 0.55, 1);
+      }
+      .flight {
+        transform: none;
+        offset-path: var(--route);
+        offset-anchor: 0 0;
+        offset-rotate: auto 41deg;
+        animation: fly var(--period) var(--pace) infinite;
+      }
+      .reveal {
+        animation: draw var(--period) var(--pace) infinite;
+      }
+      .bank {
+        animation: bank var(--period) ease-in-out infinite;
+      }
+      .exit {
+        animation: depart var(--period) ease-in-out infinite;
+      }
+      .trail {
+        animation: fade var(--period) ease-in-out infinite;
+      }
+    }
+  }
+  /* The path tangent steers the nose. Match the mask timing to the tail. */
+  @keyframes fly {
+    0% {
+      offset-distance: 0%;
+    }
+    52%,
+    100% {
+      offset-distance: 100%;
+    }
+  }
+  @keyframes draw {
+    0% {
+      stroke-dashoffset: 1;
+    }
+    52%,
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes bank {
+    0% {
+      opacity: 0;
+      transform: scale(0.3);
+    }
+    5% {
+      opacity: 1;
+      transform: scale(0.49);
+    }
+    17% {
+      transform: scale(0.6);
+    }
+    26% {
+      transform: scale(0.44, 0.33);
+    }
+    32% {
+      transform: scale(0.56, 0.46);
+    }
+    52%,
+    83% {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+    68% {
+      transform: translate(-3px, -4px) rotate(2deg);
+    }
+    91%,
+    100% {
+      opacity: 0;
+      transform: translate(70px, -12px) scale(0.8);
+    }
+  }
+  @keyframes depart {
+    0%,
+    83% {
+      opacity: 0;
+      clip-path: inset(0 82px 0 0);
+    }
+    91% {
+      opacity: 0.5;
+      clip-path: inset(0 12px 0 0);
+    }
+    96%,
+    100% {
+      opacity: 0;
+      clip-path: inset(0 12px 0 0);
+    }
+  }
+  @keyframes fade {
+    0%,
+    82% {
+      opacity: 1;
+    }
+    96%,
+    100% {
+      opacity: 0;
+    }
+  }
+</style>
