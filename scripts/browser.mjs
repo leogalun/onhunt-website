@@ -112,6 +112,11 @@ try {
       )
         errors.push([width, url, "overflow"]);
       if (home) {
+        assert.match(await p.locator(".journey-intro").innerText(), /David/);
+        assert.match(
+          await p.locator(".steps details[open] figcaption").innerText(),
+          /David Novak/,
+        );
         await p.keyboard.press("Tab");
         assert(
           await p

@@ -44,6 +44,8 @@ Breadcrumbs use the app’s single-line current page on phones. From 768px, pare
 
 The approved Slovenian headline “Na lovu za službo? Ne izgubi sledi.” pairs with a description of AI-assisted CV and cover letter preparation and application tracking. Localized headlines also appear above the closing registration link. Refreshed all six sharing images and the page inventory. Chrome rendered the H1 in two lines in every locale at 320, 375, 390, 430, 640, 768, 1024 and 1440px.
 
+The five-step walkthrough introduces David Novak as a fictional designer looking for work in Vienna. The six locales use the same name in captions, profile data and downloadable documents. Regenerated 42 WebP screenshots with local fixture data and the six corresponding AVIF board variants. Reviewed the Slovenian walkthrough at 390px and 1440px.
+
 ## Local evidence
 
 - Earlier Chrome layout pass across the original 204 routes at 320, 768, 1024 and 1440px found no horizontal overflow. Visually reviewed English desktop, German tablet and narrow phone layouts, and Slovenian mobile previews.

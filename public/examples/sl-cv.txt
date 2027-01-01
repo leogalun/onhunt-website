@@ -1,10 +1,10 @@
 Izmišljen primer
 
-Lea Novak · Oblikovalka digitalnih izdelkov
-Ljubljana · lea@example.com
+David Novak · Oblikovalec digitalnih izdelkov
+Ljubljana · david@example.com
 
 Railvio · 2023–2026
-Z osmimi potniki sem preizkusila nakup vozovnice na telefonu. Razvijalcem sem predstavila dva nejasna koraka in v Figmi prenovila potrditev.
+Z osmimi potniki sem preizkusil nakup vozovnice na telefonu. Razvijalcem sem predstavil dva nejasna koraka in v Figmi prenovil potrditev.
 
 BA Design · 2019–2022
 Figma · Deutsch B2

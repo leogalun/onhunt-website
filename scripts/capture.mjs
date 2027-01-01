@@ -77,8 +77,8 @@ for (const locale of [
     });
     const user = {
       id: crypto.randomUUID(),
-      email: "lea@example.com",
-      user_metadata: { full_name: "Lea Novak" },
+      email: snapshot.personal.email,
+      user_metadata: { full_name: snapshot.personal.name },
       app_metadata: {},
       aud: "authenticated",
       email_confirmed_at: new Date().toISOString(),

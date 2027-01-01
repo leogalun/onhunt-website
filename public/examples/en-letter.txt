@@ -1,6 +1,6 @@
 Fictional example
 
-Lea Novak · lea@example.com
+David Novak · david@example.com
 Lunora · Product designer
 
 Dear Lunora team,
@@ -8,4 +8,4 @@ Dear Lunora team,
 Your vacancy mentions helping passengers recover from failed bookings. At Railvio I watched commuters return to the start because the confirmation screen was unclear. I drafted a new screen and reviewed it with support staff. I would welcome a conversation about the booking issues your team sees most often.
 
 Kind regards
-Lea Novak
+David Novak

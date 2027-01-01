@@ -1,10 +1,10 @@
 Izmišljeni primjer
 
-Lea Novak · Dizajnerica digitalnih proizvoda
-Ljubljana · lea@example.com
+David Novak · Dizajner digitalnih proizvoda
+Ljubljana · david@example.com
 
 Railvio · 2023–2026
-S osam putnika testirala sam kupnju karte mobitelom. Programerima sam predstavila dva nejasna koraka i u Figmi doradila potvrdu.
+S osam putnika testirao sam kupnju karte mobitelom. Programerima sam predstavio dva nejasna koraka i u Figmi doradio potvrdu.
 
 BA Design · 2019–2022
 Figma · Deutsch B2

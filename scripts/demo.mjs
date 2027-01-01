@@ -1,7 +1,7 @@
 const date = (d) => new Date(Date.now() + d * 86400000).toISOString();
 const personal = {
-  name: "Lea Novak",
-  email: "lea@example.com",
+  name: "David Novak",
+  email: "david@example.com",
   phone: "",
   headline: "Product Designer",
   location: "Ljubljana",

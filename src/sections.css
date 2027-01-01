@@ -17,6 +17,15 @@ main :is(.journey, .options, .posts, .faq) > h2 {
 .more:hover {
   text-decoration: underline;
 }
+.home .journey > h2 {
+  margin-bottom: 18px;
+}
+.journey-intro {
+  max-width: 700px;
+  margin: 0 auto clamp(28px, 4vw, 52px);
+  text-align: center;
+  text-wrap: balance;
+}
 .journey .steps {
   min-height: 540px;
 }
@@ -29,6 +38,7 @@ main :is(.journey, .options, .posts, .faq) > h2 {
   padding: 21px 0;
   gap: 16px;
 }
+.journey-intro,
 .journey .steps p,
 .feedback p,
 .options p {

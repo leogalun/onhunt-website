@@ -1,11 +1,11 @@
 Fiktives Beispiel
 
-Lea Novak · lea@example.com
-Lunora · Produktdesignerin
+David Novak · david@example.com
+Lunora · Produktdesigner
 
 Liebes Lunora-Team,
 
 Sie möchten Fahrgästen nach einem Buchungsfehler weiterhelfen. Bei Railvio beobachtete ich, wie Reisende wegen einer unklaren Bestätigung von vorn begannen. Ich entwarf eine neue Ansicht und besprach sie mit dem Kundenservice. Gern würde ich erfahren, wo Ihre Fahrgäste am häufigsten Hilfe brauchen.
 
 Mit freundlichen Grüßen
-Lea Novak
+David Novak

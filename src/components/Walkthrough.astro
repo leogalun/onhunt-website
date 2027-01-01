@@ -21,7 +21,12 @@ const prefix = setup ? "setup" : "stage";
 
   aria-label={setup ? t.onboarding : t.journey}
 >
-  {!setup && <h2>{t.journey}</h2>}
+  {!setup && (
+    <>
+      <h2>{t.journey}</h2>
+      <p class="journey-intro">{t.journeyIntro}</p>
+    </>
+  )}
   <div class="steps">
     {([1, 2, 3, 4, 5] as const).map((n) => {
       const title = t[`${prefix}${n}`],
@@ -49,7 +54,7 @@ const prefix = setup ? "setup" : "stage";
               alt={`OnHunt · ${title} · ${t.example}`}
             />
             <figcaption>
-              {t.example} · Lea Novak {!setup && n > 1 && " · Lunora"}
+              {t.example} · David Novak {!setup && n > 1 && " · Lunora"}
             </figcaption>
           </figure>
         </details>
