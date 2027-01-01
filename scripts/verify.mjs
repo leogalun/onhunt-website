@@ -17,6 +17,10 @@ for (const l of langs) {
   assert.deepEqual(Object.keys(data).sort(), reference);
   assert(Object.values(data).every((v) => v.trim().length));
   assert.equal(data.actions.split(";").length, 12);
+  assert(
+    read(`dist/examples/${l}-cv.txt`).includes(data.revision),
+    `CV example differs from ${l} revision`,
+  );
 }
 for (const f of files.filter((x) => x.endsWith("index.html"))) {
   const url = "/" + f.slice(0, -10),

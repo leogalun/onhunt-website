@@ -14,17 +14,17 @@ date: 2026-12-31
 
 Imagine an advert asking you to “investigate support issues, test improvements and brief the development team”. Underline investigate, test and brief. Make three rows in a notebook. Next to each verb, write one thing you have actually done and one record that could refresh your memory.
 
-A project report might show you tested a form with eight people. Meeting notes might show a colleague presented the findings. In that case you can claim the testing and credit the colleague for the presentation.
+A project report might show that you redesigned checkout, while meeting notes show a colleague presented the findings. Claim the redesign and credit your colleague for the presentation.
 
 ## Reorder a single project
 
-The starting line “Worked on the ticketing app” tells the reader little. Keep the same project but lead with the task that matters.
+“I worked on the redesign of an online store” leaves the reader guessing about your role. Choose a detail that answers the employer’s question.
 
-> Research role — Tested the ticket checkout with eight commuters and recorded where they stopped.
+> Product design role — I redesigned the online store’s checkout process, reducing it from five steps to three.
 
-> Operations role — Grouped checkout issues by journey step and handed the list to the support lead.
+> Interface design role — I combined delivery and payment details on one screen so shoppers could complete checkout in three steps instead of five.
 
-Use the second sentence only if you really made that handover. Never add a conversion figure because the advert asks for commercial impact.
+Use the old and new designs to check the step count. A shorter checkout alone tells you nothing about how many people completed their purchases.
 
 ## Check what stayed the same
 

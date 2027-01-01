@@ -5,7 +5,9 @@ Lunora · Product designer
 
 Dear Lunora team,
 
-Your vacancy mentions helping passengers recover from failed bookings. At Railvio I watched commuters return to the start because the confirmation screen was unclear. I drafted a new screen and reviewed it with support staff. I would welcome a conversation about the booking issues your team sees most often.
+Your job posting mentions making it easier for customers to place an order. At Railvio, I redesigned the online checkout and reduced it from five steps to three.
+
+I combined delivery and payment details on one screen. At Lunora, I would start by finding out where shoppers get stuck and which steps could be combined.
 
 Kind regards
 David Novak

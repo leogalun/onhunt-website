@@ -84,15 +84,20 @@ main :is(.journey, .options, .posts, .faq) > h2 {
   --x: 78%;
   --y: 49%;
 }
-[data-screen="resumes"] .browser img {
-  --x: 41%;
-  --y: 35%;
-  width: 205%;
+/* Keep the active editor column in view, with the PDF available on zoom. */
+[data-screen="resumes"] .browser img,
+[data-screen="cover-letters"] .browser img {
+  --x: 37.65%;
+  --y: 69%;
+  width: 253%;
+}
+/* The Slovenian editor wraps its introductory text onto two lines. */
+:lang(sl)[data-screen="resumes"] .browser img {
+  --y: 72.4%;
 }
 [data-screen="cover-letters"] .browser img {
-  --x: 41%;
-  --y: 35%;
-  width: 205%;
+  width: 262%;
+  --y: 44%;
 }
 [data-screen="profile"] .browser img {
   --x: 41%;

@@ -4,7 +4,7 @@ David Novak · Product designer
 Ljubljana · david@example.com
 
 Railvio · 2023–2026
-Tested mobile ticket purchases with eight commuters. Reported two confusing steps to the engineering team and revised the confirmation screen in Figma.
+I redesigned the online store’s checkout process, reducing it from five steps to three.
 
 BA Design · 2019–2022
 Figma · Deutsch B2

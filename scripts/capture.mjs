@@ -2,7 +2,7 @@ import { chromium } from "playwright";
 import sharp from "sharp";
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
-import { snapshot } from "./demo.mjs";
+import { demo } from "./demo.mjs";
 const origin = "https://app.onhunt.app";
 fs.mkdirSync(".cache", { recursive: true });
 function asset(path) {
@@ -26,17 +26,6 @@ function asset(path) {
   return fs.readFileSync(file);
 }
 const setupShots = ["setup", "personal", "experience", "skills", "review"];
-const profile = {
-  personal: snapshot.personal,
-  projects: [],
-  certifications: [],
-  skills: [],
-  education: [],
-  languages: [],
-  experience: [],
-};
-for (const { section, details, id } of snapshot.entries)
-  profile[section].push({ id, ...details });
 const browser = await chromium.launch({ channel: "chrome" });
 for (const locale of [
   "en-GB",
@@ -46,6 +35,7 @@ for (const locale of [
   "sr-Latn-RS",
   "bs-BA",
 ]) {
+  const { snapshot, profile, work } = demo(locale);
   for (const name of process.argv.length > 2
     ? process.argv.slice(2)
     : [
@@ -180,6 +170,43 @@ for (const locale of [
             : name),
     );
     await page.waitForTimeout(1200);
+    if (name === "resumes" || name === "cover-letters") {
+      const l = locale.slice(0, 2);
+      const edit = { en: "Edit", de: "Bearbeiten" }[l] ?? "Uredi";
+      const letterHeading = {
+        en: "Cover letter text",
+        sl: "Besedilo spremnega pisma",
+        de: "Anschreibentext",
+        hr: "Tekst motivacijskog pisma",
+        sr: "Tekst propratnog pisma",
+        bs: "Tekst propratnog pisma",
+      }[l];
+      await page
+        .getByText(edit, { exact: true })
+        .last()
+        .click({ timeout: 6000 });
+      if (name === "resumes") {
+        await page
+          .getByText(work, { exact: true })
+          .first()
+          .click({ timeout: 6000 });
+      } else {
+        await page
+          .getByText(letterHeading, { exact: true })
+          .first()
+          .evaluate((el) => el.scrollIntoView({ block: "start" }), undefined, {
+            timeout: 6000,
+          });
+      }
+      await page.waitForTimeout(650);
+      await page.evaluate(() => document.fonts.ready);
+      const expected =
+        name === "resumes"
+          ? profile.experience[0].description
+          : snapshot.documents[1].letterData.fields.body.split("\n")[0];
+      if (!(await page.locator("body").innerText()).includes(expected))
+        throw Error("Missing checkout example in " + locale + " " + name);
+    }
     if (step) {
       // Expo renders setup inside a scrolling viewport. Expand it to include the final action.
       const overflow = await page.evaluate(() =>

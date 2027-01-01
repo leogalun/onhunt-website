@@ -4,7 +4,7 @@ David Novak · Oblikovalec digitalnih izdelkov
 Ljubljana · david@example.com
 
 Railvio · 2023–2026
-Z osmimi potniki sem preizkusil nakup vozovnice na telefonu. Razvijalcem sem predstavil dva nejasna koraka in v Figmi prenovil potrditev.
+Prenovil sem postopek zaključka nakupa v spletni trgovini in število potrebnih korakov zmanjšal s pet na tri.
 
 BA Design · 2019–2022
 Figma · Deutsch B2

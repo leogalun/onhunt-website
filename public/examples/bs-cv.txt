@@ -4,7 +4,7 @@ David Novak · Dizajner digitalnih proizvoda
 Ljubljana · david@example.com
 
 Railvio · 2023–2026
-S osam putnika testirao sam kupovinu karte mobitelom. Programerima sam predstavio dva nejasna koraka i u Figmi izmijenio potvrdu.
+Redizajnirao sam završni dio kupovine u online prodavnici i smanjio broj koraka s pet na tri.
 
 BA Design · 2019–2022
 Figma · Deutsch B2

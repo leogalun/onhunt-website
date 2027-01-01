@@ -5,7 +5,9 @@ Lunora · Dizajner digitalnih proizvoda
 
 Poštovani članovi tima Lunora,
 
-U oglasu spominjete pomoć putnicima nakon neuspjele rezervacije. U tvrtki Railvio primijetio sam da su zbog nejasne potvrde putnici ponovno započinjali kupnju. Osmislio sam novi prikaz i provjerio ga s korisničkom podrškom. Volio bih čuti gdje vaši putnici najčešće trebaju pomoć.
+U oglasu navodite da kupcima želite olakšati naručivanje. U tvrtki Railvio redizajnirao sam postupak dovršetka internetske kupnje i smanjio broj koraka s pet na tri.
+
+Podatke za dostavu i plaćanje objedinio sam na jednom zaslonu. U Lunori bih najprije istražio gdje kupci nailaze na poteškoće i koje bismo korake mogli spojiti.
 
 Srdačan pozdrav
 David Novak
