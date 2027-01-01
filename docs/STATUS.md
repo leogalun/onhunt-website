@@ -86,3 +86,7 @@ Removed automatic H1 hyphenation on subpages and sized long compounds to the tit
 ## Automatic first deployment · 1 January 2027
 
 The owner verified the domain marker, root rules and two separate restricted SSH commands in cPanel. The updated receiver still needs to be installed. The website now accepts an empty release history and creates its first live pointer after archive validation. A second distinct release enables rollback. The publisher skips superseded main commits. Local tests used the real publisher and receiver with simulated SSH, GitHub and HTTP responses. First publish, repeat, update, rollback, failed checks and invalid initial state checks passed. The build validated 186 pages and browser tests reported 234 renders and 24 scans with no errors. No live switch or push was performed.
+
+## First production release and 404 routing
+
+The first published SHA bd2d93b passed build checks and served all 180 sitemap URLs. GitHub run 53111361606 failed verification because the provider served a Slovenian error template for German missing URLs. The release remained active. Replaced the nested error rules locally with one internal 404.shtml route. The Apache harness checks 18 missing URLs against the exact generated files, including nested pages and missing assets in all six languages. Simulated installer success and restoration on an incorrect 200 response passed. Lint, Astro checks, build, release simulation, 234 renders and 24 scans passed. The root change needs cPanel installation and live verification.

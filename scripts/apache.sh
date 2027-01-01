@@ -28,10 +28,12 @@ sleep 1
 request(){ curl -sS -H 'Host: onhunt.app' -H 'X-Test-TLS: on' "http://127.0.0.1:18479$1" "${@:2}"; }
 trap 'tail -12 "$tmp/log"' ERR
 request / -I
-for l in sl de hr sr bs; do
- status=$(request "/$l/absent" -o "$tmp/output" -w '%{http_code}')
- [[ "$status" == 404 ]]
- grep -q "lang=\"$l" "$tmp/output"
+for prefix in / /sl/ /de/ /hr/ /sr/ /bs/; do
+  for missing in absent nested/absent/ 'missing.svg?lang=de'; do
+    status=$(request "$prefix$missing" -o "$tmp/output" -w '%{http_code}')
+    [[ "$status" == 404 ]]
+    cmp "$tmp/output" "dist${prefix}404/index.html"
+  done
 done
 request /pricing/ -I |grep '200 OK'
 request /pricing -I -H 'Host: www.onhunt.app' -H 'X-Test-TLS: off'|grep -i 'location: https://onhunt.app/pricing/'

@@ -58,3 +58,11 @@ The workflow checks revision.txt, the registration link, Slovenian home, sitemap
 - Verification failure after a later switch triggers a guarded rollback to the recorded predecessor and a second smoke test. Network loss, job interruption or lost SSH access can prevent this. Check status and the live revision before retrying.
 - Manual release rollback uses GitHub Actions → OnHunt marketing → Run workflow → main → rollback. It skips builds, swaps the two approved targets and verifies the restored release. A second rollback toggles back. Do not run twice accidentally. Disable MARKETING_READY after the operation while investigating.
 - For a broken root configuration, restore the backed-up .htaccess and old marketing files through the separate cPanel session. Release rollback does not change .htaccess. Never restore over unrelated app, MCP, certificate or email resources. Recheck all host paths, clear only marketing caches and record the incident.
+
+## Localized 404 migration
+
+The original root configuration used nested conditional ErrorDocument directives. The first LiteSpeed deployment served the provider's 404 template for missing URLs. The updated root configuration uses one local /404.shtml handler. The rewrite selects the existing static HTML using the original request line. No browser redirect, SSI file or change to the release archive is needed.
+
+For the original root rules only, copy the contents of deploy/install-404.sh into cPanel Terminal. The script checks the original and replacement hashes, backs up the old rules outside public_html and switches the file atomically. It checks the homepage, revision and six unique missing URLs. A failed check restores the original if the installed file is unchanged. For interrupted operations the backup path is printed before the switch. The restricted receiver cannot install root rules. A normal main push does not update them either.
+
+After the installer passes, verify the live error pages independently and rerun the failed deployment job for the same SHA while it is still main. The publisher verifies an already-active SHA without replacing that release.
