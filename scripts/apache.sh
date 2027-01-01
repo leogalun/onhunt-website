@@ -1,17 +1,38 @@
 #!/bin/bash
 set -euo pipefail
 tmp=$(mktemp -d)
-trap 'if [[ -f "$tmp/run.pid" ]]; then kill "$(cat "$tmp/run.pid")"; fi; rm -rf "$tmp"' EXIT
+trap 'if [[ -f "$tmp/php.pid" ]]; then kill "$(cat "$tmp/php.pid")"; fi; if [[ -f "$tmp/run.pid" ]]; then kill "$(cat "$tmp/run.pid")"; fi; rm -rf "$tmp"' EXIT
 mkdir -p "$tmp/root/.well-known/acme-challenge"
 echo test > "$tmp/root/.well-known/acme-challenge/probe"
+if [[ ${TEST_PHP_404:-0} == 1 ]]; then
+  cp deploy/onhunt-404.php "$tmp/root/"
+  cat > "$tmp/php.conf" <<CONFIG
+[global]
+pid = $tmp/php.pid
+error_log = $tmp/php.log
+[local]
+listen = $tmp/php.sock
+pm = static
+pm.max_children = 2
+CONFIG
+  php-fpm -F -y "$tmp/php.conf" &
+fi
 ln -s "$PWD/dist" "$tmp/root/.onhunt-current"
 sed 's/%{HTTPS} !=on/%{HTTP:X-Test-TLS} !=on/' deploy/.htaccess > "$tmp/root/.htaccess"
 {
 echo "ServerRoot $tmp"
+if [[ ${TEST_PHP_404:-0} == 1 ]]; then
+  echo 'LoadModule proxy_module /usr/libexec/apache2/mod_proxy.so'
+  echo 'LoadModule proxy_fcgi_module /usr/libexec/apache2/mod_proxy_fcgi.so'
+  echo '<Files "onhunt-404.php">'
+  echo "SetHandler \"proxy:unix:$tmp/php.sock|fcgi://localhost/\""
+  echo '</Files>'
+fi
 for mod in mpm_event unixd authz_core mime dir rewrite headers filter deflate; do echo "LoadModule ${mod}_module /usr/libexec/apache2/mod_${mod}.so"; done
 cat <<CONFIG
 ServerName onhunt.app
 Listen 127.0.0.1:18479
+Mutex file:$tmp default
 PidFile $tmp/run.pid
 ErrorLog $tmp/log
 TypesConfig /etc/apache2/mime.types
@@ -25,9 +46,13 @@ CONFIG
 } > "$tmp/httpd.conf"
 httpd -f "$tmp/httpd.conf" -DFOREGROUND &
 sleep 1
+if [[ ! -f "$tmp/run.pid" ]]; then cat "$tmp/log"; exit 1; fi
 request(){ curl -sS -H 'Host: onhunt.app' -H 'X-Test-TLS: on' "http://127.0.0.1:18479$1" "${@:2}"; }
 trap 'tail -12 "$tmp/log"' ERR
 request / -I
+if [[ ${TEST_PHP_404:-0} == 1 ]]; then
+  request /de/missing/ -I | grep -i 'X-Robots-Tag: noindex'
+fi
 for prefix in / /sl/ /de/ /hr/ /sr/ /bs/; do
   for missing in absent nested/absent/ 'missing.svg?lang=de'; do
     status=$(request "$prefix$missing" -o "$tmp/output" -w '%{http_code}')

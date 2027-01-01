@@ -5,12 +5,6 @@ RewriteRule ^ - [L]
 RewriteRule ^\.well-known(?:/|$) - [L]
 RewriteRule ^\.onhunt-current(?:/|$) - [R=404,L]
 
-# Internal error request. Keep the missing URL and 404 status in the browser.
-ErrorDocument 404 /404.shtml
-RewriteCond %{THE_REQUEST} "\s/+(sl|de|hr|sr|bs)(?:/|[?\s])"
-RewriteRule ^404\.shtml$ .onhunt-current/%1/404/index.html [END]
-RewriteRule ^404\.shtml$ .onhunt-current/404/index.html [END]
-
 # Merged pages go directly to their localized section.
 RewriteRule ^legal-notice(?:/index\.html|/)?$ https://onhunt.app/contact/#company [R=301,NE,L]
 RewriteRule ^sl/podatki-o-podjetju(?:/index\.html|/)?$ https://onhunt.app/sl/kontakt/#company [R=301,NE,L]
@@ -42,8 +36,31 @@ RewriteRule ^((?:[a-z0-9-]+/)*)$ .onhunt-current/$1index.html [END]
 RewriteCond %{DOCUMENT_ROOT}/.onhunt-current/$1 -f
 RewriteRule ^([a-zA-Z0-9_/-]+\.[a-zA-Z0-9._-]+)$ .onhunt-current/$1 [END]
 
+# On LiteSpeed, handle misses before the hosting provider's error page.
+# Only enable this route when the dedicated handler has been installed.
+RewriteCond %{DOCUMENT_ROOT}/onhunt-404.php -f
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ onhunt-404.php [END]
+
 <If "%{HTTP_HOST} =~ m#^(www\.)?onhunt\.app$#">
  Options -Indexes -MultiViews
+ ErrorDocument 404 /404/
+ <If "%{REQUEST_URI} =~ m#^/sl/#">
+  ErrorDocument 404 /sl/404/
+ </If>
+ <If "%{REQUEST_URI} =~ m#^/de/#">
+  ErrorDocument 404 /de/404/
+ </If>
+ <If "%{REQUEST_URI} =~ m#^/hr/#">
+  ErrorDocument 404 /hr/404/
+ </If>
+ <If "%{REQUEST_URI} =~ m#^/sr/#">
+  ErrorDocument 404 /sr/404/
+ </If>
+ <If "%{REQUEST_URI} =~ m#^/bs/#">
+  ErrorDocument 404 /bs/404/
+ </If>
  <IfModule mod_headers.c>
  Header always set Referrer-Policy "strict-origin-when-cross-origin"
  Header always set X-Content-Type-Options "nosniff"
