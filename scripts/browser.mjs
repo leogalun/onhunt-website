@@ -52,6 +52,19 @@ try {
       await p.goto(origin + url);
       await p.evaluate(() => document.fonts.ready);
       renders++;
+      if (!home) {
+        const intact = await p.locator("h1").evaluate((h) => {
+          if (getComputedStyle(h).hyphens !== "none") return false;
+          const range = document.createRange();
+          for (const word of h.textContent.matchAll(/\S+/gu)) {
+            range.setStart(h.firstChild, word.index);
+            range.setEnd(h.firstChild, word.index + word[0].length);
+            if (range.getClientRects().length > 1) return false;
+          }
+          return h.scrollWidth <= h.clientWidth;
+        });
+        if (!intact) errors.push([width, url, "split or overflowing heading"]);
+      }
       if (width === 390 && (await p.locator(".steps").count())) {
         assert.equal(await p.locator(".steps details").count(), 5);
         for (const n of [1, 2, 3, 4, 0]) {

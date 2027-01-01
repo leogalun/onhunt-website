@@ -70,9 +70,18 @@ article li,
   grid-template-columns: 42% 50%;
   gap: 8%;
 }
+.focus > div:first-child {
+  container-type: inline-size;
+}
+.inner h1 {
+  hyphens: none;
+}
+.inner h1.long-word {
+  /* Scale long compounds to fit the title column. */
+  --title-limit: 8.5cqi;
+}
 .split h1 {
-  font-size: clamp(38px, 3.8vw, 56px);
-  hyphens: auto;
+  font-size: min(clamp(38px, 3.8vw, 56px), var(--title-limit, 56px));
 }
 .inner :is(.demo, .links, .price, address, .sample) {
   margin-top: var(--gap);
@@ -286,8 +295,7 @@ article h2 {
     margin-bottom: 24px;
   }
   .inner h1 {
-    font-size: clamp(31px, 8.7vw, 42px);
-    hyphens: auto;
+    font-size: min(clamp(31px, 8.7vw, 42px), var(--title-limit, 42px));
   }
   .inner .lead {
     margin-top: 20px;

@@ -3,7 +3,7 @@ lang: de
 category: letter
 topic: austria-email
 slug: bewerbung-oesterreich-email
-title: "Bewerbung in Österreich per E-Mail verschicken"
+title: "Bewerbung in Österreich per E‑Mail verschicken"
 summary: "Eine kurze Begleitmail für eine Stelle in Graz, mit Betreff, Dateinamen und einem letzten Test vor dem Versand."
 tags: ["Österreich", "Anschreiben"]
 source: https://www.ams.at/arbeitsuchende/richtig-bewerben/e-mail-bewerbung

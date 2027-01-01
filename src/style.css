@@ -205,7 +205,7 @@ h3 {
   text-wrap: balance;
 }
 h1 {
-  font-size: clamp(39px, 4.2vw, 64px);
+  font-size: min(clamp(39px, 4.2vw, 64px), var(--title-limit, 64px));
 }
 h2 {
   font-size: clamp(30px, 3vw, 44px);

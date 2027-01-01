@@ -78,3 +78,7 @@ Additional manual screenshot inspection covered 320px German, 390px Croatian and
 1. Confirm the operator evidence, legal text and actual billing catalog. Verify the two external destinations in a regular browser. Review regional copy, article dates and wording of the optional AI cost.
 2. Inspect cPanel with dedicated access, back up selectively, rehearse LiteSpeed rules and release recovery. Review screenshots and plan with owner. No first push or replacement until approved.
 3. After launch verify actual headers, revision, errors, SMTP, subdomains and cross-device flows. Submit sitemaps, check field metrics when data exist, then use the monthly regional calendar. Keep analytics off unless separately reviewed.
+
+## Heading review · 1 January 2027
+
+Removed automatic H1 hyphenation on subpages and sized long compounds to the title column. The German article title keeps E‑Mail together. Checked all 180 subpage titles at 13 widths from 320 to 1440 pixels in local Chrome. No split words or horizontal heading overflow remained. Added browser regression checks for rendered subpage titles. The owner reviewed the site. First deployment remains pending release plan approval.

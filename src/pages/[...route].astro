@@ -319,7 +319,9 @@ const date = (d: Date) =>
                 ]}
               >
                 <div>
-                  <h1>{t[id]}</h1>
+                  <h1 class:list={[{ "long-word": /\S{17}/u.test(t[id]) }]}>
+                    {t[id]}
+                  </h1>
                   <p class="lead">
                     {id === "support" ? t.faqText : body(id)[0]}
                   </p>
