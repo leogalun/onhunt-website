@@ -25,6 +25,12 @@ def valid(value):
 
 
 def current(link):
+    # A missing pointer is normal before the first or second release.
+    # A dangling symlink or an unexpected file is always an error.
+    try:
+        link.lstat()
+    except FileNotFoundError:
+        return "none"
     require(link.is_symlink())
     path = Path(os.readlink(link))
     require(path.parent == store and valid(path.name) and not path.is_symlink())
@@ -75,6 +81,10 @@ lock = (store / "lock").open("a")
 fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
 active = current(live)
 old = current(previous)
+if active == "none":
+    require(old == "none")
+    require((root / ".htaccess").is_file())
+    require(all(p.name in {".htaccess", ".well-known"} for p in root.iterdir()))
 args = os.environ.get("SSH_ORIGINAL_COMMAND", "").split()
 if args == ["status"]:
     print(active, old)
@@ -82,9 +92,10 @@ elif len(args) == 3 and args[0] == "publish":
     _, expected, new = args
     require(expected == active and valid(new) and new != active)
     unpack(new)
-    point(previous, active)
+    if active != "none":
+        point(previous, active)
     point(live, new)
-elif args == ["rollback", active] and active != old:
+elif args == ["rollback", active] and old != "none" and active != old:
     point(live, old)
     point(previous, active)
 else:

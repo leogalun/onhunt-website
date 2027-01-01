@@ -49,5 +49,6 @@ jobs:
           ACCOUNT: ${{ vars.MARKETING_USER }}
           DEPLOY_KEY: ${{ secrets.MARKETING_KEY }}
           HOST_KEYS: ${{ secrets.MARKETING_KNOWN_HOSTS }}
+          GH_TOKEN: ${{ github.token }}
           OPERATION: ${{ inputs.operation || 'deploy' }}
         run: bash deploy/publish.sh

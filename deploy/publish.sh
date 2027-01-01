@@ -25,22 +25,30 @@ verify(){
  done
  return 1
 }
-read -r live previous < <(remote status)
-[[ $live =~ ^[0-9a-f]{40}$ && $previous =~ ^[0-9a-f]{40}$ ]]
+state=$(remote status)
+[[ $state =~ ^(none|[0-9a-f]{40})[[:blank:]](none|[0-9a-f]{40})$ ]]
+read -r live previous <<< "$state"
+[[ $live != none || $previous == none ]]
 if [[ $OPERATION == rollback ]]; then
+ [[ $previous != none ]] || { echo 'No previous marketing release'; exit 1; }
  next=$previous
  [[ $live != "$next" ]]
  remote "rollback $live" || true
 else
+ [[ $OPERATION == deploy ]]
+ head=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+ if [[ $head != "$GITHUB_SHA" ]]; then echo "Superseded by $head"; exit 0; fi
  next=$GITHUB_SHA
  [[ $next =~ ^[0-9a-f]{40}$ ]]
  if [[ $next == "$live" ]]; then verify "$live"; exit; fi
- (cd dist && find . -type f -printf '%P\0' | tar --null -T - -czf "$dir/site.tar.gz")
+ (cd dist && find * -type f -print0 | COPYFILE_DISABLE=1 tar -czf "$dir/site.tar.gz" --null -T -)
  remote "publish $live $next" < "$dir/site.tar.gz" || true
 fi
-if ! verify "$next"; then
+if [[ $(remote status) != "$next $live" ]] || ! verify "$next"; then
  read -r actual prior < <(remote status)
- if [[ $actual == "$next" && $prior == "$live" ]]; then
+ if [[ $live == none ]]; then
+  echo "First deployment failed verification. No rollback available. Current release: $actual"
+ elif [[ $actual == "$next" && $prior == "$live" ]]; then
   remote "rollback $next"
   verify "$live" || { echo 'Manual recovery required'; exit 2; }
  fi

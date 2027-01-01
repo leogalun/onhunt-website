@@ -82,3 +82,7 @@ Additional manual screenshot inspection covered 320px German, 390px Croatian and
 ## Heading review · 1 January 2027
 
 Removed automatic H1 hyphenation on subpages and sized long compounds to the title column. The German article title keeps E‑Mail together. Checked all 180 subpage titles at 13 widths from 320 to 1440 pixels in local Chrome. No split words or horizontal heading overflow remained. Added browser regression checks for rendered subpage titles. The owner reviewed the site. First deployment remains pending release plan approval.
+
+## Automatic first deployment · 1 January 2027
+
+The owner verified the domain marker, root rules and two separate restricted SSH commands in cPanel. The updated receiver still needs to be installed. The website now accepts an empty release history and creates its first live pointer after archive validation. A second distinct release enables rollback. The publisher skips superseded main commits. Local tests used the real publisher and receiver with simulated SSH, GitHub and HTTP responses. First publish, repeat, update, rollback, failed checks and invalid initial state checks passed. The build validated 186 pages and browser tests reported 234 renders and 24 scans with no errors. No live switch or push was performed.
