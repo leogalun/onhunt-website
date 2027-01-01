@@ -186,6 +186,7 @@ try {
     });
     await page.goto(origin + "/sl/");
     const layers = page.locator(".alps [data-drift]");
+    assert.equal(await page.locator("footer .legal a").count(), 4);
     const scroll = async (y) =>
       page.evaluate(async (top) => {
         window.scrollTo({ top, behavior: "instant" });
@@ -199,9 +200,11 @@ try {
           getComputedStyle(document.querySelector(selector));
         return {
           travel: parseFloat(style(".flight").offsetDistance),
-          wake: Number(
-            document.querySelector(".reveal").getAttribute("stroke-dashoffset"),
-          ),
+          dashes: document
+            .querySelector(".trail")
+            .getAttribute("stroke-dasharray")
+            .split(" ")
+            .map(Number),
           planeX: document.querySelector(".plane").getBoundingClientRect().left,
           birdX: document.querySelector(".flock").getCTM().e,
           wing: style(".left-wing").transform,
@@ -209,13 +212,13 @@ try {
         };
       });
     const early = await flightSample();
-    assert.equal(early.wake, 320);
-    await scroll(4);
-    assert.equal((await flightSample()).wake, 320);
+    assert.equal(early.dashes.length, 8);
     await scroll(55);
     const late = await flightSample();
-    assert(early.travel < late.travel && early.wake > late.wake);
-    assert(Math.abs(late.travel * 10 - (320 - late.wake) - 65) < 0.01);
+    assert(
+      early.travel < late.travel && early.dashes.length < late.dashes.length,
+    );
+    assert.deepEqual(late.dashes.slice(0, 6), early.dashes.slice(0, 6));
     assert.equal(late.planeX, early.planeX);
     assert.equal(late.birdX, early.birdX);
     assert.notEqual(early.wing, late.wing);
@@ -238,7 +241,11 @@ try {
     const finished = await flightSample();
     assert.equal(finished.planeX, early.planeX);
     assert.equal(finished.birdX, early.birdX);
-    assert.equal(finished.wake, -615);
+    assert.deepEqual(
+      finished.dashes.slice(0, late.dashes.length - 2),
+      late.dashes.slice(0, -2),
+    );
+    assert.equal(finished.dashes.at(-1), 372);
     await scroll(680);
     assert(
       await page.evaluate(
@@ -260,6 +267,24 @@ try {
     );
     await scroll(540);
     assert.equal(await page.locator("[data-drift][transform]").count(), 0);
+    await page.goto(origin + "/sl/spremljanje-prijav/");
+    assert(await page.locator('.crumbs [aria-current="page"]').isVisible());
+    assert.equal(
+      await page.locator(".crumbs svg:visible").count(),
+      width < 768 ? 0 : 2,
+    );
+    if (width >= 768)
+      assert(
+        await page
+          .locator(".legal")
+          .evaluate(
+            (el) =>
+              Math.abs(
+                el.getBoundingClientRect().right -
+                  el.lastElementChild.getBoundingClientRect().right,
+              ) < 1,
+          ),
+      );
     await page.close();
   }
   const p = await b.newPage({ javaScriptEnabled: false });

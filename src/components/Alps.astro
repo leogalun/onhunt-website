@@ -169,7 +169,7 @@ const forest = Array.from({ length: 95 }, (_, i) => {
       }),
     );
     const plane = hero.querySelector<SVGSVGElement>(".plane")!;
-    const wake = plane.querySelector<SVGPathElement>(".reveal")!;
+    const trail = plane.querySelector<SVGPathElement>(".trail")!;
     const motion = matchMedia("(prefers-reduced-motion: no-preference)");
     const compact = matchMedia("(max-width: 760px)");
     let frame = 0;
@@ -209,9 +209,16 @@ const forest = Array.from({ length: 95 }, (_, i) => {
       plane.style.setProperty("--flight", String(flight));
       plane.style.setProperty("--size", String(0.74 + 0.26 * t - 0.28 * bank));
       plane.style.setProperty("--tilt", String(0.74 + 0.26 * t - 0.43 * bank));
-      // Reveal a short moving window behind the tail, leaving a gap at the plane.
-      const end = Math.max(0, t * 1000 - 65);
-      wake.setAttribute("stroke-dashoffset", String(320 - end));
+      // Paint in path order so the first pass cannot expose the return leg.
+      // 66 units precede takeoff. The crossing lands on a dash, then a gap.
+      const length = trail.pathLength.baseVal;
+      const end = 66 + (length - 66) * flight - 10;
+      const pattern = [];
+      for (let start = 0; start < end; start += 16.4) {
+        pattern.push(Math.min(6.8, end - start), 9.6);
+      }
+      pattern[pattern.length - 1] = length;
+      trail.setAttribute("stroke-dasharray", pattern.join(" "));
     }
     function schedule() {
       if (!frame) frame = requestAnimationFrame(draw);

@@ -58,8 +58,8 @@ export const tools = ids.slice(2, ids.indexOf("integrations")),
 export const groups = {
   features: tools,
   integrations: ["mcp", "claude", "chatgpt"],
-  resources: ["blog", "support"],
-  about: ["contact", "pricing"],
+  resources: ["blog", "support", "deletion", "accessibility"],
+  about: ["contact", "pricing", "payments", "processors"],
 } satisfies Partial<Record<Id, readonly Id[]>>;
 export const slug = (s: string) =>
   s

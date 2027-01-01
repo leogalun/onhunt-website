@@ -261,11 +261,26 @@ const date = (d: Date) =>
         </>
       ) : (
         <div class:list={["wrap inner", { policy: isLegal }]}>
-          <nav class="crumbs">
+          <nav class="crumbs" aria-label={t.breadcrumbs}>
             {crumbs.slice(0, -1).map((c) => (
-              <a href={c.url}>{c.name}</a>
+              <>
+                <a href={c.url}>{c.name}</a>
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" />
+                </svg>
+              </>
             ))}
-            <span>{crumbs.at(-1)?.name}</span>
+            <span aria-current="page">{crumbs.at(-1)?.name}</span>
           </nav>
           {entry && Content && rendered ? (
             <article>
@@ -607,7 +622,7 @@ const date = (d: Date) =>
         <div class="legal">
           <span>© Mondella d.o.o.</span>
           <a href={url("contact") + "#company"}>{t.notice}</a>
-          {legal.map((i) => (
+          {(["privacy", "terms", "cookies"] as const).map((i) => (
             <a href={url(i)}>{t[i]}</a>
           ))}
         </div>

@@ -183,7 +183,7 @@ summary::-webkit-details-marker {
   border-radius: 7px;
 }
 .drop a:hover,
-[aria-current="page"] {
+.drop [aria-current="page"] {
   background: var(--mist);
   color: var(--brand);
 }
@@ -519,7 +519,6 @@ footer {
   color: var(--ink);
 }
 .legal,
-.crumbs,
 .downloads {
   flex-wrap: wrap;
   gap: 8px 20px;
@@ -530,13 +529,47 @@ footer {
   margin-top: 36px;
   font-size: 13px;
 }
+@media (min-width: 768px) {
+  .legal {
+    justify-content: flex-end;
+  }
+  .legal span {
+    margin-right: auto;
+  }
+}
+@media (max-width: 767px) {
+  .legal span {
+    flex-basis: 100%;
+  }
+}
 .crumbs {
+  gap: 8px;
+  min-height: 44px;
   font-size: 14px;
+  line-height: 22px;
+  white-space: nowrap;
+}
+.crumbs a {
+  font-size: 13px;
+  line-height: 20px;
+  padding-block: 12px;
   color: var(--text);
 }
-.crumbs a:after {
-  content: "/";
-  margin-left: 18px;
+.crumbs a:hover {
+  color: var(--blue);
+}
+.crumbs svg {
+  flex: none;
+  color: #73859a;
+}
+.crumbs span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 767px) {
+  .crumbs :is(a, svg) {
+    display: none;
+  }
 }
 table {
   width: 100%;
