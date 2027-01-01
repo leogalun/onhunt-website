@@ -77,6 +77,15 @@ for (const f of files.filter((x) => x.endsWith("index.html"))) {
 }
 let links = 0;
 for (const { url, $, article, missing } of pages.values()) {
+  assert.deepEqual(
+    Array.from($("footer .social-links a[aria-label]"), (a) => a.href),
+    [
+      "https://www.instagram.com/onhuntapp/",
+      "https://www.linkedin.com/company/onhunt",
+      "https://www.facebook.com/onhuntapp",
+    ],
+    url,
+  );
   for (const node of $(
     "a[href],link[href],img[src],script[src],source[srcset]",
   )) {

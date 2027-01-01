@@ -50,6 +50,10 @@ The five-step walkthrough introduces David Novak as a fictional designer looking
 
 David’s fictional checkout redesign now runs through the five-step story, the AI editing example, the English tailoring article and all twelve downloads. The app screenshots use the same text as the downloads. The CV opens on work experience and the letter opens on its body. A larger view includes the document preview. Refreshed 36 localized images including setup and profile screens using intercepted local fixture data. The build compares each CV example with its corresponding revision.
 
+## Social profiles
+
+The shared footer links to Instagram and Facebook at onhuntapp and LinkedIn at company/onhunt. The build checks the three owner-supplied destinations and accessible link labels across all 186 HTML pages. Inline icons load without requests to social networks. Local Chrome checks at 320, 390, 768 and 1440px confirmed 44px link widths. The legal row stays separate.
+
 ## Local evidence
 
 - Earlier Chrome layout pass across the original 204 routes at 320, 768, 1024 and 1440px found no horizontal overflow. Visually reviewed English desktop, German tablet and narrow phone layouts, and Slovenian mobile previews.

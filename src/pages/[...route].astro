@@ -21,6 +21,7 @@ import {
   type Id,
 } from "../site";
 import { packages, costs } from "../pricing";
+import SocialLinks from "../components/SocialLinks.astro";
 import Head from "../components/Head.astro";
 import Options from "../components/Options.astro";
 import "../sections.css";
@@ -599,9 +600,12 @@ const date = (d: Date) =>
     <footer>
       <div class="wrap">
         <div class="columns">
-          <a href={url("home")}>
-            <img src="/logo.svg" width="140" height="36" alt="OnHunt" />
-          </a>
+          <div class="footer-brand">
+            <a href={url("home")}>
+              <img src="/logo.svg" width="140" height="36" alt="OnHunt" />
+            </a>
+            <SocialLinks />
+          </div>
           {(Object.keys(groups) as Array<keyof typeof groups>).map((k) => (
             <div>
               <a href={url(k)}>
