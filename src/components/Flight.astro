@@ -1,6 +1,6 @@
 ---
 const route =
-  "M6 151 C62 151 155 94 118 68 C81 42 57 113 105 121 C141 127 182 96 218 65";
+  "M98 140 C135 134 185 72 147 56 C103 36 83 105 127 112 C156 118 174 95 194 75";
 ---
 
 <svg
@@ -26,8 +26,9 @@ const route =
         fill="none"
         stroke="white"
         stroke-width="5"
-        pathLength="1"
-        stroke-dasharray="1"
+        pathLength="1000"
+        stroke-dasharray="320 1000"
+        stroke-dashoffset="320"
       />
     </mask>
   </defs>
@@ -59,7 +60,7 @@ const route =
     pointer-events: none;
   }
   .flight {
-    transform: translate(218px, 65px);
+    transform: translate(194px, 75px);
   }
   @supports (offset-path: path("M0 0L1 1")) {
     @media (prefers-reduced-motion: no-preference) {
@@ -70,9 +71,7 @@ const route =
         offset-rotate: auto 41deg;
         offset-distance: calc(var(--flight, 1) * 100%);
       }
-      .reveal {
-        stroke-dashoffset: calc(1 - var(--flight, 1));
-      }
+
       .bank {
         transform: scale(var(--size, 1), var(--tilt, 1));
       }

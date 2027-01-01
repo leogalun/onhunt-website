@@ -199,18 +199,25 @@ try {
           getComputedStyle(document.querySelector(selector));
         return {
           travel: parseFloat(style(".flight").offsetDistance),
-          wake: parseFloat(
-            style(".reveal").strokeDashoffset.replace(/^calc\(/, ""),
+          wake: Number(
+            document.querySelector(".reveal").getAttribute("stroke-dashoffset"),
           ),
+          planeX: document.querySelector(".plane").getBoundingClientRect().left,
+          birdX: document.querySelector(".flock").getCTM().e,
           wing: style(".left-wing").transform,
           cloud: document.querySelector(".sun-cloud").getCTM().e,
         };
       });
     const early = await flightSample();
+    assert.equal(early.wake, 320);
+    await scroll(4);
+    assert.equal((await flightSample()).wake, 320);
     await scroll(55);
     const late = await flightSample();
     assert(early.travel < late.travel && early.wake > late.wake);
-    assert(Math.abs(late.travel / 100 + late.wake - 1) < 0.01);
+    assert(Math.abs(late.travel * 10 - (320 - late.wake) - 65) < 0.01);
+    assert.equal(late.planeX, early.planeX);
+    assert.equal(late.birdX, early.birdX);
     assert.notEqual(early.wing, late.wing);
     assert.notEqual(early.cloud, late.cloud);
     await page.waitForTimeout(160);
@@ -228,9 +235,10 @@ try {
       nodes.map((node) => node.getAttribute("transform")),
     );
     assert(positions.every(Boolean) && new Set(positions).size === 13);
-    assert(
-      await page.locator(".plane").evaluate((el) => el.style.translate !== ""),
-    );
+    const finished = await flightSample();
+    assert.equal(finished.planeX, early.planeX);
+    assert.equal(finished.birdX, early.birdX);
+    assert.equal(finished.wake, -615);
     await scroll(680);
     assert(
       await page.evaluate(

@@ -105,7 +105,7 @@ const forest = Array.from({ length: 95 }, (_, i) => {
       <path d="M0 464 400 620H0ZM1600 472 1330 620H1600Z" />
     </g>
   </g>
-  <g data-drift="182,76">
+  <g data-drift="0,76">
     <g
       class="flock"
       fill="none"
@@ -169,6 +169,7 @@ const forest = Array.from({ length: 95 }, (_, i) => {
       }),
     );
     const plane = hero.querySelector<SVGSVGElement>(".plane")!;
+    const wake = plane.querySelector<SVGPathElement>(".reveal")!;
     const motion = matchMedia("(prefers-reduced-motion: no-preference)");
     const compact = matchMedia("(max-width: 760px)");
     let frame = 0;
@@ -203,14 +204,14 @@ const forest = Array.from({ length: 95 }, (_, i) => {
       }
       // The plane sits above the headline on phones and leaves the viewport early.
       const t = Math.min(1, scroll / (compact.matches ? 82 : 175));
-      const flight = motion.matches ? 0.18 + 0.82 * t : 1;
+      const flight = motion.matches ? t : 1;
       const bank = Math.sin(Math.PI * t);
       plane.style.setProperty("--flight", String(flight));
       plane.style.setProperty("--size", String(0.74 + 0.26 * t - 0.28 * bank));
       plane.style.setProperty("--tilt", String(0.74 + 0.26 * t - 0.43 * bank));
-      plane.style.translate = motion.matches
-        ? `min(${progress * 38}%, 2vw) ${progress * 14}%`
-        : "";
+      // Reveal a short moving window behind the tail, leaving a gap at the plane.
+      const end = Math.max(0, t * 1000 - 65);
+      wake.setAttribute("stroke-dashoffset", String(320 - end));
     }
     function schedule() {
       if (!frame) frame = requestAnimationFrame(draw);
