@@ -2,7 +2,7 @@
 
 ## en
 
-- [Job application tracker, CVs and cover letters](https://onhunt.app/) — Let AI turn your CV into a profile, or fill it in yourself. Tailor CVs, write cover letters and track every application for free.
+- [Job application tracker, CVs and cover letters](https://onhunt.app/) — Use AI to write your CV and cover letters, then track every application in one place. See where you stand and what to do next.
 - [About OnHunt](https://onhunt.app/about-onhunt/) — OnHunt is a private job-search workspace from Mondella d.o.o. in Slovenia. We built it for people juggling several applications, languages and versions of the same CV.
 - [Accessibility](https://onhunt.app/accessibility/) — We aim for WCAG 2.2 AA. Use Tab to move through links and Enter to open menus. The site respects reduced motion and includes text explanations alongside screenshots.
 - [AI cover letter generator](https://onhunt.app/ai-cover-letter-generator/) — Get a first draft based on your experience and the vacancy. Use built-in AI to revise, translate or assess a letter before sending it yourself.
@@ -35,7 +35,7 @@
 
 ## sl
 
-- [Pregled prijav, življenjepis in spremno pismo](https://onhunt.app/sl/) — Naj umetna inteligenca iz življenjepisa pripravi profil ali pa ga izpolni sam. Brezplačno prilagajaj življenjepise, piši spremna pisma in spremljaj prijave.
+- [Pregled prijav, življenjepis in spremno pismo](https://onhunt.app/sl/) — S pomočjo umetne inteligence pripravi življenjepis in spremna pisma ter spremljaj vse prijave. Pregledno in učinkovito.
 - [Blog](https://onhunt.app/sl/blog/) — Praktični nasveti za pripravo prijav in naslednje korake.
 - [Cenik](https://onhunt.app/sl/cenik/) — Spremljanje prijav, urejanje dokumentov in izvoz PDF so brezplačni. Vgrajena UI porablja kredite po opravilih. Prvi uspešen uvoz življenjepisa ob nastavitvi je brezplačen.
 - [Dostopnost](https://onhunt.app/sl/dostopnost/) — Naš cilj je WCAG 2.2 AA. S tabulatorko se pomikaj po povezavah, z Enter odpri meni. Stran upošteva zmanjšano gibanje in slike pojasni z besedilom.
@@ -68,7 +68,7 @@
 
 ## hr
 
-- [Praćenje prijava za posao, životopis i molba](https://onhunt.app/hr/) — Neka umjetna inteligencija popuni profil iz životopisa ili ga ispuni ručno. Besplatno prilagođavaj životopise, piši molbe i prati prijave.
+- [Praćenje prijava za posao, životopis i molba](https://onhunt.app/hr/) — Uz pomoć umjetne inteligencije izradi životopis i napiši molbe za posao. Prati sve prijave na jednom mjestu. Pregledno i učinkovito.
 - [AI analiza životopisa](https://onhunt.app/hr/ai-analiza-zivotopisa/) — Usporedi životopis s oglasom. Osnovna ili napredna AI analiza može otkriti gdje nedostaje primjer iz prakse.
 - [Blog](https://onhunt.app/hr/blog/) — Praktični savjeti za pisanje prijava i planiranje idućih koraka.
 - [Brisanje računa i podataka](https://onhunt.app/hr/brisanje-racuna-i-podataka/) — Spremi potrebne PDF-ove. U računu odaberi brisanje, potvrdi prijavu i zatim trajno brisanje. Uklanjaju se račun, zapisi i učitane datoteke.
@@ -101,7 +101,7 @@
 
 ## sr
 
-- [Praćenje prijava za posao, CV i motivaciono pismo](https://onhunt.app/sr/) — Neka veštačka inteligencija popuni profil iz CV-ja ili ga popuni ručno. Besplatno prilagođavaj CV, piši motivaciona pisma i prati prijave.
+- [Praćenje prijava za posao, CV i motivaciono pismo](https://onhunt.app/sr/) — Uz pomoć veštačke inteligencije sastavi CV i napiši motivaciona pisma. Proveri status svih prijava na jednom mestu. Pregledno i efikasno.
 - [AI analiza CV-ja](https://onhunt.app/sr/ai-analiza-cv-ja/) — Uporedi CV sa oglasom. Osnovna ili napredna AI analiza pomaže da uočiš gde nedostaju konkretni primeri.
 - [AI generator motivacionog pisma](https://onhunt.app/sr/ai-generator-motivacionog-pisma/) — Na osnovu iskustva i oglasa dobij prvi nacrt pisma. Ugrađena AI može da doradi, prevede ili oceni tekst.
 - [Blog](https://onhunt.app/sr/blog/) — Praktični saveti za pisanje prijava i planiranje sledećih koraka.
@@ -134,7 +134,7 @@
 
 ## bs
 
-- [Prijave za posao, CV i motivaciono pismo](https://onhunt.app/bs/) — Neka umjetna inteligencija popuni profil iz CV-ja ili ga popuni ručno. Besplatno prilagođavaj CV, piši motivaciona pisma i prati prijave.
+- [Prijave za posao, CV i motivaciono pismo](https://onhunt.app/bs/) — Uz pomoć umjetne inteligencije pripremi CV i motivaciona pisma. Prati sve prijave na jednom mjestu. Pregledno i efikasno.
 - [AI procjena CV-ja](https://onhunt.app/bs/ai-procjena-cv-ja/) — Uporedi CV s oglasom. Osnovna ili napredna AI procjena pomaže da uočiš gdje treba potkrijepiti iskustvo primjerom.
 - [Blog](https://onhunt.app/bs/blog/) — Praktični savjeti za pripremu prijava i planiranje narednih koraka.
 - [Brisanje računa i podataka](https://onhunt.app/bs/brisanje-racuna-i-podataka/) — Spremi potrebne PDF dokumente. U računu odaberi brisanje, potvrdi prijavu i zatim trajno brisanje. Uklanjaju se račun, zapisi i prenesene datoteke.
@@ -167,7 +167,7 @@
 
 ## de
 
-- [Bewerbungen verwalten, Lebenslauf und Anschreiben erstellen](https://onhunt.app/de/) — Lass die KI dein Profil aus dem Lebenslauf erstellen oder fülle es selbst aus. Erstelle kostenlos Bewerbungsunterlagen und behalte deine Bewerbungen im Blick.
+- [Bewerbungen verwalten, Lebenslauf und Anschreiben erstellen](https://onhunt.app/de/) — Erstelle deinen Lebenslauf und deine Anschreiben mit KI. Behalte den Überblick über alle Bewerbungen und sieh, was als Nächstes ansteht.
 - [Anschreiben erstellen](https://onhunt.app/de/anschreiben-erstellen/) — Schreibe dein Anschreiben direkt zur Stelle. Überarbeite den Text, speichere Varianten und lade die fertige Fassung als PDF herunter.
 - [Anschreiben mit KI verfassen](https://onhunt.app/de/anschreiben-mit-ki-verfassen/) — Lass dir aus deinen Erfahrungen und der Anzeige einen Entwurf erstellen. Die KI kann ihn überarbeiten, übersetzen oder prüfen.
 - [Auftragsverarbeiter](https://onhunt.app/de/auftragsverarbeiter/) — Supabase unterstützt Anmeldung, Datenbank und private Dateiablage. OpenAI verarbeitet relevante Eingaben bei Nutzung der integrierten KI.

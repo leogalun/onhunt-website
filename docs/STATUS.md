@@ -40,6 +40,10 @@ Hero motion follows scroll position in both directions. Each bird has a differen
 
 Breadcrumbs use the app’s single-line current page on phones. From 768px, parent links use 12px chevrons and 44px touch targets. The desktop legal row keeps the company notice, privacy, terms and cookies on the right. Payments, processors, deletion and accessibility remain linked in the footer columns.
 
+## Homepage copy
+
+The approved Slovenian headline “Na lovu za službo? Ne izgubi sledi.” pairs with a description of AI-assisted CV and cover letter preparation and application tracking. Localized headlines also appear above the closing registration link. Refreshed all six sharing images and the page inventory. Chrome rendered the H1 in two lines in every locale at 320, 375, 390, 430, 640, 768, 1024 and 1440px.
+
 ## Local evidence
 
 - Earlier Chrome layout pass across the original 204 routes at 320, 768, 1024 and 1440px found no horizontal overflow. Visually reviewed English desktop, German tablet and narrow phone layouts, and Slovenian mobile previews.
